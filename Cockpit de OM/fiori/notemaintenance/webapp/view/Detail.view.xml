@@ -1,0 +1,363 @@
+<mvc:View controllerName="NoteMaintenance.OM-Cockpit-NoteMaintenance.controller.Detail" xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+      	xmlns:m="sap.m" xmlns:l="sap.ui.layout" xmlns="sap.uxap" xmlns:core="sap.ui.core">
+	<m:App>
+		<ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false"
+			headerContentPinnable="false" isChildPage="true" upperCaseAnchorBar="false" showFooter="true">
+			<headerTitle>
+				<ObjectPageDynamicHeaderTitle id="riskIndicator">
+					<expandedHeading>
+						<m:Title text="{i18n>txtNota} ({NoteMaintenanceDetail>/CodNota})" wrapping="true" class="sapUiSmallMarginEnd"/>
+					</expandedHeading>
+					<snappedHeading>
+						<m:Title text="{i18n>txtNota} ({NoteMaintenanceDetail>/CodNota})" wrapping="true"/>
+					</snappedHeading>
+					<navigationActions>
+						<m:OverflowToolbarButton type="Transparent" icon="sap-icon://full-screen" press=".handleFullScreen" tooltip="{i18n>tooltipModoTelaCheia}"
+							visible="{= ${/actionButtonsInfo/midColumn/fullScreen} !== null }"/>
+						<m:OverflowToolbarButton type="Transparent" icon="sap-icon://exit-full-screen" press=".handleExitFullScreen" tooltip="{i18n>tooltipSairTelaCheia}"
+							visible="{= ${/actionButtonsInfo/midColumn/exitFullScreen} !== null }"/>
+						<m:OverflowToolbarButton type="Transparent" icon="sap-icon://decline" press=".handleClose" tooltip="{i18n>tooltipFecharColuna}"
+							visible="{= ${/actionButtonsInfo/midColumn/closeColumn} !== null }"/>
+					</navigationActions>
+				</ObjectPageDynamicHeaderTitle>
+			</headerTitle>
+			<headerContent>
+				<l:Grid defaultSpan="XL3 L4 M6 S12">
+					<m:FlexBox direction="Column" alignItems="Start">
+						<m:items>
+							<m:Label text="{i18n>txtDetDescricao}" design="Bold"/>
+							<m:Text text="{NoteMaintenanceDetail>/DescNota}"/>
+						</m:items>
+					</m:FlexBox>
+					<m:FlexBox direction="Column" alignItems="Start">
+						<m:items>
+							<m:Label text="{i18n>txtDetTipoNota}" design="Bold"/>
+							<m:Text text="{NoteMaintenanceDetail>/TipoNota}"/>
+						</m:items>
+					</m:FlexBox>
+					<m:FlexBox direction="Column" alignItems="Start">
+						<m:items>
+							<m:Label text="{i18n>txtDetStatusSistema}" design="Bold"/>
+							<m:Text text="{NoteMaintenanceDetail>/TxtStatusSistema}"/>
+						</m:items>
+					</m:FlexBox>
+					<m:FlexBox direction="Column" alignItems="Start">
+						<m:items>
+							<m:Label text="{i18n>txtDetStatusUsuario}" design="Bold"/>
+							<m:Text text="{NoteMaintenanceDetail>/TxtStatusUsuario}"/>
+						</m:items>
+					</m:FlexBox>
+					<m:FlexBox direction="Column" alignItems="Start">
+						<m:items>
+							<m:Label text="{i18n>txtDetNumeroOrdemMan}" design="Bold"/>
+							<m:Text text="{NoteMaintenanceDetail>/OrdemNumero}"/>
+								
+							
+						</m:items>
+					</m:FlexBox>
+				</l:Grid>
+			</headerContent>
+			<sections>
+				<ObjectPageSection title="{i18n>txtDetDetalhesNota}">
+					<subSections>
+						<ObjectPageSubSection>
+							<l:Grid defaultSpan="XL3 L4 M6 S12">
+								<m:FlexBox alignContent="Start" direction="Column">
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDetDescricaoDetalhada}"/>
+											<m:Label wrapping="true" text="{NoteMaintenanceDetail>/qmtxt_det}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<!-- Início - Gabriel Aquino (C0621885) - 10/02/2022 - Backlog 413939.-->
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDetLocInstalacao}"/>
+											<m:Link text="{NoteMaintenanceDetail>/CodLocalInstalacao}" press="openNoteList" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDetEquipamento}"/>
+											<m:Link text="{NoteMaintenanceDetail>/CodEquipamento}" press="openNoteList" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<!-- Fim - Gabriel Aquino (C0621885) - 10/02/2022 - Backlog 413939.-->
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDetConjunto}"/>
+											<m:Label text="{NoteMaintenanceDetail>/Conjunto}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>textGrupoDePlan}"/>
+											<m:Label text="{NoteMaintenanceDetail>/GrpPlanejamento} - {NoteMaintenanceDetail>/DescGrpPlanejamento}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDetCentroTrabalhoCentro}"/>
+											<m:Label text="{NoteMaintenanceDetail>/CentroTrabalho} {NoteMaintenanceDetail>/CentroCentroTrabalho}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDetResponsavel}"/>
+											<m:Link text="{NoteMaintenanceDetail>/Responsavel}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDetCodigoABC}"/>
+											<m:Label text="{NoteMaintenanceDetail>/CodigoAbc}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDetPrioridade}"/>
+											<m:Label text="{NoteMaintenanceDetail>/DescPrioridade}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+								</m:FlexBox>
+								<m:FlexBox alignContent="Start" direction="Column">
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDetDataNota}"/>
+											<m:Label text="{path: 'NoteMaintenanceDetail>/DataNota', formatter: '.formatter.inputDateFormatter' }"
+												class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDetInicioDesejado}"/>
+											<m:Label
+												text="{path: 'NoteMaintenanceDetail>/DataInicioDesejado', formatter: '.formatter.inputDateFormatter' }"
+												class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDetConclusaoDesejada}"/>
+											<m:Label
+												text="{path: 'NoteMaintenanceDetail>/DataConclusaoDesejado', formatter: '.formatter.inputDateFormatter' }"
+												class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+								</m:FlexBox>
+							</l:Grid>
+						</ObjectPageSubSection>
+					</subSections>
+				</ObjectPageSection>
+				<ObjectPageSection title="{i18n>txtDetPerfilCatalogo}">
+					<subSections>
+						<ObjectPageSubSection>
+							<l:Grid defaultSpan="XL3 L4 M6 S12">
+								<m:FlexBox alignContent="Start" direction="Column">
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDetCodificacao}"/>
+											<m:Label text="{NoteMaintenanceDetail>/DescCodificacao}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDetParteObjeto}"/>
+											<m:Label text="{NoteMaintenanceDetail>/DescParteObjeto}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+								</m:FlexBox>
+								<m:FlexBox alignContent="Start" direction="Column">
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDetSintomaDano}"/>
+											<m:Label wrapping="true" text="{NoteMaintenanceDetail>/DescSintomaDano}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDetCausas}"/>
+											<m:Label wrapping="true" text="{NoteMaintenanceDetail>/DescCausa}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDetAcoes}"/>
+											<m:Label wrapping="true" text="{NoteMaintenanceDetail>/DescAcao}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+								</m:FlexBox>
+							</l:Grid>
+						</ObjectPageSubSection>
+					</subSections>
+				</ObjectPageSection>
+				<ObjectPageSection title="{i18n>txtDetClassificacaoContabil}">
+					<subSections>
+						<ObjectPageSubSection>
+							<l:Grid defaultSpan="XL3 L4 M6 S12">
+								<m:FlexBox alignContent="Start" direction="Column">
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDetCentroCusto}"/>
+											<m:Label text="{NoteMaintenanceDetail>/CentroCusto}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDetElementoPEP}"/>
+											<m:Label text="{NoteMaintenanceDetail>/ElementoPep}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDetOrdemApropriacao}"/>
+											<m:Label text="{NoteMaintenanceDetail>/OrdemApropriacao}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+								</m:FlexBox>
+							</l:Grid>
+						</ObjectPageSubSection>
+					</subSections>
+				</ObjectPageSection>
+				<!-- Início - Ricardo Ferreira (C0622403) - 12/05/2022 - Gap163 - Visualização do checklist.-->
+				<ObjectPageSection title="{i18n>ttlTipoOrdem}" visible="{ parts : [{path: 'NoteMaintenanceDetail>/NecessitaChecklist'}], formatter: '.formatter._isNeededChecklist'}">
+					<subSections>
+						<ObjectPageSubSection>
+							<!-- Início - Ricardo Ferreira (C0622403) - 20/09/2022 - Gap163 - Ajuste textos do checklist.-->
+							<l:Grid defaultSpan="XL5 L6 M8 S12" width="100%">
+								<!-- Fim - Ricardo Ferreira (C0622403) - 20/09/2022 - Gap163 - Ajuste textos do checklist.-->
+								<m:FlexBox alignContent="Start" direction="Column">
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>1blAtivoComFalha}" width="100%"/>
+											<m:RadioButtonGroup id="Group1" columns="2" 
+												enabled="{ parts : [{path: 'NoteMaintenanceDetail>/expandProperty/NotaManutencaoToNotaTipoOrdem/Intervecao'}], formatter: '.enabledGroup1'}"
+												selectedIndex="{ parts : [{path: 'NoteMaintenanceDetail>/expandProperty/NotaManutencaoToNotaTipoOrdem/Intervecao'}], formatter: '.selectedGroup1'}"
+												select=".selectChangeGroup1">
+												<m:RadioButton text="{i18n>txtRadioButtonSim}" />
+												<m:RadioButton text="{i18n>txtRadioButtonNao}" />
+											</m:RadioButtonGroup>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail"  text="{i18n>1blFalhaASerTratadaImediatamente}" width="100%"/>
+											<m:RadioButtonGroup id="Group2" columns="2" 
+												enabled="{ parts : [{path: 'NoteMaintenanceDetail>/expandProperty/NotaManutencaoToNotaTipoOrdem/Intervecao'}], formatter: '.enabledGroup2'}" 
+												selectedIndex="{ parts : [{path: 'NoteMaintenanceDetail>/expandProperty/NotaManutencaoToNotaTipoOrdem/DesempFuncao'},{path: 'NoteMaintenanceDetail>/expandProperty/NotaManutencaoToNotaTipoOrdem/Intervecao'}], formatter: '.selectedGroup2'}"
+												select=".selectChangeGroup2">
+													<m:RadioButton text="{i18n>txtRadioButtonSim}" />
+													<m:RadioButton text="{i18n>txtRadioButtonNao}" />
+											</m:RadioButtonGroup>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>1blAnomaliaPlanoSistematico}" width="100%"/>
+											<m:RadioButtonGroup id="Group3" columns="2"
+												enabled="{ parts : [{path: 'NoteMaintenanceDetail>/expandProperty/NotaManutencaoToNotaTipoOrdem/Intervecao'}], formatter: '.enabledGroup3'}" 
+												selectedIndex="{ parts : [{path: 'NoteMaintenanceDetail>/expandProperty/NotaManutencaoToNotaTipoOrdem/PlanoSistem'}, {path: 'NoteMaintenanceDetail>/expandProperty/NotaManutencaoToNotaTipoOrdem/Intervecao'}], formatter: '.selectedGroup3'}"
+												select=".selectChangeGroup3">
+													<m:RadioButton text="{i18n>txtRadioButtonSim}" />
+													<m:RadioButton text="{i18n>txtRadioButtonNao}" />
+											</m:RadioButtonGroup>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>1blAnomaliaSistemaMonitoramento}" width="100%"/>
+											<m:RadioButtonGroup id="Group4" columns="2" 
+												enabled="{ parts : [{path: 'NoteMaintenanceDetail>/expandProperty/NotaManutencaoToNotaTipoOrdem/PlanoSistem'},
+													{path: 'NoteMaintenanceDetail>/expandProperty/NotaManutencaoToNotaTipoOrdem/Intervecao'}], formatter: '.enabledGroup4'}" 
+												selectedIndex="{ parts : [{path: 'NoteMaintenanceDetail>/expandProperty/NotaManutencaoToNotaTipoOrdem/EspSistem'},
+													{path: 'NoteMaintenanceDetail>/expandProperty/NotaManutencaoToNotaTipoOrdem/PlanoSistem'},
+													{path: 'NoteMaintenanceDetail>/expandProperty/NotaManutencaoToNotaTipoOrdem/Intervecao'}], formatter: '.selectedGroup4'}"
+												select=".selectChangeGroup4">
+													<m:RadioButton text="{i18n>txtRadioButtonSim}" />
+													<m:RadioButton text="{i18n>txtRadioButtonNao}" />
+											</m:RadioButtonGroup>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>1blTipoOrdemGerada}"  width="100%"/>
+											<m:Label id="idTypeOrder" class="labelTitleDetail" text="{NoteMaintenanceDetail>/expandProperty/NotaManutencaoToNotaTipoOrdem/TipoOrdem}"/>
+										</m:items>
+									</m:FlexBox>
+									<m:Button text="{i18n>btnUpdateChecklist}" press=".updateServicoChecklist"></m:Button>
+								</m:FlexBox>
+							</l:Grid>
+						</ObjectPageSubSection>
+					</subSections>
+				</ObjectPageSection>
+				<!-- Fim - Ricardo Ferreira (C0622403) - 12/05/2022 - Gap163 Visualização do checklist.-->
+	        <!--Inicio - 25/02/2022 - Ricardo Ferreira - Apresentação do anexo-->
+				<ObjectPageSection title="{i18n>txtDetAttachment}">
+					<subSections>
+						<ObjectPageSubSection>
+							<m:List id="attachmentList" items="{ path: 'NoteMaintenanceDetail>/expandProperty/NotaManutencaoToNotaAnexo/'}" >
+							<!--<m:Table id="attachmentTable" items="{ path: 'NoteMaintenanceDetail>/expandProperty/NotaManutencaoToNotaAnexo/'}" growing="true" growingThreshold="4">-->
+							<!--	<m:columns>-->
+							<!--		<m:Column id="columnOperacaoOperacao">-->
+							<!--			<m:Text text="{i18n>textAttachment}"/></m:Column>-->
+							<!--	</m:columns>-->
+							<!--	<m:items>-->
+									<m:CustomListItem id="customList">
+										<m:HBox>
+											<core:Icon src="sap-icon://download"  press="onPressAttachment" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom" />
+											<m:VBox class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom" >
+												<m:Label text="{NoteMaintenanceDetail>DocDesc}"/>
+												<m:Label class="Size2" text="{i18n>textResponsable} {NoteMaintenanceDetail>DocResponsavel}"/>
+											</m:VBox>
+									 	</m:HBox>
+									</m:CustomListItem>
+							<!--	</m:items>-->
+							<!--</m:Table>-->
+							</m:List>
+						</ObjectPageSubSection>
+					</subSections>
+				</ObjectPageSection>
+				<!--Fim - 25/02/2022 - Ricardo Ferreira - Apresentação do anexo-->
+			</sections>
+			<footer>
+				<m:OverflowToolbar>
+					<m:ToolbarSpacer/>
+					<m:Button 
+						id="accessDetailButton" 
+						type="Ghost" 
+						text="{i18n>textVisuOrd}" 
+						visible="{ parts : [{path: 'NoteMaintenanceDetail>/'}, {path: 'jModelButtons>/btnAccessId'}], formatter: '.formatter.formatterOverflowBarDetail'}" 
+						press="onViewOrderPress" 
+						enabled="true"/>
+					<m:Button 
+						id="createDetailButton" 
+						type="Accept" 
+						text="{i18n>txtDetCriarOrdem}" 
+						press="onCreatePress" 
+						visible="{/visibleAssociatedOrder}" 
+						enabled="{ parts : [{path: 'NoteMaintenanceDetail>/'}, {path: 'jModelButtons>/btnCreateId'}], formatter: '.formatter.formatterOverflowBarDetail'}"/>
+					<m:Button 
+						id="associateDetailButton" 
+						type="Ghost" 
+						text="{i18n>txtDetVincularOrder}" 
+						press=".onAssociatePress" 
+						visible="{/visibleAssociatedOrder}" 
+						enabled="{ parts : [{path: 'NoteMaintenanceDetail>/'}, {path: 'jModelButtons>/btnAssociateId'}], formatter: '.formatter.formatterOverflowBarDetail'}"/>
+					<m:Button 
+						id="acceptDetailButton" 
+						type="Accept" 
+						text="{i18n>txtDetAprovar}" 
+						press="onApprovePress"
+						enabled="{ parts : [{path: 'NoteMaintenanceDetail>/'}, {path: 'jModelButtons>/btnAcceptId'}], formatter: '.formatter.formatterOverflowBarDetail'}"/>
+					<m:Button 
+						id="rejectDetailButton" 
+						type="Reject" 
+						text="{i18n>txtDetRejeitar}" 
+						press="onRejectPress" 
+						enabled="{ parts : [{path: 'NoteMaintenanceDetail>/'}, {path: 'jModelButtons>/btnRejectId'}], formatter: '.formatter.formatterOverflowBarDetail'}"/>
+				
+				</m:OverflowToolbar>
+			</footer>
+		</ObjectPageLayout>
+	</m:App>
+</mvc:View>

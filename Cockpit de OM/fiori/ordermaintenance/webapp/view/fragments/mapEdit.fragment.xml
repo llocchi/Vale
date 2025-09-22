@@ -1,0 +1,107 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:f="sap.ui.layout.form" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core">
+	<Dialog id="mapDialog" title="{i18n>titleAlterarMeioAuxProd}">
+		<VBox class="sapUiSmallMargin">
+			<f:Form id="FormMap" editable="true">
+				<f:layout>
+					<f:ColumnLayout columnsM="1" columnsL="1" columnsXL="1"/>
+				</f:layout>
+				<f:formContainers>
+					<f:FormContainer>
+						<f:formElements>
+							<f:FormElement label="{i18n>labelTipoMAP}">
+								<f:fields>
+									<RadioButtonGroup id="rbg1" select="onChangeTipoMAP" enabled="false" selectedIndex="{/auxTipoMap}" columns="3" width="100%" class="sapUiSmallMarginBottom">
+										<RadioButton id="RB1-1" text="{i18n>textMeioAuxProd}" />
+										<RadioButton id="RB1-2" text="Material" />
+										<RadioButton id="RB1-3" text="{i18n>textEquip}" />
+									</RadioButtonGroup>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelOperacao}">
+								<f:fields>
+									<!--<Input id="Operacao" value="{oModelValueHelp>/map/Operacao}" suggestionItemSelected="populateDescription" valueState="{/mapInputOperacaoState}" type="Text"-->
+									<!--	showSuggestion="true" showValueHelp="true" valueHelpRequest="handleValueHelp($event, 'OperationValueHelp')"-->
+									<!--	suggestionItems="{oModelCockpitOM>/FiltroOperacaoSet}">-->
+									<!--	<suggestionItems>-->
+									<!--		<core:Item key="{oModelCockpitOM>Operacao}" text="{oModelCockpitOM>Operacao}" additionalText="{oModelCockpitOM>Descricao}"/>-->
+									<!--	</suggestionItems>-->
+									<!--</Input>-->
+									<Select
+										id="Operacao"
+										forceSelection="false"
+										change="onChangeOperacaoMap"
+										selectedKey="{oModelValueHelp>/map/Operacao}"
+										enabled="false"
+										items="{
+											path: 'jModelOrderMaintenanceCreated>/OrdemManutencaoToOrdemOperacao'
+										}">
+										<core:Item key="{jModelOrderMaintenanceCreated>Operacao}" text="{jModelOrderMaintenanceCreated>Operacao} - {jModelOrderMaintenanceCreated>Descricao}" />
+									</Select>
+									
+								</f:fields>
+							</f:FormElement>
+							<!--<f:FormElement label="Descrição">-->
+							<!--	<f:fields>-->
+							<!--		<Input id="Descricao" value="{oModelValueHelp>/map/Descricao}" enabled="false"/>-->
+							<!--	</f:fields>-->
+							<!--</f:FormElement>-->
+							<f:FormElement label="{i18n>labelMeioAuxProd}" visible="{/MAPVisible}">
+								<f:fields>
+									<Input id="MeioAuxiliar" enabled="false" value="{oModelValueHelp>/map/MeioAuxiliar}" type="Text" showValueHelp="true" valueHelpRequest="handleValueHelp($event, 'MapValueHelp')"  valueHelpOnly="false" />
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="Material" visible="{/MaterialVisible}">
+								<f:fields>
+									<Input id="Material" enabled="false" value="{oModelValueHelp>/map/Material}" type="Text" showValueHelp="true" valueHelpRequest="handleValueHelp($event, 'MaterialValueHelp')"  valueHelpOnly="false" />
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelCentro}" visible="{/MaterialVisible}">
+								<f:fields>
+									<Input id="Centro" enabled="false" value="{oModelValueHelp>/map/Centro}" type="Text" showValueHelp="true" valueHelpOnly="false"	valueHelpRequest="handleValueHelp($event, 'CenterValueHelp')"  />
+									<!--<Input id="Centro" required="true" value="{oModelValueHelp>/operation/Centro}" type="Text" showSuggestion="true" showValueHelp="true" valueState="{/operacaoInputCentroState}" valueStateText="{/operacaoInputCentroStateText}"-->
+									<!--	valueHelpRequest="handleValueHelp($event, 'CenterValueHelp')" suggestionItems="{oModelCockpitOM_BWHANA>/FiltroCentroSet}">-->
+									<!--	<suggestionItems>-->
+									<!--		<core:Item key="{oModelCockpitOM_BWHANA>Centro}" text="{oModelCockpitOM_BWHANA>Centro}" additionalText="{oModelCockpitOM_BWHANA>NomeCentro}"/>-->
+									<!--	</suggestionItems>-->
+									<!--</Input>-->
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelEquipamento}" visible="{/EquipmentVisible}">
+								<f:fields>
+									<Input id="Equipamento" enabled="false" value="{oModelValueHelp>/map/Equipamento}" type="Text" showValueHelp="true" valueHelpRequest="handleValueHelp($event, 'EquipmentValueHelp')"  valueHelpOnly="false" />
+								</f:fields>
+							</f:FormElement>
+							<!--<f:FormElement label="Equipamento">-->
+							<!--	<f:fields>-->
+							<!--		<Input id="Equipamento" value="{oModelValueHelp>/map/Equipamento}" type="Text" showSuggestion="true" showValueHelp="true"-->
+							<!--			valueHelpRequest="handleValueHelp($event, 'EquipmentValueHelp')" suggestionItems="{oModelCockpitOM>/FiltroEquipamentoSet}">-->
+							<!--			<suggestionItems>-->
+							<!--				<core:Item key="{oModelCockpitOM>Equipamento}" text="{oModelCockpitOM>Equipamento}" additionalText="{oModelCockpitOM>Descricao}"/>-->
+							<!--			</suggestionItems>-->
+							<!--		</Input>-->
+							<!--	</f:fields>-->
+							<!--</f:FormElement>-->
+							<f:FormElement label="{i18n>labelQuantidade}">
+								<f:fields>
+									<Input type="Number" value="{oModelValueHelp>/map/Quantidade}" placeholder="{i18n>placeholderQuantidade}"/>
+									<Input id="Unidade" value="{oModelValueHelp>/map/Unidade}" showSuggestion="false" valueHelpOnly="false" showValueHelp="true"
+										valueHelpRequest=".handleValueHelp($event, 'UnitValueHelp')" />
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelChaveControle}">
+								<f:fields>
+									<Input id="ChaveControle" value="{oModelValueHelp>/map/ChaveControle}" showSuggestion="false" valueHelpOnly="false" showValueHelp="true"
+										valueHelpRequest=".handleValueHelp($event, 'CtrlKeyValueHelp')" />
+								</f:fields>
+							</f:FormElement>
+						</f:formElements>
+					</f:FormContainer>
+				</f:formContainers>
+			</f:Form>
+		</VBox>
+		<buttons>
+			<Button text="{i18n>textAlterar}" press=".editMap"/>
+			<Button text="{i18n>textCancelar}" press=".closeDialog"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

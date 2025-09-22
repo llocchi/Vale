@@ -1,0 +1,13 @@
+<mvc:View 
+	controllerName="NoteMaintenance.OM-Cockpit-NoteMaintenance.controller.App"
+	displayBlock="true"
+	height="100%"
+	xmlns="sap.f"
+	xmlns:m="sap.m"
+	xmlns:mvc="sap.ui.core.mvc">
+		<FlexibleColumnLayout 
+			id="flexibleColumnLayout" 
+			stateChange=".onStateChanged" 
+			backgroundDesign="Solid" 
+			layout="{/layout}"/>
+</mvc:View>

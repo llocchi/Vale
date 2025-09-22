@@ -1,0 +1,78 @@
+{
+  "welcomeFile": "/webapp/index.html",
+  "routes": [
+    {
+      "path": "/resources",
+      "target": {
+        "type": "service",
+        "name": "sapui5",
+        "entryPath": "/resources",
+        "version": "1.68.1"
+      },
+      "description": "SAPUI5 Resources"
+    },
+    {
+      "path": "/test-resources",
+      "target": {
+        "type": "service",
+        "name": "sapui5",
+        "entryPath": "/test-resources",
+        "version": "1.68.1"
+      },
+      "description": "SAPUI5 Resources"
+    },
+    {
+      "path": "/webapp/resources",
+      "target": {
+        "type": "service",
+        "name": "sapui5",
+        "entryPath": "/resources",
+        "version": "1.68.1"
+      },
+      "description": "SAPUI5 Resources"
+    },
+    {
+      "path": "/webapp/test-resources",
+      "target": {
+        "type": "service",
+        "name": "sapui5",
+        "entryPath": "/test-resources",
+        "version": "1.68.1"
+      },
+      "description": "SAPUI5 Test Resources"
+    },
+    {
+      "path": "/ECC_SEIDOR",
+      "target": {
+        "type": "destination",
+        "name": "ECC_SEIDOR"
+      },
+      "description": "ECC_SEIDOR"
+    },
+    {
+      "path": "/COCKPITOM_BWHANA",
+      "target": {
+        "type": "destination",
+        "name": "COCKPITOM_BWHANA"
+      },
+      "description": "TESTE - SCP Portal to Hana BW on Premisse"
+    }, 
+    {
+      "path": "/SAP_Gateway",
+      "target": {
+        "type": "destination",
+        "name": "SAP_Gateway"
+      },
+      "description": "Destination to Odata Provisioning Services"
+    },
+    {
+      "path": "/HIW_PRD/E/COCKPITOM/XS_APP/ZBPODATAPMCOCKPITOM.xsodata",
+      "target": {
+        "type": "destination",
+        "name": "COCKPITOM_BWHANA"
+      },
+      "description": "SCP PORTAL to Hana BW ONPREMISE Connection using Interface user"
+    }
+  ],
+  "sendWelcomeFileRedirect": true
+}

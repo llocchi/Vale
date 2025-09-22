@@ -1,0 +1,16 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog
+		title="{i18n>titleDeposit}"
+		class="sapUiPopupWithPadding"
+		items="{oModelCockpitOM>/FiltroDepositoSet}"
+		growingThreshold="20"
+		search="_handleValueHelpSearchCenterFilter($event, 'DepositoDenomicacao')"
+		confirm="_handleValueHelpSelected"
+		cancel="_handleValueHelpClose">
+		<StandardListItem
+			title="{oModelCockpitOM>Deposito}"
+			description="{oModelCockpitOM>Denomicacao}" />
+	</SelectDialog>
+</core:FragmentDefinition>

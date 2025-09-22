@@ -1,0 +1,9 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Popover title="{i18n>ttlAceitarNotaManu}" xmlns:l="sap.ui.layout" class="sapUiContentPadding" contentWidth="auto" contentHeight="auto"
+		placement="Top">
+		<FlexBox direction="Column">
+			<Button text="{i18n>textAceitar}" width="100%" press="onAcceptApprove"/>
+			<Button text="{i18n>textAceitar}" width="100%" press="onCancelApprove"/>
+		</FlexBox>
+	</Popover>
+</core:FragmentDefinition>

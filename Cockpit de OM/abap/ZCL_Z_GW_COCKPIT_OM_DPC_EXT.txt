@@ -1,0 +1,2713 @@
+class ZCL_Z_GW_COCKPIT_OM_DPC_EXT definition
+  public
+  inheriting from ZCL_Z_GW_COCKPIT_OM_DPC
+  create public .
+
+public section.
+
+  types:
+    BEGIN OF ty_operation,
+        orderid TYPE viaufks-aufnr.
+            INCLUDE TYPE bapi_alm_order_operation_e.
+    TYPES: END OF ty_operation .
+  types:
+    BEGIN OF ty_maps,
+        orderid TYPE viaufks-aufnr.
+            INCLUDE TYPE bapi_alm_order_prt_e.
+    TYPES: END OF ty_maps .
+  types:
+    BEGIN OF ty_ordemchecklist,
+        aufnr    TYPE c LENGTH 12,
+        cndfs    TYPE c LENGTH 40,
+        racs     TYPE c LENGTH 40,
+        intrua   TYPE c LENGTH 40,
+        intbloq  TYPE c LENGTH 40,
+        prepativ TYPE c LENGTH 40,
+        equipmov TYPE c LENGTH 1024,
+        andaime  TYPE c LENGTH 1,
+        locreq   TYPE c LENGTH 1024,
+        ferrinst TYPE c LENGTH 40,
+        talha    TYPE c LENGTH 40,
+        desmob   TYPE c LENGTH 40,
+        mataprov TYPE c LENGTH 40,
+        apoioop  TYPE c LENGTH 40,
+        srvapoio TYPE c LENGTH 1024,
+      END OF ty_ordemchecklist .
+  types:
+    BEGIN OF ty_order_pts_control,
+        werks_emit TYPE c LENGTH 4,
+        arbpl_emit TYPE c LENGTH 8,
+        ptsjustnec TYPE c LENGTH 80,
+        ptsobs     TYPE flag,
+        art_actv   TYPE flag,
+        art_nr     TYPE c LENGTH 20,
+        line       TYPE c LENGTH 132,
+      END OF ty_order_pts_control .
+  types:
+    ty_t_operations TYPE STANDARD TABLE OF ty_operation .
+  types:
+    ty_t_pts_control TYPE STANDARD TABLE OF ty_order_pts_control .
+  types:
+    ty_t_components TYPE STANDARD TABLE OF bapi_alm_order_component_e .
+  types:
+    ty_t_relations TYPE STANDARD TABLE OF bapi_alm_order_relation_export .
+  types:
+    ty_t_maps TYPE STANDARD TABLE OF ty_maps .
+  types TY_T_CHECKLIST type TY_ORDEMCHECKLIST .
+
+  data T_OPERATIONS type TY_T_OPERATIONS .
+  data T_COMPONENTS type TY_T_COMPONENTS .
+  data T_RELATIONS type TY_T_RELATIONS .
+  data T_CHECKLIST type TY_T_CHECKLIST .
+  data T_PTS_CONTROL type TY_T_PTS_CONTROL .
+
+  methods /IWBEP/IF_MGW_APPL_SRV_RUNTIME~CREATE_DEEP_ENTITY
+    redefinition .
+  methods /IWBEP/IF_MGW_APPL_SRV_RUNTIME~CREATE_STREAM
+    redefinition .
+  methods /IWBEP/IF_MGW_APPL_SRV_RUNTIME~EXECUTE_ACTION
+    redefinition .
+protected section.
+
+  methods AJUSTE_REVISAOSE_CREATE_ENTITY
+    redefinition .
+  methods AJUSTE_REVISAOSE_GET_ENTITYSET
+    redefinition .
+  methods BASELINESAVESET_GET_ENTITYSET
+    redefinition .
+  methods COPYLONGTEXTSSET_GET_ENTITY
+    redefinition .
+  methods DADOSCOMPLEMENTA_GET_ENTITY
+    redefinition .
+  methods DOWNLOADPROGOPER_GET_ENTITYSET
+    redefinition .
+  methods FILTROBASELINE_GET_ENTITYSET
+    redefinition .
+  methods FILTROCENTROLOCA_GET_ENTITYSET
+    redefinition .
+  methods FILTROCENTROSET_GET_ENTITYSET
+    redefinition .
+  methods FILTROCENTROTR01_GET_ENTITYSET
+    redefinition .
+  methods FILTROCENTROTRAB_GET_ENTITYSET
+    redefinition .
+  methods FILTROCHAVECON01_GET_ENTITYSET
+    redefinition .
+  methods FILTROCHAVECONTR_GET_ENTITYSET
+    redefinition .
+  methods FILTROCONDICAOIN_GET_ENTITYSET
+    redefinition .
+  methods FILTROCONTRATOSE_GET_ENTITYSET
+    redefinition .
+  methods FILTRODEPOSITOSE_GET_ENTITYSET
+    redefinition .
+  methods FILTROEQUIPAMENT_GET_ENTITYSET
+    redefinition .
+  methods FILTROFORNECEDOR_GET_ENTITYSET
+    redefinition .
+  methods FILTROGRPCOMPRAD_GET_ENTITYSET
+    redefinition .
+  methods FILTROGRPPLANEJA_GET_ENTITYSET
+    redefinition .
+  methods FILTROGRUIPOLIST_GET_ENTITYSET
+    redefinition .
+  methods FILTROLOCALINSTA_GET_ENTITYSET
+    redefinition .
+  methods FILTROLOTESET_GET_ENTITYSET
+    redefinition .
+  methods FILTROMAPSET_GET_ENTITYSET
+    redefinition .
+  methods FILTROMATERIALSE_GET_ENTITYSET
+    redefinition .
+  methods FILTROOPERACAOSE_GET_ENTITYSET
+    redefinition .
+  methods FILTROORDEMMANUT_GET_ENTITYSET
+    redefinition .
+  methods FILTROORGCOMPRAS_GET_ENTITYSET
+    redefinition .
+  methods FILTROPARTNUMBER_GET_ENTITYSET
+    redefinition .
+  methods FILTROPONTODESCA_GET_ENTITYSET
+    redefinition .
+  methods FILTRORELEVANCIA_GET_ENTITYSET
+    redefinition .
+  methods FILTROREQUSICAOC_GET_ENTITYSET
+    redefinition .
+  methods FILTRORESERVASET_GET_ENTITYSET
+    redefinition .
+  methods FILTRORESPONSAVE_GET_ENTITYSET
+    redefinition .
+  methods FILTROREVISAOSET_GET_ENTITYSET
+    redefinition .
+  methods FILTROSTATUSSET_GET_ENTITYSET
+    redefinition .
+  methods FILTROSTATUSSIST_GET_ENTITYSET
+    redefinition .
+  methods FILTROSTATUSUSUA_GET_ENTITYSET
+    redefinition .
+  methods FILTROTIPOATIVID_GET_ENTITYSET
+    redefinition .
+  methods FILTROTIPONOTASE_GET_ENTITYSET
+    redefinition .
+  methods FILTROTIPOORDE01_GET_ENTITYSET
+    redefinition .
+  methods FILTROTIPOORDEMS_GET_ENTITYSET
+    redefinition .
+  methods FILTROTIPOROTEIR_GET_ENTITYSET
+    redefinition .
+  methods FILTROUNIDADESET_GET_ENTITYSET
+    redefinition .
+  methods FLAGREVISION186S_GET_ENTITYSET
+    redefinition .
+  methods LONGTEXTSET_CREATE_ENTITY
+    redefinition .
+  methods LONGTEXTSET_GET_ENTITY
+    redefinition .
+  methods LONGTEXTSET_UPDATE_ENTITY
+    redefinition .
+  methods MAPSET_GET_ENTITYSET
+    redefinition .
+  methods NOTAANEXOCONTEUD_GET_ENTITY
+    redefinition .
+  methods NOTAANEXOSET_GET_ENTITY
+    redefinition .
+  methods NOTAANEXOSET_GET_ENTITYSET
+    redefinition .
+*  methods LOCALINSTALACAOS_GET_ENTITYSET
+*    redefinition .
+  methods NOTAMANUTENCAOSE_GET_ENTITY
+    redefinition .
+  methods NOTAMANUTENCAOSE_GET_ENTITYSET
+    redefinition .
+  methods NOTATIPOORDEMSET_GET_ENTITY
+    redefinition .
+  methods NOTATIPOORDEMSET_GET_ENTITYSET
+    redefinition .
+  methods ORDEMCHECKLISTSE_GET_ENTITY
+    redefinition .
+  methods ORDEMCOMPONTENTE_GET_ENTITYSET
+    redefinition .
+  methods ORDEMDEPENDENTES_GET_ENTITYSET
+    redefinition .
+  methods ORDEMMAPSET_GET_ENTITYSET
+    redefinition .
+  methods ORDEMOPERACAOSET_GET_ENTITYSET
+    redefinition .
+  methods ORDEMORDENACAOSE_GET_ENTITYSET
+    redefinition .
+  methods ORDEMPARAMGRAVAC_CREATE_ENTITY
+    redefinition .
+  methods ORDEMPARAMGRAVAC_GET_ENTITYSET
+    redefinition .
+  methods ORDEMPTSARTSET_GET_ENTITYSET
+    redefinition .
+  methods ORDEMPTSCONTROLS_GET_ENTITYSET
+    redefinition .
+  methods ORDEMPTSOPERACAO_GET_ENTITYSET
+    redefinition .
+  methods ORDEMPTSPROSET_GET_ENTITYSET
+    redefinition .
+  methods ORDEMPTSSET_GET_ENTITYSET
+    redefinition .
+  methods ORDENSMANUTENCAO_GET_ENTITY
+    redefinition .
+  methods ORDENSMANUTENCAO_GET_ENTITYSET
+    redefinition .
+  methods REQUISICAOSET_GET_ENTITYSET
+    redefinition .
+  methods RESERVASET_GET_ENTITYSET
+    redefinition .
+  methods TAREFAORDENACAOS_GET_ENTITYSET
+    redefinition .
+  methods TAREFASET_GET_01_GET_ENTITYSET
+    redefinition .
+  methods TAREFASET_GET_ENTITYSET
+    redefinition .
+  methods TXLONGOOPERACAOS_GET_ENTITYSET
+    redefinition .
+  methods CAPACIDADECENTRO_GET_ENTITYSET
+    redefinition .
+private section.
+
+  data TESTE type CHAR1 .
+  data T_MAPS type TY_T_MAPS .
+ENDCLASS.
+
+
+
+CLASS ZCL_Z_GW_COCKPIT_OM_DPC_EXT IMPLEMENTATION.
+
+
+METHOD /iwbep/if_mgw_appl_srv_runtime~create_deep_entity.
+  "  DATA: lr_deep_entity TYPE zcl_z_gw_cockpit_om_mpc_ext=>ts_notification.
+
+  "  DATA lo_dp_facade        TYPE REF TO /iwbep/if_mgw_dp_int_facade.
+  "  DATA lo_destination_finder TYPE REF TO /iwbep/if_destin_finder.
+  "  DATA lv_destination      TYPE rfcdest.
+
+  "  io_data_provider->read_entry_data(
+  " IMPORTING
+  " es_data = lr_deep_entity ).
+
+  "  lo_dp_facade         ?= /iwbep/if_mgw_conv_srv_runtime~get_dp_facade( ).
+  "  lo_destination_finder = lo_dp_facade->get_destination_finder( ).
+  "  lv_destination        = lo_destination_finder->get_rfc_destination_via_rout( ).
+
+
+
+
+  "  copy_data_to_ref(
+  "       EXPORTING
+  "       is_data = lr_deep_entity
+  "       CHANGING
+  "       cr_data = er_deep_entity.
+  "       ).
+  DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+  DATA: lv_entity_set_name  TYPE /iwbep/mgw_tech_name,
+        ls_ordem_manutencao TYPE zcl_z_gw_cockpit_om_mpc_ext=>ts_ordemmanutencao,
+        iv_aufnr            TYPE aufnr,
+        r_result            TYPE zclbppm_cockpit_om=>ts_deep_status_usuario,
+        r_resultrev         TYPE zclbppm_cockpit_om=>ty_ajuste_revisao2,
+        r_resultop          TYPE zclbppm_cockpit_om=>ty_programar_operacao,
+        r_resultcap         TYPE zclbppm_cockpit_om=>ty_capacidade_ct,
+        r_resultbline       TYPE zclbppm_cockpit_om=>ty_baseline_salvar,
+        ls_bline_return     TYPE zcl_z_gw_cockpit_om_mpc=>ts_baseline,
+        ev_msg_erro         TYPE string,
+        er_msg_erro         TYPE bapi_msg.
+
+
+  lv_entity_set_name = io_tech_request_context->get_entity_set_name( ).
+
+  CREATE OBJECT lo_cockpit.
+
+  CASE lv_entity_set_name.
+    WHEN 'OrdemManutencaoSet'.
+
+      lo_cockpit->create_deep_order(
+        EXPORTING
+          iv_entity_name          = iv_entity_name
+          iv_entity_set_name      = iv_entity_set_name
+          iv_source_name          = iv_source_name
+          io_data_provider        = io_data_provider
+          it_key_tab              = it_key_tab
+          it_navigation_path      = it_navigation_path
+          io_expand               = io_expand
+          io_tech_request_context = io_tech_request_context
+
+        IMPORTING
+          er_ordem                = iv_aufnr
+          ev_msg_erro             = ev_msg_erro
+
+      ).
+
+      ls_ordem_manutencao = lo_cockpit->get_order_single( EXPORTING aufnr = iv_aufnr
+                                                            ).
+      me->copy_data_to_ref( EXPORTING is_data = ls_ordem_manutencao
+                            CHANGING cr_data = er_deep_entity ).
+
+    WHEN 'StatusUsuarioCabSet'.
+
+      r_result = lo_cockpit->create_deep_status(
+        EXPORTING
+          iv_entity_name          = iv_entity_name
+          iv_entity_set_name      = iv_entity_set_name
+          iv_source_name          = iv_source_name
+          io_data_provider        = io_data_provider
+          it_key_tab              = it_key_tab
+          it_navigation_path      = it_navigation_path
+          io_expand               = io_expand
+          io_tech_request_context = io_tech_request_context
+
+        IMPORTING
+          ev_msg_erro = ev_msg_erro
+      ).
+
+      me->copy_data_to_ref( EXPORTING is_data = r_result
+                            CHANGING cr_data = er_deep_entity ).
+
+    WHEN 'Ajuste_revisaoSet'.
+
+      r_resultrev = lo_cockpit->ajuste_revision_programador(
+        EXPORTING
+          iv_entity_name          = iv_entity_name
+          iv_entity_set_name      = iv_entity_set_name
+          iv_source_name          = iv_source_name
+          io_data_provider        = io_data_provider
+          it_key_tab              = it_key_tab
+          it_navigation_path      = it_navigation_path
+          io_expand               = io_expand
+          io_tech_request_context = io_tech_request_context
+
+        IMPORTING
+          ev_msg_erro = ev_msg_erro
+      ).
+
+      me->copy_data_to_ref( EXPORTING is_data = r_resultrev
+                            CHANGING cr_data = er_deep_entity ).
+
+
+    WHEN 'Programar_OperacaoSet'.
+
+      r_resultop = lo_cockpit->programar_operacao(
+        EXPORTING
+          iv_entity_name          = iv_entity_name
+          iv_entity_set_name      = iv_entity_set_name
+          iv_source_name          = iv_source_name
+          io_data_provider        = io_data_provider
+          it_key_tab              = it_key_tab
+          it_navigation_path      = it_navigation_path
+          io_expand               = io_expand
+          io_tech_request_context = io_tech_request_context
+
+        IMPORTING
+          ev_msg_erro = ev_msg_erro
+      ).
+
+      me->copy_data_to_ref( EXPORTING is_data = r_resultop
+                            CHANGING cr_data = er_deep_entity ).
+
+    WHEN 'Ajuste_Capacidade_CTSet'.
+
+      r_resultcap = lo_cockpit->ajuste_capacidade_ct(
+        EXPORTING
+          iv_entity_name          = iv_entity_name
+          iv_entity_set_name      = iv_entity_set_name
+          iv_source_name          = iv_source_name
+          io_data_provider        = io_data_provider
+          it_key_tab              = it_key_tab
+          it_navigation_path      = it_navigation_path
+          io_expand               = io_expand
+          io_tech_request_context = io_tech_request_context
+
+        IMPORTING
+          ev_msg_erro = ev_msg_erro
+      ).
+
+      me->copy_data_to_ref( EXPORTING is_data = r_resultcap
+                            CHANGING cr_data = er_deep_entity ).
+
+    WHEN 'BaseLineSet'.
+
+      r_resultbline = lo_cockpit->save_baseline(
+        EXPORTING
+          iv_entity_name          = iv_entity_name
+          iv_entity_set_name      = iv_entity_set_name
+          iv_source_name          = iv_source_name
+          io_data_provider        = io_data_provider
+          it_key_tab              = it_key_tab
+          it_navigation_path      = it_navigation_path
+          io_expand               = io_expand
+          io_tech_request_context = io_tech_request_context
+
+        IMPORTING
+          ev_msg_erro = ev_msg_erro
+      ).
+
+
+
+      me->copy_data_to_ref( EXPORTING is_data = r_resultbline
+                            CHANGING cr_data = er_deep_entity ).
+
+      "Início - C0689353 - 30/06/2025 - Divisão de operações
+    WHEN 'DownloadProgOperacaoSet'.
+      DATA(lo_programacao_download) = NEW zclbppm_programacao_download( io_data_provider = io_data_provider ).
+
+      IF lo_programacao_download IS BOUND.
+        DATA(wa_payload) = lo_programacao_download->download_csv_base64( ).
+      ENDIF.
+
+      me->copy_data_to_ref( EXPORTING is_data = wa_payload
+                            CHANGING  cr_data = er_deep_entity ).
+      "Fim - C0689353 - 30/06/2025 - Divisão de operações
+  ENDCASE.
+
+  IF ev_msg_erro IS NOT INITIAL.
+    er_msg_erro = ev_msg_erro.
+
+    RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+      EXPORTING
+        textid           = /iwbep/cx_mgw_busi_exception=>business_error
+        http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+        message          = er_msg_erro.
+  ENDIF.
+
+ENDMETHOD.
+
+
+  METHOD /iwbep/if_mgw_appl_srv_runtime~create_stream.
+
+    TYPES: BEGIN OF ty_file,
+             file     TYPE string,
+             mimetype TYPE string,
+           END OF ty_file.
+
+    DATA: lcl_att TYPE REF TO zclbppm_cockpit_om_attachm.
+
+    DATA: ls_file  TYPE ty_file,
+          lv_error TYPE string.
+
+    CREATE OBJECT lcl_att.
+
+    CALL METHOD lcl_att->save_attach
+      EXPORTING
+        iv_file_xstring = is_media_resource-value
+        iv_slug         = iv_slug
+        iv_mime_type    = is_media_resource-mime_type
+      RECEIVING
+        ev_error        = lv_error.
+
+    IF lv_error IS INITIAL.
+      copy_data_to_ref( EXPORTING is_data = ls_file
+                        CHANGING cr_data = er_entity ).
+    ELSE.
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid            = /iwbep/cx_mgw_busi_exception=>business_error_unlimited
+          message_unlimited = lv_error.
+    ENDIF.
+
+  ENDMETHOD.
+
+
+  method /IWBEP/IF_MGW_APPL_SRV_RUNTIME~EXECUTE_ACTION.
+    DATA: outil TYPE REF TO ZCLBPPM_COCKPIT_UTIL,
+          EV_MSG_ERRO TYPE STRING,
+          ER_MSG_ERRO TYPE bapi_msg.
+
+    CREATE OBJECT outil.
+      CALL METHOD outil->execute_action
+        EXPORTING
+          iv_action_name          = iv_action_name
+          it_parameter            = it_parameter
+          io_tech_request_context = io_tech_request_context
+        IMPORTING
+          er_data                 = er_data
+          EV_MSG_ERRO             = EV_MSG_ERRO
+          .
+
+      IF EV_MSG_ERRO is not INITIAL.
+        ER_MSG_ERRO = EV_MSG_ERRO.
+
+        RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+          EXPORTING
+            textid           = /iwbep/cx_mgw_busi_exception=>business_error
+            http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+            message          = ER_MSG_ERRO.
+      ENDIF.
+  endmethod.
+
+
+  method AJUSTE_REVISAOSE_CREATE_ENTITY.
+**TRY.
+*CALL METHOD SUPER->AJUSTE_REVISAOSE_CREATE_ENTITY
+*  EXPORTING
+*    IV_ENTITY_NAME          =
+*    IV_ENTITY_SET_NAME      =
+*    IV_SOURCE_NAME          =
+*    IT_KEY_TAB              =
+**    io_tech_request_context =
+*    IT_NAVIGATION_PATH      =
+**    io_data_provider        =
+**  IMPORTING
+**    er_entity               =
+*    .
+** CATCH /iwbep/cx_mgw_busi_exception .
+** CATCH /iwbep/cx_mgw_tech_exception .
+**ENDTRY.
+
+*    DATA: ls_return TYPE zcl_z_gw_cockpit_om_mpc=>ts_ajuste_revisao.
+*    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+*
+** Read Request Data
+*    io_data_provider->read_entry_data( IMPORTING es_data = ls_return ).
+*
+*CALL METHOD lo_cockpit->ajuste_revisao_programador
+**  EXPORTING
+**    flag_teste         =
+*CHANGING
+*   ct_update_revision =  ls_return.
+*
+*  er_entity = ls_return.
+
+  endmethod.
+
+
+  method AJUSTE_REVISAOSE_GET_ENTITYSET.
+**TRY.
+*CALL METHOD SUPER->AJUSTE_REVISAOSE_GET_ENTITYSET
+*  EXPORTING
+*    IV_ENTITY_NAME           =
+*    IV_ENTITY_SET_NAME       =
+*    IV_SOURCE_NAME           =
+*    IT_FILTER_SELECT_OPTIONS =
+*    IS_PAGING                =
+*    IT_KEY_TAB               =
+*    IT_NAVIGATION_PATH       =
+*    IT_ORDER                 =
+*    IV_FILTER_STRING         =
+*    IV_SEARCH_STRING         =
+**    io_tech_request_context  =
+**  IMPORTING
+**    et_entityset             =
+**    es_response_context      =
+*    .
+** CATCH /iwbep/cx_mgw_busi_exception .
+** CATCH /iwbep/cx_mgw_tech_exception .
+**ENDTRY.
+  endmethod.
+
+
+  method BASELINESAVESET_GET_ENTITYSET.
+**TRY.
+*CALL METHOD SUPER->BASELINESAVESET_GET_ENTITYSET
+*  EXPORTING
+*    IV_ENTITY_NAME           =
+*    IV_ENTITY_SET_NAME       =
+*    IV_SOURCE_NAME           =
+*    IT_FILTER_SELECT_OPTIONS =
+*    IS_PAGING                =
+*    IT_KEY_TAB               =
+*    IT_NAVIGATION_PATH       =
+*    IT_ORDER                 =
+*    IV_FILTER_STRING         =
+*    IV_SEARCH_STRING         =
+**    io_tech_request_context  =
+**  IMPORTING
+**    et_entityset             =
+**    es_response_context      =
+*    .
+** CATCH /iwbep/cx_mgw_busi_exception .
+** CATCH /iwbep/cx_mgw_tech_exception .
+**ENDTRY.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+
+
+    et_entityset = lo_cockpit->get_flagbaselinesave( lt_filter ).
+  endmethod.
+
+
+  METHOD capacidadecentro_get_entityset.
+**********************************************************************
+*                                                                    *
+*            ********************************************            *
+*            *                   VALE                   *            *
+*            *        CONFIDENTIAL & PROPRIETARY        *            *
+*            *        ALL RIGHTS RESERVED               *            *
+*            ********************************************            *
+*                                                                    *
+**********************************************************************
+* PROGRAM NAME   : Método  CAPACIDADECENTRO_GET_ENTITYSET            *
+* PROGRAM TITLE  :  Workcenter capacity                              *
+* DESCRIPTION    : Workcenter capacity                               *
+* PROGRAMMER     : Gabriel Vilarim                                   *
+* DATE           : 09/07/2025                                        *
+* REQUEST        : ED0K9C0S89                                        *
+*                                                                    *
+*--------------------------------------------------------------------*
+* CHANGE LOG:                                                        *
+* CHG  DATE        AUTHOR        REQUEST #   DESCRIPTION             *
+* 001  09/07/2025  Gabriel V.    ED0K9C0S89  INITIAL CODE            *
+*                                                                    *
+**********************************************************************
+
+    CONSTANTS: c_init           TYPE cycrhd_tab-funktion1 VALUE 'INIT',
+               c_type_parameter TYPE rsscr_kind VALUE 'P',
+               c_name           TYPE rvari_vnam VALUE 'OV.PM_PROFILECAPWORKCENTER',
+               c_arbpl          TYPE cy_fifeld VALUE 'ARBPL',
+               c_werks          TYPE cy_fifeld VALUE 'CRHDWERKS',
+               c_centro_trab    TYPE dstring VALUE 'CentroTrabalho',
+               c_planta         TYPE dstring VALUE 'Planta',
+               c_semana         TYPE dstring VALUE 'Semana',
+               c_pertext        TYPE dstring VALUE 'PERTEXT',
+               c_avail          TYPE dstring VALUE 'AVAIL',
+               c_sched          TYPE dstring VALUE 'SCHED',
+               c_unsched        TYPE dstring VALUE 'UNSCHED',
+               c_schload        TYPE dstring VALUE 'SCH_LOAD',
+               c_unschload      TYPE dstring VALUE 'UNSCHLOAD',
+               c_field          TYPE dstring VALUE 'FIELD',
+               c_1              TYPE numc1 VALUE 1,
+               c_2              TYPE numc1 VALUE 2,
+               c_3              TYPE numc1 VALUE 3,
+               c_4              TYPE numc1 VALUE 4,
+               c_7              TYPE numc1 VALUE 7.
+
+    DATA: wa_rcypp_gen    TYPE rcypp_gen,
+          t_fill_tab      TYPE STANDARD TABLE OF cyfil_tab,
+          wa_entityset    TYPE zcl_z_gw_cockpit_om_mpc=>ts_capacidadecentrotrabalho,
+          t_per_tab       TYPE STANDARD TABLE OF cyper_tab,
+          t_rcypp_per_tab TYPE STANDARD TABLE OF rcypp_per,
+          v_first_day     TYPE dats.
+
+    " Recupera o perfil salvo na TVARV
+    SELECT low
+      FROM tvarvc
+      INTO TABLE @DATA(lt_tvarv)
+      WHERE name EQ @c_name
+        AND type EQ @c_type_parameter.
+
+    IF sy-subrc EQ 0.
+      DATA(v_profile_id) = VALUE tcy30-profile_id( lt_tvarv[ 1 ]-low DEFAULT space ).
+    ENDIF.
+
+    " Insere os filtros para utiliza-los na função
+    APPEND VALUE #(
+      filgru = '00'
+      feld = c_werks
+      sign = if_fsbp_const_range=>sign_include
+      option = if_fsbp_const_range=>option_equal
+      low = VALUE #(
+        it_filter_select_options[ property = c_planta ]-select_options[ 1 ]-low OPTIONAL
+      )
+    ) TO t_fill_tab.
+
+    APPEND VALUE #(
+      filgru = '00'
+      feld = c_arbpl
+      sign = if_fsbp_const_range=>sign_include
+      option = if_fsbp_const_range=>option_equal
+      low = to_upper(
+        VALUE #(
+          it_filter_select_options[ property = c_centro_trab ]-select_options[ 1 ]-low OPTIONAL
+          ) )
+    ) TO t_fill_tab.
+
+    sy-batch = abap_true.
+
+    " Exporta os dados para utilizar dentro da função
+    EXPORT v_cockpit_om
+      FROM abap_true TO MEMORY ID 'COCKPIT_OM_FLAG'.
+
+    " Recupera os dados da capacidade do centro de trabalho
+    CALL FUNCTION 'ZCY01_EXTERNAL_INTERFACE'
+      EXPORTING
+        function             = c_init
+        profile_id           = v_profile_id
+        save_popup_imp       = abap_true
+        reset_all_tables_imp = abap_true
+      TABLES
+        fil_tab              = t_fill_tab.
+
+    " Recupera da memória os dados da capacidade do centro de trabalho
+    IMPORT rcypp_per_tab TO t_rcypp_per_tab
+           per_tab TO t_per_tab
+      FROM MEMORY ID 'COCKPIT_OM_WCENTER_CAP'.
+
+    FREE MEMORY ID 'COCKPIT_OM_WCENTER_CAP'.
+
+    IF t_rcypp_per_tab IS NOT INITIAL AND t_per_tab IS NOT INITIAL.
+
+      DATA(v_semana) = VALUE kweek(
+        it_filter_select_options[ property = c_semana ]-select_options[ 1 ]-low OPTIONAL
+      ).
+
+      IF v_semana IS NOT INITIAL.
+
+        " Pega o primeiro dia da semana passada por parâmetro
+        CALL FUNCTION 'HRIQ_WEEK_GET_FIRST_DAY'
+          EXPORTING
+            week         = v_semana
+          IMPORTING
+            date         = v_first_day
+          EXCEPTIONS
+            week_invalid = 1
+            OTHERS       = 2.
+
+        IF sy-subrc EQ 0.
+
+          " Preenche as linhas de retorno da capacidade de forma dinâmica
+          " 1º linha: Retorna os 7 dias baseado na semana escolhida que será exibido no popoup
+          " 2º linha: Retorna as capacidades úteis dos 7 dias
+          " 3º linha: Retorna as capacidades planejadas dos 7 dias
+          " 4º linha: Retorna as necessidades da capacidade do centro dos 7 dias
+          " Esta entidade sempre retornará 4 linhas com 7 dias por se tratar de uma tabela transposta
+          DO c_4 TIMES.
+
+            DATA(v_row) = sy-index.
+            DATA(v_day) = v_first_day.
+
+            DO c_7 TIMES.
+
+              " Verifica o índice do dia da semana
+              READ TABLE t_per_tab INTO DATA(wa_per_tab) WITH KEY datvon = v_day BINARY SEARCH.
+
+              IF sy-subrc EQ 0.
+
+                " Com o índice baseado no dia escolhido, recupera as informações da capacidade
+                DATA(wa_rcypp_per_tab) = VALUE #( t_rcypp_per_tab[ sy-tabix ] OPTIONAL ).
+
+                " Preenche a estrutura de retorno com os campos de field1 até field7
+                DATA(v_component) = SWITCH #( v_row
+                                              WHEN c_1 THEN |{ c_pertext }|
+                                              WHEN c_2 THEN |{ c_avail }|
+                                              WHEN c_3 THEN |{ c_sched }|
+                                              ELSE |{ c_unsched }| ).
+
+                ASSIGN COMPONENT |{ c_field }{ sy-index }| OF STRUCTURE wa_entityset TO FIELD-SYMBOL(<fs_field>).
+
+                CASE v_row.
+                  WHEN 1.
+                    ASSIGN COMPONENT v_component OF STRUCTURE wa_per_tab TO FIELD-SYMBOL(<fs_component>).
+                    DATA(v_component_value) = replace( val = <fs_component>
+                                                       regex = '\.'
+                                                       with = '/'
+                                                       occ = 0
+                                                     ).
+                  WHEN OTHERS.
+                    ASSIGN COMPONENT v_component OF STRUCTURE wa_rcypp_per_tab TO <fs_component>.
+                    v_component_value = <fs_component>.
+
+                    IF v_row EQ c_3 OR v_row EQ 4.
+                      v_component = COND #( WHEN v_row EQ c_3
+                                            THEN |{ c_schload }|
+                                            ELSE |{ c_unschload }|
+                                          ).
+
+                      ASSIGN COMPONENT v_component OF STRUCTURE wa_rcypp_per_tab TO FIELD-SYMBOL(<fs_component2>).
+                      v_component_value = |{ v_component_value } \| { <fs_component2> }|.
+                    ENDIF.
+                ENDCASE.
+
+                <fs_field> = v_component_value.
+                v_day = v_day + 1.
+              ENDIF.
+            ENDDO.
+
+            APPEND wa_entityset TO et_entityset.
+
+            CLEAR: wa_entityset,
+                   v_component_value.
+
+            UNASSIGN: <fs_field>,
+                      <fs_component2>,
+                      <fs_component>.
+          ENDDO.
+        ENDIF.
+      ENDIF.
+    ELSE.
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid           = /iwbep/cx_mgw_busi_exception=>business_error
+          http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+          message          = TEXT-001.
+    ENDIF.
+  ENDMETHOD.
+
+
+  METHOD copylongtextsset_get_entity.
+
+    DATA: ls_return  TYPE zcl_z_gw_cockpit_om_mpc=>ts_copylongtexts,
+          lv_msgerro TYPE string.
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+    LOOP AT it_key_tab INTO DATA(ls_key).
+      CASE ls_key-name.
+        WHEN 'To_Ordem'.
+          ls_return-to_aufnr = ls_key-value.
+        WHEN 'From_Ordem'.
+          ls_return-from_aufnr = ls_key-value.
+        WHEN 'From_TipoRoteiro'.
+          ls_return-from_plnty = ls_key-value.
+        WHEN 'From_ListaTarefas'.
+          ls_return-from_plnnr = ls_key-value.
+        WHEN 'From_NoListaTarefas'.
+          ls_return-from_plnkn = ls_key-value.
+      ENDCASE.
+    ENDLOOP.
+
+    CALL METHOD lo_cockpit->copylongtexts
+      CHANGING
+        c_return = ls_return
+      RECEIVING
+        e_erro   = lv_msgerro.
+
+
+    IF lv_msgerro IS NOT INITIAL.
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid            = /iwbep/cx_mgw_busi_exception=>business_error_unlimited
+          message_unlimited = lv_msgerro.
+    ENDIF.
+
+    er_entity = ls_return.
+
+  ENDMETHOD.
+
+
+  METHOD dadoscomplementa_get_entity.
+
+    DATA: ls_return  TYPE zcl_z_gw_cockpit_om_mpc=>ts_dadoscomplementaresmaterial,
+          lv_msgerro TYPE string.
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+    LOOP AT it_key_tab INTO DATA(ls_key).
+      CASE ls_key-name.
+        WHEN 'Material'.
+          ls_return-matnr = ls_key-value.
+        WHEN 'Centro'.
+          ls_return-werks = ls_key-value.
+        WHEN 'TipoOrdem'.
+          ls_return-auart = ls_key-value.
+      ENDCASE.
+    ENDLOOP.
+
+    er_entity = ls_return.
+
+    CALL METHOD lo_cockpit->get_dadoscomplmaterial
+      CHANGING
+        c_result = er_entity.
+
+    IF er_entity-matnr IS INITIAL.
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid            = /iwbep/cx_mgw_busi_exception=>business_error_unlimited
+          message_unlimited = 'Material não encontrado'.
+    ENDIF.
+
+  ENDMETHOD.
+
+
+  METHOD downloadprogoper_get_entityset.
+**TRY.
+*CALL METHOD SUPER->DOWNLOADPROGOPER_GET_ENTITYSET
+*  EXPORTING
+*    IV_ENTITY_NAME           =
+*    IV_ENTITY_SET_NAME       =
+*    IV_SOURCE_NAME           =
+*    IT_FILTER_SELECT_OPTIONS =
+*    IS_PAGING                =
+*    IT_KEY_TAB               =
+*    IT_NAVIGATION_PATH       =
+*    IT_ORDER                 =
+*    IV_FILTER_STRING         =
+*    IV_SEARCH_STRING         =
+**    io_tech_request_context  =
+**  IMPORTING
+**    et_entityset             =
+**    es_response_context      =
+*    .
+** CATCH /iwbep/cx_mgw_busi_exception .
+** CATCH /iwbep/cx_mgw_tech_exception .
+**ENDTRY.
+  ENDMETHOD.
+
+
+  METHOD filtrobaseline_get_entityset.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+
+    et_entityset = lo_cockpit->get_baseline_list( lt_filter ).
+
+  ENDMETHOD.
+
+
+  method FILTROCENTROLOCA_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    et_entityset = lo_cockpit->get_plantfilter( it_filters = lt_filter
+                                                it_orderby = lt_order
+                                                is_paging  = is_paging ).
+  endmethod.
+
+
+  METHOD filtrocentroset_get_entityset.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    DATA: outil TYPE REF TO ZCLBPPM_COCKPIT_UTIL,
+          lt_filter_select_options TYPE  /iwbep/t_mgw_select_option,
+          EV_MSG_ERRO TYPE STRING,
+          ER_MSG_ERRO TYPE bapi_msg.
+
+    CREATE OBJECT outil.
+    CALL METHOD outil->build_filter_tree
+      EXPORTING
+        iv_propertie1   = 'WERKS'
+        iv_propertie2   = 'NAME1'
+        io_tech_request_context = io_tech_request_context
+      IMPORTING
+        ET_FILTER               = lt_filter_select_options
+        EV_MSG_ERRO             = EV_MSG_ERRO
+        .
+
+    IF EV_MSG_ERRO is not INITIAL.
+      ER_MSG_ERRO = EV_MSG_ERRO.
+
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid           = /iwbep/cx_mgw_busi_exception=>business_error
+          http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+          message          = ER_MSG_ERRO.
+    ENDIF.
+
+    IF lt_filter_select_options is NOT INITIAL.
+      lt_filter[] = lt_filter_select_options.
+    ENDIF.
+
+    et_entityset = lo_cockpit->get_plantfilter( it_filters = lt_filter
+                                                it_orderby = lt_order
+                                                is_paging  = is_paging ).
+
+*    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+*    et_entityset = lo_cockpit->get_plantfilter( ).
+
+  ENDMETHOD.
+
+
+  METHOD filtrocentrotr01_get_entityset.
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+    DATA: outil                    TYPE REF TO zclbppm_cockpit_util,
+          lt_filter_select_options TYPE  /iwbep/t_mgw_select_option,
+          ev_msg_erro              TYPE string,
+          er_msg_erro              TYPE bapi_msg.
+
+    CREATE OBJECT outil.
+    CALL METHOD outil->build_filter_tree
+      EXPORTING
+        iv_propertie1           = 'WERKS'
+        iv_propertie2           = 'FILTER'
+        io_tech_request_context = io_tech_request_context
+      IMPORTING
+        et_filter               = lt_filter_select_options
+        ev_msg_erro             = ev_msg_erro.
+
+    IF ev_msg_erro IS NOT INITIAL.
+      er_msg_erro = ev_msg_erro.
+
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid           = /iwbep/cx_mgw_busi_exception=>business_error
+          http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+          message          = er_msg_erro.
+    ENDIF.
+
+    IF lt_filter_select_options IS NOT INITIAL.
+      lt_filter[] = lt_filter_select_options.
+    ENDIF.
+
+
+    CALL METHOD lo_cockpit->get_centrotrabalhoespec_filter
+      EXPORTING
+        it_filters    = lt_filter
+        it_orderby    = lt_order
+        is_paging     = is_paging
+        i_count       = io_tech_request_context->has_inlinecount( )
+        iv_entityname = iv_entity_name
+      CHANGING
+        r_count       = es_response_context-inlinecount
+      RECEIVING
+        r_result      = et_entityset.
+
+  ENDMETHOD.
+
+
+  METHOD filtrocentrotrab_get_entityset.
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    DATA: v_double_fields TYPE string.
+
+    DATA: outil                    TYPE REF TO zclbppm_cockpit_util,
+          lt_filter_select_options TYPE  /iwbep/t_mgw_select_option,
+          ls_sel_option            TYPE /iwbep/s_cod_select_option,
+          ls_sel_option_aux        TYPE /iwbep/s_cod_select_option,
+          ev_msg_erro              TYPE string,
+          er_msg_erro              TYPE bapi_msg,
+          v_val                    TYPE bapi_msg,
+          v_val_format             TYPE string,
+          v_tam                    TYPE integer.
+
+    FIELD-SYMBOLS:
+      <fs_range_tab>     LIKE LINE OF lt_filter_select_options,
+      <fs_select_option> TYPE /iwbep/s_cod_select_option.
+
+    CREATE OBJECT outil.
+    CALL METHOD outil->build_filter_tree
+      EXPORTING
+        iv_propertie1           = 'ARBPL'
+        iv_propertie2           = 'KTEXT'
+        io_tech_request_context = io_tech_request_context
+      IMPORTING
+        et_filter               = lt_filter_select_options
+        ev_msg_erro             = ev_msg_erro.
+
+    IF ev_msg_erro IS NOT INITIAL.
+      er_msg_erro = ev_msg_erro.
+
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid           = /iwbep/cx_mgw_busi_exception=>business_error
+          http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+          message          = er_msg_erro.
+    ENDIF.
+
+    v_double_fields = ''.
+
+    IF lt_filter_select_options IS NOT INITIAL.
+*     Inicio - Clayton Pereira - Ajuste na busca por Centro de Trabalho - 26.04.2022
+      READ TABLE lt_filter_select_options
+        ASSIGNING FIELD-SYMBOL(<fs_filter_so>) WITH KEY property = 'ARBPL'.
+      IF sy-subrc EQ 0.
+        READ TABLE <fs_filter_so>-select_options
+          ASSIGNING FIELD-SYMBOL(<fs_so>) INDEX 1.
+        IF sy-subrc EQ 0.
+          TRANSLATE <fs_so>-low TO UPPER CASE.
+        ENDIF.
+      ENDIF.
+*     Fim - Clayton Pereira - Ajuste na busca por Centro de Trabalho - 26.04.2022
+
+      READ TABLE lt_filter_select_options INDEX 1 INTO DATA(wa_filter_select_options).
+
+      LOOP AT wa_filter_select_options-select_options INTO ls_sel_option.
+        CLEAR ls_sel_option_aux.
+        MOVE-CORRESPONDING ls_sel_option TO ls_sel_option_aux.
+      ENDLOOP.
+
+      v_val = ls_sel_option_aux-low.
+      v_tam = strlen( v_val ) - 2.
+      v_val_format = ls_sel_option_aux-low+1(v_tam).
+
+      IF v_val_format CO '0123456789'.
+        APPEND INITIAL LINE TO lt_filter_select_options ASSIGNING <fs_range_tab>.
+        <fs_range_tab>-property = 'WERKS'.
+
+        APPEND INITIAL LINE TO <fs_range_tab>-select_options ASSIGNING <fs_select_option>.
+        <fs_select_option>-sign = ls_sel_option_aux-sign.
+        <fs_select_option>-option = ls_sel_option_aux-option.
+        <fs_select_option>-low =  ls_sel_option_aux-low.
+      ENDIF.
+
+      lt_filter[] = lt_filter_select_options.
+      v_double_fields = 'X'.
+    ENDIF.
+
+    et_entityset = lo_cockpit->get_work_center_filter( it_filters = lt_filter
+                                                it_orderby = lt_order
+                                                is_paging  = is_paging
+                                                iv_double_fields = v_double_fields ).
+
+
+  ENDMETHOD.
+
+
+  method FILTROCHAVECON01_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+    DATA: outil TYPE REF TO ZCLBPPM_COCKPIT_UTIL,
+          lt_filter_select_options TYPE  /iwbep/t_mgw_select_option,
+          EV_MSG_ERRO TYPE STRING,
+          ER_MSG_ERRO TYPE bapi_msg.
+
+    CREATE OBJECT outil.
+    CALL METHOD outil->build_filter_tree
+      EXPORTING
+        iv_propertie1   = 'STEUF'
+        iv_propertie2   = 'STFTXT'
+        io_tech_request_context = io_tech_request_context
+      IMPORTING
+        ET_FILTER               = lt_filter_select_options
+        EV_MSG_ERRO             = EV_MSG_ERRO
+        .
+
+    IF EV_MSG_ERRO is not INITIAL.
+      ER_MSG_ERRO = EV_MSG_ERRO.
+
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid           = /iwbep/cx_mgw_busi_exception=>business_error
+          http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+          message          = ER_MSG_ERRO.
+    ENDIF.
+
+    IF lt_filter_select_options is NOT INITIAL.
+      lt_filter[] = lt_filter_select_options.
+    ENDIF.
+
+    et_entityset = lo_cockpit->GET_CHAVE_CONTROLE_MAP( it_filters = lt_filter
+                                                it_orderby = lt_order
+                                                is_paging  = is_paging ).
+  endmethod.
+
+
+  method FILTROCHAVECONTR_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+    DATA: outil TYPE REF TO ZCLBPPM_COCKPIT_UTIL,
+          lt_filter_select_options TYPE  /iwbep/t_mgw_select_option,
+          EV_MSG_ERRO TYPE STRING,
+          ER_MSG_ERRO TYPE bapi_msg.
+
+    CREATE OBJECT outil.
+    CALL METHOD outil->build_filter_tree
+      EXPORTING
+        iv_propertie1   = 'STEUS'
+        iv_propertie2   = 'TXT'
+        io_tech_request_context = io_tech_request_context
+      IMPORTING
+        ET_FILTER               = lt_filter_select_options
+        EV_MSG_ERRO             = EV_MSG_ERRO
+        .
+
+    IF EV_MSG_ERRO is not INITIAL.
+      ER_MSG_ERRO = EV_MSG_ERRO.
+
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid           = /iwbep/cx_mgw_busi_exception=>business_error
+          http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+          message          = ER_MSG_ERRO.
+    ENDIF.
+
+    IF lt_filter_select_options is NOT INITIAL.
+      lt_filter[] = lt_filter_select_options.
+    ENDIF.
+
+    et_entityset = lo_cockpit->GET_CHAVE_CONTROLE( it_filters = lt_filter
+                                                it_orderby = lt_order
+                                                is_paging  = is_paging ).
+  endmethod.
+
+
+  method FILTROCONDICAOIN_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+    DATA: outil TYPE REF TO ZCLBPPM_COCKPIT_UTIL,
+          lt_filter_select_options TYPE  /iwbep/t_mgw_select_option,
+          EV_MSG_ERRO TYPE STRING,
+          ER_MSG_ERRO TYPE bapi_msg.
+
+    CREATE OBJECT outil.
+    CALL METHOD outil->build_filter_tree
+      EXPORTING
+        iv_propertie1   = 'ANLZU'
+        iv_propertie2   = 'ANLZUX'
+        io_tech_request_context = io_tech_request_context
+      IMPORTING
+        ET_FILTER               = lt_filter_select_options
+        EV_MSG_ERRO             = EV_MSG_ERRO
+        .
+
+    IF EV_MSG_ERRO is not INITIAL.
+      ER_MSG_ERRO = EV_MSG_ERRO.
+
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid           = /iwbep/cx_mgw_busi_exception=>business_error
+          http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+          message          = ER_MSG_ERRO.
+    ENDIF.
+
+    IF lt_filter_select_options is NOT INITIAL.
+      lt_filter[] = lt_filter_select_options.
+    ENDIF.
+
+    et_entityset = lo_cockpit->GET_COND_INST_FILTER( it_filters = lt_filter
+                                                it_orderby = lt_order
+                                                is_paging  = is_paging ).
+  endmethod.
+
+
+  method FILTROCONTRATOSE_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+*    et_entityset = lo_cockpit->GET_CONTRACT_FILTER( ).
+
+    et_entityset = lo_cockpit->GET_CONTRACT_FILTER( it_filters = lt_filter
+                                                    it_orderby = lt_order
+                                                    is_paging  = is_paging ).
+  endmethod.
+
+
+  METHOD filtrodepositose_get_entityset.
+
+*    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+*    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+*    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+*
+*    DATA(lo_tools) = NEW zcl_gw_tools( ).
+*
+*    DATA(lv_where) = lo_tools->converte_filterstring_to_where( i_entityname = iv_entity_name
+*                                                               i_filter     = iv_filter_string ).
+*
+*    lt_filter = lo_tools->converte_where_to_filtertable2( it_filters = lt_filter
+*                                                         i_where    = lv_where ).
+*
+*    lt_filter = lo_tools->converte_between_to_interval( lt_filter ).
+*
+*    CLEAR lv_where.
+*    DATA: lv_count TYPE string.
+*
+** Chamada realizada Direto pelo serviço Odata não preenche os dados de Filter
+*    IF ( lt_filter IS INITIAL ).
+*      DATA(where_clause) = io_tech_request_context->get_osql_where_clause( ).
+*      lt_filter = lo_tools->converte_where_to_filtertable( it_filters = lt_filter
+*                                                           i_where    = where_clause ).
+*    ENDIF.
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+    DATA: outil                    TYPE REF TO zclbppm_cockpit_util,
+          lt_filter_select_options TYPE  /iwbep/t_mgw_select_option,
+          ev_msg_erro              TYPE string,
+          er_msg_erro              TYPE bapi_msg.
+
+    CREATE OBJECT outil.
+    CALL METHOD outil->build_filter_tree
+      EXPORTING
+        iv_propertie1           = 'WERKS'
+        iv_propertie2           = 'FILTER'
+        io_tech_request_context = io_tech_request_context
+      IMPORTING
+        et_filter               = lt_filter_select_options
+        ev_msg_erro             = ev_msg_erro.
+
+    IF ev_msg_erro IS NOT INITIAL.
+      er_msg_erro = ev_msg_erro.
+
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid           = /iwbep/cx_mgw_busi_exception=>business_error
+          http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+          message          = er_msg_erro.
+    ENDIF.
+
+    IF lt_filter_select_options IS NOT INITIAL.
+      lt_filter[] = lt_filter_select_options.
+    ENDIF.
+
+
+    CALL METHOD lo_cockpit->get_deposito_filter
+      EXPORTING
+        it_filters    = lt_filter
+        it_orderby    = lt_order
+        is_paging     = is_paging
+        i_count       = io_tech_request_context->has_inlinecount( )
+        iv_entityname = iv_entity_name
+      CHANGING
+        r_count       = es_response_context-inlinecount
+      RECEIVING
+        r_result      = et_entityset.
+
+  ENDMETHOD.
+
+
+  method FILTROEQUIPAMENT_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+    DATA: outil TYPE REF TO ZCLBPPM_COCKPIT_UTIL,
+          lt_filter_select_options TYPE  /iwbep/t_mgw_select_option,
+          EV_MSG_ERRO TYPE STRING,
+          ER_MSG_ERRO TYPE bapi_msg.
+
+    CREATE OBJECT outil.
+    CALL METHOD outil->build_filter_tree
+      EXPORTING
+        iv_propertie1   = 'EQUNR'
+        iv_propertie2   = 'EQKTX'
+        io_tech_request_context = io_tech_request_context
+      IMPORTING
+        ET_FILTER               = lt_filter_select_options
+        EV_MSG_ERRO             = EV_MSG_ERRO
+        .
+
+    IF EV_MSG_ERRO is not INITIAL.
+      ER_MSG_ERRO = EV_MSG_ERRO.
+
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid           = /iwbep/cx_mgw_busi_exception=>business_error
+          http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+          message          = ER_MSG_ERRO.
+    ENDIF.
+
+    IF lt_filter_select_options is NOT INITIAL.
+      lt_filter[] = lt_filter_select_options.
+    ENDIF.
+
+
+    et_entityset = lo_cockpit->GET_EQUIPAMENTO( it_filters = lt_filter
+                                                it_orderby = lt_order
+                                                is_paging  = is_paging ).
+  endmethod.
+
+
+  method FILTROFORNECEDOR_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    et_entityset = lo_cockpit->get_supplier_filter( it_filters = lt_filter
+                                                    it_orderby = lt_order
+                                                     is_paging  = is_paging ).
+*    et_entityset = lo_cockpit->get_supplier_filter( ).
+  endmethod.
+
+
+  METHOD filtrogrpcomprad_get_entityset.
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+    DATA: outil                    TYPE REF TO zclbppm_cockpit_util,
+          lt_filter_select_options TYPE  /iwbep/t_mgw_select_option,
+          ev_msg_erro              TYPE string,
+          er_msg_erro              TYPE bapi_msg.
+
+
+    CREATE OBJECT outil.
+    CALL METHOD outil->build_filter_tree
+      EXPORTING
+        iv_propertie1           = 'EKGRP'
+        iv_propertie2           = 'EKNAM'
+        io_tech_request_context = io_tech_request_context
+      IMPORTING
+        et_filter               = lt_filter_select_options
+        ev_msg_erro             = ev_msg_erro.
+
+    IF ev_msg_erro IS NOT INITIAL.
+      er_msg_erro = ev_msg_erro.
+
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid           = /iwbep/cx_mgw_busi_exception=>business_error
+          http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+          message          = er_msg_erro.
+    ENDIF.
+
+    IF lt_filter_select_options IS NOT INITIAL.
+      lt_filter[] = lt_filter_select_options.
+    ENDIF.
+
+    et_entityset = lo_cockpit->get_grpcompradores_filter( it_filters = lt_filter
+                                                it_orderby = lt_order
+                                                is_paging  = is_paging
+                                                iv_entityname = iv_entity_name ).
+
+  ENDMETHOD.
+
+
+  METHOD filtrogrpplaneja_get_entityset.
+
+*    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+*    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    et_entityset = lo_cockpit->get_planner_group_filter( it_filters = lt_filter
+                                                it_orderby = lt_order
+                                                is_paging  = is_paging  ).
+
+
+  ENDMETHOD.
+
+
+  method FILTROGRUIPOLIST_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    et_entityset = lo_cockpit->GET_GROUPTASKLIST_FILTER( it_filters = lt_filter
+                                                    it_orderby = lt_order
+                                                    is_paging  = is_paging ).
+  endmethod.
+
+
+  METHOD filtrolocalinsta_get_entityset.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    et_entityset = lo_cockpit->get_functional_location_filter( it_filters = lt_filter
+                                                                it_orderby = lt_order
+                                                                is_paging  = is_paging ).
+
+*    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+*    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+*
+*    et_entityset = lo_cockpit->get_functional_location_filter( lt_filter ).
+  ENDMETHOD.
+
+
+  method FILTROLOTESET_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    et_entityset = lo_cockpit->GET_LOTE_FILTER( it_filters = lt_filter
+                                                it_orderby = lt_order
+                                                is_paging  = is_paging ).
+  endmethod.
+
+
+  method FILTROMAPSET_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+    DATA: outil TYPE REF TO ZCLBPPM_COCKPIT_UTIL,
+          lt_filter_select_options TYPE  /iwbep/t_mgw_select_option,
+          EV_MSG_ERRO TYPE STRING,
+          ER_MSG_ERRO TYPE bapi_msg.
+
+    DATA: V_DOUBLE_FIELDS TYPE STRING.
+
+    CREATE OBJECT outil.
+    CALL METHOD outil->build_filter_tree
+      EXPORTING
+        iv_propertie1   = 'SFHNR'
+        iv_propertie2   = 'KTEXT'
+        io_tech_request_context = io_tech_request_context
+      IMPORTING
+        ET_FILTER               = lt_filter_select_options
+        EV_MSG_ERRO             = EV_MSG_ERRO
+        .
+
+    IF EV_MSG_ERRO is not INITIAL.
+      ER_MSG_ERRO = EV_MSG_ERRO.
+
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid           = /iwbep/cx_mgw_busi_exception=>business_error
+          http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+          message          = ER_MSG_ERRO.
+    ENDIF.
+
+    V_DOUBLE_FIELDS = ''.
+
+    IF lt_filter_select_options is NOT INITIAL.
+      lt_filter[] = lt_filter_select_options.
+      V_DOUBLE_FIELDS = 'X'.
+    ENDIF.
+
+    et_entityset = lo_cockpit->GET_MAP_FILTER( it_filters = lt_filter
+                                                    it_orderby = lt_order
+                                                    is_paging  = is_paging
+                                                    IV_DOUBLE_FIELDS = V_DOUBLE_FIELDS ).
+  endmethod.
+
+
+  METHOD filtromaterialse_get_entityset.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+    DATA: outil TYPE REF TO ZCLBPPM_COCKPIT_UTIL,
+          lt_filter_select_options TYPE  /iwbep/t_mgw_select_option,
+          EV_MSG_ERRO TYPE STRING,
+          ER_MSG_ERRO TYPE bapi_msg.
+
+    CREATE OBJECT outil.
+    CALL METHOD outil->build_filter_tree
+      EXPORTING
+        iv_propertie1   = 'MATNR'
+        iv_propertie2   = 'MAKTX'
+        io_tech_request_context = io_tech_request_context
+      IMPORTING
+        ET_FILTER               = lt_filter_select_options
+        EV_MSG_ERRO             = EV_MSG_ERRO
+        .
+
+    IF EV_MSG_ERRO is not INITIAL.
+      ER_MSG_ERRO = EV_MSG_ERRO.
+
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid           = /iwbep/cx_mgw_busi_exception=>business_error
+          http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+          message          = ER_MSG_ERRO.
+    ENDIF.
+
+    IF lt_filter_select_options is NOT INITIAL.
+      lt_filter[] = lt_filter_select_options.
+    ENDIF.
+
+
+    et_entityset = lo_cockpit->get_material_filter( it_filters = lt_filter
+                                                    it_orderby = lt_order
+                                                    is_paging  = is_paging ).
+
+*    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+*    et_entityset = lo_cockpit->get_material_filter( ).
+
+  ENDMETHOD.
+
+
+  method FILTROOPERACAOSE_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    et_entityset = lo_cockpit->GET_FILTRO_OPERACAO( it_filters = lt_filter
+                                                it_orderby = lt_order
+                                                is_paging  = is_paging ).
+  endmethod.
+
+
+  METHOD filtroordemmanut_get_entityset.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    DATA: outil TYPE REF TO ZCLBPPM_COCKPIT_UTIL,
+          lt_filter_select_options TYPE  /iwbep/t_mgw_select_option,
+          EV_MSG_ERRO TYPE STRING,
+          ER_MSG_ERRO TYPE bapi_msg.
+
+    CREATE OBJECT outil.
+    CALL METHOD outil->build_filter_tree
+      EXPORTING
+        iv_propertie1   = 'AUFNR'
+        iv_propertie2   = 'KTEXT'
+        io_tech_request_context = io_tech_request_context
+      IMPORTING
+        ET_FILTER               = lt_filter_select_options
+        EV_MSG_ERRO             = EV_MSG_ERRO
+        .
+
+    IF EV_MSG_ERRO is not INITIAL.
+      ER_MSG_ERRO = EV_MSG_ERRO.
+
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid           = /iwbep/cx_mgw_busi_exception=>business_error
+          http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+          message          = ER_MSG_ERRO.
+    ENDIF.
+
+    IF lt_filter_select_options is NOT INITIAL.
+      lt_filter[] = lt_filter_select_options.
+    ENDIF.
+
+    et_entityset = lo_cockpit->get_order_filter( it_filters = lt_filter
+                                                 it_orderby = lt_order
+                                                 is_paging  = is_paging ).
+
+*    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+*    et_entityset = lo_cockpit->get_order_filter( ).
+
+  ENDMETHOD.
+
+
+  METHOD filtroorgcompras_get_entityset.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    et_entityset = lo_cockpit->get_orgcompras_filter( it_filters = lt_filter
+                                                      it_orderby = lt_order
+                                                      is_paging  = is_paging ).
+  ENDMETHOD.
+
+
+  method FILTROPARTNUMBER_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    et_entityset = lo_cockpit->GET_PARTNUMBER_FILTER( it_filters = lt_filter
+                                                    it_orderby = lt_order
+                                                     is_paging  = is_paging ).
+  endmethod.
+
+
+  method FILTROPONTODESCA_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    et_entityset = lo_cockpit->get_unloading_point_filter( it_filters = lt_filter
+                                                           it_orderby = lt_order
+                                                           is_paging  = is_paging ).
+
+*    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+*    et_entityset = lo_cockpit->get_unloading_point_filter( ).
+
+  endmethod.
+
+
+  METHOD filtrorelevancia_get_entityset.
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    et_entityset = lo_cockpit->get_filtrorelevancia( it_filters = lt_filter
+                                                     it_orderby = lt_order
+                                                     is_paging  = is_paging ).
+
+  ENDMETHOD.
+
+
+  method FILTROREQUSICAOC_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    et_entityset = lo_cockpit->GET_REQUISITION_FILTER( it_filters = lt_filter
+                                                    it_orderby = lt_order
+                                                    is_paging  = is_paging ).
+
+*    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+*    et_entityset = lo_cockpit->GET_REQUISITION_FILTER( ).
+  endmethod.
+
+
+  METHOD filtroreservaset_get_entityset.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    et_entityset = lo_cockpit->get_reservation_filter( it_filters = lt_filter
+                                                    it_orderby = lt_order
+                                                    is_paging  = is_paging ).
+
+*    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+*   et_entityset = lo_cockpit->get_reservation_filter( ).
+
+  ENDMETHOD.
+
+
+  method FILTRORESPONSAVE_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    DATA: outil TYPE REF TO ZCLBPPM_COCKPIT_UTIL,
+          lt_filter_select_options TYPE  /iwbep/t_mgw_select_option,
+          EV_MSG_ERRO TYPE STRING,
+          ER_MSG_ERRO TYPE bapi_msg.
+
+    CREATE OBJECT outil.
+    CALL METHOD outil->build_filter_tree
+      EXPORTING
+        iv_propertie1   = 'PERNR'
+        iv_propertie2   = 'SNAME'
+        io_tech_request_context = io_tech_request_context
+      IMPORTING
+        ET_FILTER               = lt_filter_select_options
+        EV_MSG_ERRO             = EV_MSG_ERRO
+        .
+
+    IF EV_MSG_ERRO is not INITIAL.
+      ER_MSG_ERRO = EV_MSG_ERRO.
+
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid           = /iwbep/cx_mgw_busi_exception=>business_error
+          http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+          message          = ER_MSG_ERRO.
+    ENDIF.
+
+    IF lt_filter_select_options is NOT INITIAL.
+      lt_filter[] = lt_filter_select_options.
+    ENDIF.
+
+    et_entityset = lo_cockpit->get_responsable_filter( it_filters = lt_filter
+                                                    it_orderby = lt_order
+                                                    is_paging  = is_paging ).
+  endmethod.
+
+
+  method FILTROREVISAOSET_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+    DATA: outil TYPE REF TO ZCLBPPM_COCKPIT_UTIL,
+          lt_filter_select_options TYPE  /iwbep/t_mgw_select_option,
+          ls_sel_option        TYPE /iwbep/s_cod_select_option,
+          ls_sel_option_aux    TYPE /iwbep/s_cod_select_option,
+          EV_MSG_ERRO TYPE STRING,
+          ER_MSG_ERRO TYPE bapi_msg,
+          v_val TYPE bapi_msg,
+          v_val_format TYPE STRING,
+          v_tam TYPE integer.
+
+   FIELD-SYMBOLS:
+     <fs_range_tab> LIKE LINE OF lt_filter_select_options ,
+     <fs_select_option> TYPE /iwbep/s_cod_select_option.
+
+    CREATE OBJECT outil.
+    CALL METHOD outil->build_filter_tree
+      EXPORTING
+        iv_propertie1   = 'REVNR'
+        iv_propertie2   = 'REVTX'
+        io_tech_request_context = io_tech_request_context
+      IMPORTING
+        ET_FILTER               = lt_filter_select_options
+        EV_MSG_ERRO             = EV_MSG_ERRO
+        .
+
+    IF EV_MSG_ERRO is not INITIAL.
+      ER_MSG_ERRO = EV_MSG_ERRO.
+
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid           = /iwbep/cx_mgw_busi_exception=>business_error
+          http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+          message          = ER_MSG_ERRO.
+    ENDIF.
+
+    IF lt_filter_select_options is NOT INITIAL.
+      READ TABLE lt_filter_select_options INDEX 1 INTO DATA(wa_filter_select_options).
+
+      LOOP AT wa_filter_select_options-select_options INTO ls_sel_option.
+        CLEAR LS_SEL_OPTION_AUX.
+        MOVE-CORRESPONDING ls_sel_option TO LS_SEL_OPTION_AUX.
+      ENDLOOP.
+
+      v_val = LS_SEL_OPTION_AUX-LOW.
+      v_tam = STRLEN( v_val ) - 2.
+      v_val_format = LS_SEL_OPTION_AUX-LOW+1(v_tam).
+
+      if v_val_format CO '0123456789'.
+        APPEND INITIAL LINE TO lt_filter_select_options ASSIGNING <fs_range_tab>.
+        <fs_range_tab>-property = 'IWERK'.
+
+        APPEND INITIAL LINE TO <fs_range_tab>-select_options ASSIGNING <fs_select_option>.
+        <fs_select_option>-sign = ls_sel_option_aux-SIGN.
+        <fs_select_option>-option = LS_SEL_OPTION_AUX-OPTION.
+        <fs_select_option>-LOW =  LS_SEL_OPTION_AUX-LOW.
+      endif.
+
+      lt_filter[] = lt_filter_select_options.
+    ENDIF.
+
+    et_entityset = lo_cockpit->get_revision_filter( it_filters = lt_filter
+                                                    it_orderby = lt_order
+                                                    is_paging  = is_paging ).
+
+  endmethod.
+
+
+  METHOD filtrostatusset_get_entityset.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    et_entityset = lo_cockpit->get_status_filter( it_filters = lt_filter
+                                                  it_orderby = lt_order
+                                                  is_paging  = is_paging ).
+
+*    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+*    et_entityset = lo_cockpit->get_status_filter( ).
+  ENDMETHOD.
+
+
+  method FILTROSTATUSSIST_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    et_entityset = lo_cockpit->get_system_status_filter( it_filters = lt_filter
+                                                         it_orderby = lt_order
+                                                         is_paging  = is_paging ).
+
+*    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+*    et_entityset = lo_cockpit->get_system_status_filter( ).
+  endmethod.
+
+
+  METHOD filtrostatususua_get_entityset.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    et_entityset = lo_cockpit->get_user_status_filter( it_filters = lt_filter
+                                                    it_orderby = lt_order
+                                                    is_paging  = is_paging ).
+
+
+*    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+*    et_entityset = lo_cockpit->get_user_status_filter( ).
+  ENDMETHOD.
+
+
+  method FILTROTIPOATIVID_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+    DATA: outil TYPE REF TO ZCLBPPM_COCKPIT_UTIL,
+          lt_filter_select_options TYPE  /iwbep/t_mgw_select_option,
+          EV_MSG_ERRO TYPE STRING,
+          ER_MSG_ERRO TYPE bapi_msg.
+
+    CREATE OBJECT outil.
+    CALL METHOD outil->build_filter_tree
+      EXPORTING
+        iv_propertie1   = 'ILART'
+        iv_propertie2   = 'ILATX'
+        io_tech_request_context = io_tech_request_context
+      IMPORTING
+        ET_FILTER               = lt_filter_select_options
+        EV_MSG_ERRO             = EV_MSG_ERRO
+        .
+
+    IF EV_MSG_ERRO is not INITIAL.
+      ER_MSG_ERRO = EV_MSG_ERRO.
+
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid           = /iwbep/cx_mgw_busi_exception=>business_error
+          http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+          message          = ER_MSG_ERRO.
+    ENDIF.
+
+    IF lt_filter_select_options is NOT INITIAL.
+      lt_filter[] = lt_filter_select_options.
+    ENDIF.
+
+    et_entityset = lo_cockpit->get_activitytype_filter( it_filters = lt_filter
+                                                        it_orderby = lt_order
+                                                        is_paging  = is_paging ).
+  endmethod.
+
+
+  method FILTROTIPONOTASE_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    et_entityset = lo_cockpit->GET_NOTIFICATIONTYPE_FILTER( it_filters = lt_filter
+                                                    it_orderby = lt_order
+                                                    is_paging  = is_paging ).
+
+
+  endmethod.
+
+
+  method FILTROTIPOORDE01_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+    DATA: outil TYPE REF TO ZCLBPPM_COCKPIT_UTIL,
+          lt_filter_select_options TYPE  /iwbep/t_mgw_select_option,
+          EV_MSG_ERRO TYPE STRING,
+          ER_MSG_ERRO TYPE bapi_msg.
+
+    CREATE OBJECT outil.
+    CALL METHOD outil->build_filter_tree
+      EXPORTING
+        iv_propertie1   = 'AOBKT'
+        iv_propertie2   = 'AOBTX'
+        io_tech_request_context = io_tech_request_context
+      IMPORTING
+        ET_FILTER               = lt_filter_select_options
+        EV_MSG_ERRO             = EV_MSG_ERRO
+        .
+
+    IF EV_MSG_ERRO is not INITIAL.
+      ER_MSG_ERRO = EV_MSG_ERRO.
+
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid           = /iwbep/cx_mgw_busi_exception=>business_error
+          http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+          message          = ER_MSG_ERRO.
+    ENDIF.
+
+    IF lt_filter_select_options is NOT INITIAL.
+      lt_filter[] = lt_filter_select_options.
+    ENDIF.
+
+    et_entityset = lo_cockpit->GET_TIPO_ORDENACAO( it_filters = lt_filter
+                                                it_orderby = lt_order
+                                                is_paging  = is_paging ).
+  endmethod.
+
+
+  method FILTROTIPOORDEMS_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+    DATA(lo_filter_tree) = io_tech_request_context->get_filter_expression_tree( ).
+
+    et_entityset = lo_cockpit->get_ordertype_filter( it_filters = lt_filter
+                                                    it_orderby = lt_order
+                                                    is_paging  = is_paging ).
+
+*    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+*    et_entityset = lo_cockpit->get_ordertype_filter( ).
+
+  endmethod.
+
+
+  method FILTROTIPOROTEIR_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+    DATA: outil TYPE REF TO ZCLBPPM_COCKPIT_UTIL,
+          lt_filter_select_options TYPE  /iwbep/t_mgw_select_option,
+          EV_MSG_ERRO TYPE STRING,
+          ER_MSG_ERRO TYPE bapi_msg.
+
+    CREATE OBJECT outil.
+    CALL METHOD outil->build_filter_tree
+      EXPORTING
+        iv_propertie1   = 'PLNTY'
+        iv_propertie2   = 'TXT'
+        io_tech_request_context = io_tech_request_context
+      IMPORTING
+        ET_FILTER               = lt_filter_select_options
+        EV_MSG_ERRO             = EV_MSG_ERRO
+        .
+
+    IF EV_MSG_ERRO is not INITIAL.
+      ER_MSG_ERRO = EV_MSG_ERRO.
+
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid           = /iwbep/cx_mgw_busi_exception=>business_error
+          http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+          message          = ER_MSG_ERRO.
+    ENDIF.
+
+    IF lt_filter_select_options is NOT INITIAL.
+      lt_filter[] = lt_filter_select_options.
+    ENDIF.
+
+    et_entityset = lo_cockpit->GET_ROUTETYPE_FILTER( it_filters = lt_filter
+                                                    it_orderby = lt_order
+                                                    is_paging  = is_paging ).
+
+  endmethod.
+
+
+  method FILTROUNIDADESET_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+    DATA: outil TYPE REF TO ZCLBPPM_COCKPIT_UTIL,
+          lt_filter_select_options TYPE  /iwbep/t_mgw_select_option,
+          EV_MSG_ERRO TYPE STRING,
+          ER_MSG_ERRO TYPE bapi_msg.
+
+    CREATE OBJECT outil.
+    CALL METHOD outil->build_filter_tree
+      EXPORTING
+        iv_propertie1   = 'MSEHI'
+        iv_propertie2   = 'MSEHT'
+        io_tech_request_context = io_tech_request_context
+      IMPORTING
+        ET_FILTER               = lt_filter_select_options
+        EV_MSG_ERRO             = EV_MSG_ERRO
+        .
+
+    IF EV_MSG_ERRO is not INITIAL.
+      ER_MSG_ERRO = EV_MSG_ERRO.
+
+      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+        EXPORTING
+          textid           = /iwbep/cx_mgw_busi_exception=>business_error
+          http_status_code = /iwbep/cx_mgw_busi_exception=>gcs_http_status_codes-bad_request
+          message          = ER_MSG_ERRO.
+    ENDIF.
+
+    IF lt_filter_select_options is NOT INITIAL.
+      lt_filter[] = lt_filter_select_options.
+    ENDIF.
+
+    et_entityset = lo_cockpit->GET_UNIDADE_FILTER( it_filters = lt_filter
+                                                    it_orderby = lt_order
+                                                    is_paging  = is_paging ).
+  endmethod.
+
+
+  method FLAGREVISION186S_GET_ENTITYSET.
+**TRY.
+*CALL METHOD SUPER->FLAGREVISION186S_GET_ENTITYSET
+*  EXPORTING
+*    IV_ENTITY_NAME           =
+*    IV_ENTITY_SET_NAME       =
+*    IV_SOURCE_NAME           =
+*    IT_FILTER_SELECT_OPTIONS =
+*    IS_PAGING                =
+*    IT_KEY_TAB               =
+*    IT_NAVIGATION_PATH       =
+*    IT_ORDER                 =
+*    IV_FILTER_STRING         =
+*    IV_SEARCH_STRING         =
+**    io_tech_request_context  =
+**  IMPORTING
+**    et_entityset             =
+**    es_response_context      =
+*    .
+** CATCH /iwbep/cx_mgw_busi_exception .
+** CATCH /iwbep/cx_mgw_tech_exception .
+**ENDTRY.
+
+
+  endmethod.
+
+
+  METHOD longtextset_create_entity.
+
+    DATA: ls_return TYPE zcl_z_gw_cockpit_om_mpc=>ts_longtext.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+* Read Request Data
+    io_data_provider->read_entry_data( IMPORTING es_data = ls_return ).
+
+    CALL METHOD lo_cockpit->save_longtext
+      CHANGING
+        c_result = ls_return.
+
+  ENDMETHOD.
+
+
+  METHOD longtextset_get_entity.
+
+    DATA: ls_return  TYPE zcl_z_gw_cockpit_om_mpc=>ts_longtext,
+          lv_msgerro TYPE string.
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+    LOOP AT it_key_tab INTO DATA(ls_key).
+      CASE ls_key-name.
+        WHEN 'Ordem'.
+          ls_return-aufnr = ls_key-value.
+        WHEN 'OperacaoETexto'.
+          ls_return-vornr = ls_key-value.
+      ENDCASE.
+    ENDLOOP.
+
+    er_entity = ls_return.
+
+    CALL METHOD lo_cockpit->get_longtext
+      CHANGING
+        c_result = er_entity.
+
+
+*    IF lv_msgerro IS NOT INITIAL.
+*      RAISE EXCEPTION TYPE /iwbep/cx_mgw_busi_exception
+*        EXPORTING
+*          textid            = /iwbep/cx_mgw_busi_exception=>business_error_unlimited
+*          message_unlimited = lv_msgerro.
+*    ENDIF.
+
+  ENDMETHOD.
+
+
+  METHOD longtextset_update_entity.
+
+    DATA: ls_return TYPE zcl_z_gw_cockpit_om_mpc=>ts_longtext.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+* Read Request Data
+    io_data_provider->read_entry_data( IMPORTING es_data = ls_return ).
+
+    CALL METHOD lo_cockpit->save_longtext
+      CHANGING
+        c_result = ls_return.
+
+    er_entity = ls_return.
+
+  ENDMETHOD.
+
+
+  method MAPSET_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    CALL METHOD lo_cockpit->GET_MAP_SET
+      EXPORTING
+        it_filters = lt_filter
+        it_orderby = lt_order
+        is_paging  = is_paging
+      RECEIVING
+        r_result   = et_entityset.
+  endmethod.
+
+
+  METHOD notaanexoconteud_get_entity.
+    DATA lt_chaves TYPE zclbppm_cockpit_om=>ty_t_attachment_link.
+    DATA ls_chaves TYPE zclbppm_cockpit_om=>ty_attachment_link.
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+    LOOP AT it_key_tab INTO DATA(ls_key).
+      CASE ls_key-name.
+        WHEN 'DocTipo'.
+          ls_chaves-dokar = ls_key-value.
+        WHEN 'DocNumero'.
+          ls_chaves-doknr = ls_key-value.
+        WHEN 'DocVersao'.
+          ls_chaves-dokvr = ls_key-value.
+        WHEN 'DocParte'.
+          ls_chaves-doktl = ls_key-value.
+      ENDCASE.
+    ENDLOOP.
+
+    IF ls_chaves IS NOT INITIAL.
+      APPEND ls_chaves TO lt_chaves.
+      DATA(ls_return) =  lo_cockpit->get_attachments_of_notif( lt_chaves ).
+
+      er_entity-dokar = ls_chaves-dokar.
+      er_entity-doknr = ls_chaves-doknr.
+      er_entity-dokvr = ls_chaves-dokvr.
+      er_entity-doktl = ls_chaves-doktl.
+
+      er_entity-notaanexoconteudo = ls_return-content.
+      er_entity-notaanexoconteudonome = ls_return-name.
+      er_entity-notaannexoconteudomimetype = ls_return-type.
+    ENDIF.
+
+  ENDMETHOD.
+
+
+  METHOD notaanexoset_get_entity.
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+  ENDMETHOD.
+
+
+  METHOD notaanexoset_get_entityset.
+
+        DATA: BEGIN OF lv_chave,
+            qmnum TYPE qmnum,
+          END OF lv_chave.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+    io_tech_request_context->get_converted_source_keys(
+      IMPORTING
+        es_key_values = lv_chave
+    ).
+
+    et_entityset = lo_cockpit->get_attachments_links( EXPORTING IV_QMNUM = lv_chave-QMNUM ).
+
+
+  ENDMETHOD.
+
+
+  METHOD notamanutencaose_get_entity.
+
+    DATA: BEGIN OF lv_chave,
+            qmnum TYPE qmnum,
+          END OF lv_chave.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+    io_tech_request_context->get_converted_keys(
+      IMPORTING
+        es_key_values = lv_chave
+    ).
+
+
+    er_entity =  lo_cockpit->get_notification_single( lv_chave-qmnum ).
+
+
+  ENDMETHOD.
+
+
+  METHOD notamanutencaose_get_entityset.
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    CALL METHOD lo_cockpit->get_notification_set
+      EXPORTING
+        it_filters = lt_filter
+        it_orderby = lt_order
+        is_paging  = is_paging
+      RECEIVING
+        r_result   = et_entityset.
+
+  ENDMETHOD.
+
+
+  METHOD notatipoordemset_get_entity.
+*   Inicio - Ricardo Ferreira - Retorno do Checklist e TipoOrdem - 10/05/2022
+    DATA: BEGIN OF lv_chave,
+            qmnum TYPE qmnum,
+          END OF lv_chave.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+    LOOP AT it_key_tab INTO DATA(ls_key).
+      CASE ls_key-name.
+        WHEN 'CodNota'.
+          lv_chave-qmnum = ls_key-value.
+      ENDCASE.
+    ENDLOOP.
+
+    CALL METHOD lo_cockpit->get_type_order_checklist
+      EXPORTING
+        i_qmnum         = lv_chave-qmnum
+      IMPORTING
+        e_auart         = er_entity-auart
+        e_intervecao    = er_entity-intervecao
+        e_desemp_funcao = er_entity-desemp_funcao
+        e_plano_sistem  = er_entity-plano_sistem
+        e_esp_sistem    = er_entity-esp_sistem.
+
+*   Fim - Ricardo Ferreira - Retorno do Checklist e TipoOrdem - 10/05/2022
+  ENDMETHOD.
+
+
+  method NOTATIPOORDEMSET_GET_ENTITYSET.
+
+*   Inicio - Ricardo Ferreira - Retorno do Checklist e TipoOrdem - 10/05/2022
+    DATA: BEGIN OF lv_chave,
+            qmnum TYPE qmnum,
+          END OF lv_chave.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+    io_tech_request_context->get_converted_source_keys(
+      IMPORTING
+        es_key_values = lv_chave
+    ).
+    DATA: es_entityset    TYPE ZCL_Z_GW_COCKPIT_OM_MPC=>TS_NOTATIPOORDEM.
+
+    CALL METHOD lo_cockpit->get_type_order_checklist
+      EXPORTING
+        i_qmnum = lv_chave-QMNUM
+      IMPORTING
+        e_auart = es_entityset-auart
+        e_intervecao = es_entityset-intervecao
+        e_desemp_funcao = es_entityset-desemp_funcao
+        e_PLANO_SISTEM = es_entityset-PLANO_SISTEM
+        e_ESP_SISTEM = es_entityset-ESP_SISTEM.
+
+    APPEND es_entityset TO et_entityset.
+
+*   Fim - Ricardo Ferreira - Retorno do Checklist e TipoOrdem - 10/05/2022
+  endmethod.
+
+
+  method ORDEMCHECKLISTSE_GET_ENTITY.
+
+    DATA: BEGIN OF lv_chave,
+            aufnr TYPE aufnr,
+          END OF lv_chave.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+    io_tech_request_context->get_converted_keys(
+      IMPORTING
+        es_key_values = lv_chave
+    ).
+
+    er_entity = lo_cockpit->GET_CHECKLIST(
+      EXPORTING
+        iv_aufnr = lv_chave-AUFNR
+        iv_checklist = me->T_CHECKLIST
+        ).
+
+  endmethod.
+
+
+  METHOD ordemcompontente_get_entityset.
+    DATA: BEGIN OF wl_key,
+            aufnr TYPE aufnr,
+          END OF wl_key.
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+
+
+    io_tech_request_context->get_converted_source_keys( IMPORTING es_key_values = wl_key ).
+
+
+    et_entityset = lo_cockpit->get_components_set( EXPORTING i_key = wl_key it_filters = lt_filter it_components = me->t_components ).
+
+  ENDMETHOD.
+
+
+  method ORDEMDEPENDENTES_GET_ENTITYSET.
+
+        DATA: BEGIN OF lv_chave,
+            aufnr TYPE aufnr,
+          END OF lv_chave,
+           lT_AFKO TYPE TABLE OF AFKO,
+           LS_ENTITYSET TYPE zclbppm_cockpit_om=>ty_sub_order.
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+    io_tech_request_context->get_converted_source_keys(
+      IMPORTING
+        es_key_values = lv_chave
+    ).
+
+    CALL FUNCTION 'ISU_SELECT_DEPENDENT_ORDERS'
+      EXPORTING
+        x_aufnr            = lv_chave
+      tables
+        yt_afko            = lt_afko
+     EXCEPTIONS
+       SYSTEM_ERROR       = 1
+       OTHERS             = 2
+              .
+    IF sy-subrc <> 0.
+      "Não foi necessario tratamento, pois o retorno será sempre vazio em caso de erro.
+    ENDIF.
+
+    LOOP AT lt_afko INTO DATA(ls_afko).
+      ls_entityset-aufnr = ls_afko-aufnr.
+      ls_entityset-maufnr = ls_afko-maufnr.
+      APPEND ls_entityset TO et_entityset.
+    ENDLOOP.
+
+**TRY.
+*CALL METHOD SUPER->ORDEMDEPENDENTES_GET_ENTITYSET
+*  EXPORTING
+*    IV_ENTITY_NAME           =
+*    IV_ENTITY_SET_NAME       =
+*    IV_SOURCE_NAME           =
+*    IT_FILTER_SELECT_OPTIONS =
+*    IS_PAGING                =
+*    IT_KEY_TAB               =
+*    IT_NAVIGATION_PATH       =
+*    IT_ORDER                 =
+*    IV_FILTER_STRING         =
+*    IV_SEARCH_STRING         =
+**    io_tech_request_context  =
+**  IMPORTING
+**    et_entityset             =
+**    es_response_context      =
+*    .
+** CATCH /iwbep/cx_mgw_busi_exception .
+** CATCH /iwbep/cx_mgw_tech_exception .
+**ENDTRY.
+  endmethod.
+
+
+  METHOD ordemmapset_get_entityset.
+    DATA: BEGIN OF wl_key,
+            aufnr TYPE aufnr,
+          END OF wl_key.
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+
+
+    io_tech_request_context->get_converted_source_keys( IMPORTING es_key_values = wl_key ).
+
+
+    et_entityset = lo_cockpit->get_maps_set(
+      EXPORTING
+        i_key = wl_key
+        it_filters = lt_filter
+        IS_PAGING = IS_PAGING
+        it_maps = me->t_maps ).
+
+  ENDMETHOD.
+
+
+  METHOD ordemoperacaoset_get_entityset.
+
+    DATA: BEGIN OF wl_key,
+            aufnr TYPE aufnr,
+          END OF wl_key.
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+
+
+    io_tech_request_context->get_converted_source_keys( IMPORTING es_key_values = wl_key ).
+
+
+    et_entityset = lo_cockpit->get_operations_set( EXPORTING i_key = wl_key it_filters = lt_filter it_operations = me->t_operations ).
+
+  ENDMETHOD.
+
+
+  METHOD ordemordenacaose_get_entityset.
+
+    DATA: BEGIN OF wl_key,
+            aufnr TYPE aufnr,
+          END OF wl_key.
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+
+
+    io_tech_request_context->get_converted_source_keys( IMPORTING es_key_values = wl_key ).
+
+
+    et_entityset = lo_cockpit->get_relations_set( EXPORTING i_key = wl_key it_filters = lt_filter it_relations = me->t_relations ).
+
+  ENDMETHOD.
+
+
+  method ORDEMPARAMGRAVAC_CREATE_ENTITY.
+    DATA(lo_cockpit) = NEW ZCLBPPM_COCKPIT_OM( ).
+
+    DATA: lv_entity_name TYPE /iwbep/mgw_tech_name,
+          ls_ordem_param  TYPE ZCL_Z_GW_COCKPIT_OM_MPC_EXT=>TS_ORDEMPARAMGRAVACAO,
+          iv_aufnr TYPE AUFNR,
+          EV_MSG_ERRO TYPE STRING,
+          ER_MSG_ERRO TYPE bapi_msg.
+
+    lv_entity_name = io_tech_request_context->get_entity_set_name( ).
+
+    ls_ordem_param = lo_cockpit->CREATE_ORDER_PARAM_SAVE(
+                                  IO_DATA_PROVIDER = IO_DATA_PROVIDER
+                                  IO_TECH_REQUEST_CONTEXT = IO_TECH_REQUEST_CONTEXT
+                                  IT_KEY_TAB = IT_KEY_TAB
+                                  IT_NAVIGATION_PATH = IT_NAVIGATION_PATH
+                                  IV_ENTITY_NAME = IV_ENTITY_NAME
+                                  IV_ENTITY_SET_NAME = IV_ENTITY_SET_NAME
+                                  IV_SOURCE_NAME = IV_SOURCE_NAME
+                                 ).
+
+     ER_ENTITY = LS_ORDEM_PARAM.
+  endmethod.
+
+
+  method ORDEMPARAMGRAVAC_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    et_entityset = lo_cockpit->GET_ORDER_PARAM_SAVE( it_filters = lt_filter
+                                                it_orderby = lt_order
+                                                is_paging  = is_paging ).
+  endmethod.
+
+
+  method ORDEMPTSARTSET_GET_ENTITYSET.
+        DATA: BEGIN OF wl_key,
+            aufnr TYPE aufnr,
+          END OF wl_key.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+
+    io_tech_request_context->get_converted_source_keys( IMPORTING es_key_values = wl_key ).
+
+    CALL METHOD lo_cockpit->GET_ART
+      EXPORTING
+        aufnr = wl_key-aufnr
+      RECEIVING rt_art = et_entityset.
+
+    endmethod.
+
+
+  method ORDEMPTSCONTROLS_GET_ENTITYSET.
+  DATA: BEGIN OF wl_key,
+            aufnr TYPE aufnr,
+          END OF wl_key.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+
+
+    io_tech_request_context->get_converted_source_keys( IMPORTING es_key_values = wl_key ).
+
+
+    CALL METHOD lo_cockpit->get_order_pts_control
+      EXPORTING
+        iv_aufnr = wl_key-aufnr
+      RECEIVING r_result_pts = et_entityset.
+
+
+  endmethod.
+
+
+  METHOD ordemptsoperacao_get_entityset.
+    DATA: BEGIN OF wl_key,
+            aufnr TYPE aufnr,
+          END OF wl_key.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+
+
+    io_tech_request_context->get_converted_source_keys( IMPORTING es_key_values = wl_key ).
+
+
+    CALL METHOD lo_cockpit->get_operacao_pts
+      EXPORTING
+        iv_aufnr   = wl_key-aufnr
+      RECEIVING
+        it_opr_pts = et_entityset.
+
+  ENDMETHOD.
+
+
+  METHOD ordemptsproset_get_entityset.
+    DATA: BEGIN OF wl_key,
+            aufnr TYPE aufnr,
+          END OF wl_key.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+
+
+    io_tech_request_context->get_converted_source_keys( IMPORTING es_key_values = wl_key ).
+
+    CALL METHOD lo_cockpit->get_pro
+      EXPORTING
+        aufnr  = wl_key-aufnr
+      RECEIVING
+        rt_pro = et_entityset.
+
+
+  ENDMETHOD.
+
+
+  method ORDEMPTSSET_GET_ENTITYSET.
+    DATA: BEGIN OF lv_chave,
+            aufnr TYPE aufnr,
+          END OF lv_chave.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+    io_tech_request_context->get_converted_source_keys(
+      IMPORTING
+        es_key_values = lv_chave
+    ).
+
+    et_entityset = lo_cockpit->GET_LIST_ORDER_PTS(
+      EXPORTING
+        iv_aufnr = lv_chave-AUFNR
+        ).
+
+  endmethod.
+
+
+  METHOD ordensmanutencao_get_entity.
+
+    DATA: BEGIN OF wl_chave,
+            aufnr TYPE aufnr,
+          END OF wl_chave.
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+    io_tech_request_context->get_converted_keys( IMPORTING es_key_values = wl_chave ).
+
+    er_entity = lo_cockpit->get_order_single( EXPORTING aufnr = wl_chave-aufnr
+                                              IMPORTING et_operations = me->t_operations
+                                                        et_components = me->t_components
+                                                        et_relations  = me->t_relations
+                                                        et_maps       = me->t_maps
+                                                        EV_CHECKLIST = me->T_CHECKLIST
+                                                        ).
+  ENDMETHOD.
+
+
+METHOD ordensmanutencao_get_entityset.
+
+  DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+  DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+  DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+  et_entityset = lo_cockpit->get_order_list( it_filters = lt_filter
+                                             it_orderby = lt_order
+                                             is_paging  = is_paging ).
+
+ENDMETHOD.
+
+
+  method REQUISICAOSET_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    CALL METHOD lo_cockpit->get_purchase_requisition_list
+      EXPORTING
+        it_filters = lt_filter
+        it_orderby = lt_order
+        is_paging  = is_paging
+      RECEIVING
+        r_result   = et_entityset.
+  endmethod.
+
+
+  METHOD reservaset_get_entityset.
+
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+
+    et_entityset = lo_cockpit->get_reservation_set( lt_filter ).
+
+  ENDMETHOD.
+
+
+  method TAREFAORDENACAOS_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    CALL METHOD lo_cockpit->GET_TASK_ORDINATION_SET
+      EXPORTING
+        it_filters = lt_filter
+        it_orderby = lt_order
+        is_paging  = is_paging
+      RECEIVING
+        r_result   = et_entityset.
+  endmethod.
+
+
+  method TAREFASET_GET_01_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    CALL METHOD lo_cockpit->get_tasklist_set
+      EXPORTING
+        it_filters = lt_filter
+        it_orderby = lt_order
+        is_paging  = is_paging
+      RECEIVING
+        r_result   = et_entityset.
+  endmethod.
+
+
+  method TAREFASET_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+    DATA(lt_order)   = io_tech_request_context->get_orderby( ).
+
+    CALL METHOD lo_cockpit->GET_GROUP_TASKLIST_SET
+      EXPORTING
+        it_filters = lt_filter
+        it_orderby = lt_order
+        is_paging  = is_paging
+      RECEIVING
+        r_result   = et_entityset.
+  endmethod.
+
+
+  method TXLONGOOPERACAOS_GET_ENTITYSET.
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+    DATA(lt_filter)  = io_tech_request_context->get_filter( )->get_filter_select_options( ).
+
+    et_entityset = lo_cockpit->get_opration_longtxt( it_filters = lt_filter ).
+
+  endmethod.
+ENDCLASS.

@@ -1,0 +1,27 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Dialog>
+		<Table id="idTabela" items="{path: 'noteListShow>/'}">
+			<headerToolbar>
+				<OverflowToolbar>
+					<Title text="{i18n>textH2ListNotes}" busyIndicatorSize="Auto" level="H2"/>
+				</OverflowToolbar>
+			</headerToolbar>
+			<columns>
+				<Column id="columnCodigoNota"><Text text="{i18n>textCodNota}"/></Column>
+				<Column id="columnDescricaoNota" width="500px"><Text text="{i18n>textDescr}"/></Column>
+			</columns>
+			<items>
+				<ColumnListItem type="Inactive">
+					<cells>
+						<Label text="{noteListShow>CodNota}" design="Bold"/>
+						<Label text="{noteListShow>DescNota}"/>
+					</cells>
+				</ColumnListItem>
+			</items>
+		</Table>
+		<Toolbar>
+			<ToolbarSpacer/>
+			<Button text="{i18n>buttonTextClose}" press="onPressCloseNoteList" class="sapUiTinyMarginEnd"/>
+		</Toolbar>
+	</Dialog>
+</core:FragmentDefinition>

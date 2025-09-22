@@ -1,0 +1,21 @@
+<core:FragmentDefinition xmlns="sap.ui.comp.valuehelpdialog" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<ValueHelpDialog title="{i18n>ttlSU}" ok=".onDialogOkPress" cancel=".onDialogCancelPress" key="TxtStatusUsuario" keys="StatusUsuario"
+		descriptionKey="DescStatusUsuario">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search="onFilterBarSearch">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="TxtStatusUsuarioFilter" label="{i18n>lblStatus}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="TxtStatusUsuarioFilter"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="DescStatusUsuarioFilter" label="{i18n>lblDesc}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="DescStatusUsuarioFilter"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

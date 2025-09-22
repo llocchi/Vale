@@ -1,0 +1,18 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog
+		title="Centro de Trabalho"
+		class="sapUiPopupWithPadding"
+		items="{oModelCockpitOM>/FiltroCentroTrabalhoSet}"
+		search="handleValueHelp"
+		confirm="handleValueHelpClose"
+		cancel="handleValueHelp">
+		<StandardListItem
+			icon=""
+			iconDensityAware="false"
+			iconInset="false"
+			title="{oModelCockpitOM>CentroTrb}"
+			description="{oModelCockpitOM>DescCentroTrb}" />
+	</SelectDialog>
+</core:FragmentDefinition>

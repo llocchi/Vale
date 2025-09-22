@@ -1,0 +1,16 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog
+		title="{i18n>titleResponsa}"
+		class="sapUiPopupWithPadding"
+		items="{oModelCockpitOM>/FiltroUnidadeSet}"
+		growingThreshold="20"
+		search="_handleValueHelpSearch($event, 'Unidade', 'Descricao')"
+		confirm="_handleValueHelpSelected"
+		cancel="_handleValueHelpClose">
+		<StandardListItem
+			title="{oModelCockpitOM>Unidade}"
+			description="{oModelCockpitOM>Descricao}"/>
+	</SelectDialog>
+</core:FragmentDefinition>

@@ -1,0 +1,20 @@
+<core:FragmentDefinition xmlns="sap.ui.comp.valuehelpdialog" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<ValueHelpDialog title="{i18n>ttlContratos}" ok=".onDialogOkPress" cancel=".onDialogCancelPress" key="Contrato" descriptionKey="CodRequisicao">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search="onFilterBarSearch">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="Contrato" label="{i18n>lblFragFilterContrato}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="{i18n>lblFragContrato}"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="CodRequisicao" label="{i18n>lblFilterRequisicao}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="CodRequisicao"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

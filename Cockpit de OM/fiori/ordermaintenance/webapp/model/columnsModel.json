@@ -1,0 +1,239 @@
+{
+	"AgeStatus": [{
+		"label": "lblVencidos",
+		"template": "Vencidos"
+	}, {
+		"label": "lblNoPrazo",
+		"template": "NoPrazo"
+	}],
+	"OrdemManutencaoSet": [{
+		"label": "lblNOrdem",
+		"template": "CodOrdem"
+	}, {
+		"label": "lblDesc",
+		"template": "DescOrdem"
+	}],
+	"FiltroCentroLocalizacaoSet": [{
+		"label": "lblCntLoc",
+		"template": "Centro"
+	}, {
+		"label": "lblDesc",
+		"template": "NomeCentro"
+	}],
+	"FiltroLocalInstalacaoSet": [{
+		"label": "lblLocalInst",
+		"template": "LocalInstalacao"
+	}, {
+		"label": "lblCntLoc",
+		"template": "CentroLocalizacao"
+	},{
+		"label": "lblDesc",
+		"template": "DescLocalInstalacao"
+	}],
+	"FiltroCentroTrabalhoSet": [{
+		"label": "lblCentroTra",
+		"template": "CentroTrb"
+	},{
+		"label": "lblCntCntTra",
+		"template": "Centro"
+	},{
+		"label": "lblDesc",
+		"template": "DescCentroTrb"
+	}],
+	"FiltroGrpPlanejamentoSet": [{
+		"label": "lblPlanej",
+		"template": "GrpPlanejamento"
+	}, {
+		"label": "lblCntPlan",
+		"template": "Centro"
+	}, {
+		"label": "lblDesc",
+		"template": "DescGrpPlan"
+	}],
+	"FiltroRevisaoSet": [{
+		"label": "lblRevisao",
+		"template": "Revisao"
+	}, 
+	{
+		"label": "lblCntPlan",
+		"template": "Centro"
+	},{
+		"label": "lblDesc",
+		"template": "DescRevisao"
+	}],
+	"FiltroStatusUsuarioOrdSet": [{
+		"label": "lblStatus",
+		"template": "TxtStatusUsuario"
+	}, {
+		"label": "lblDesc",
+		"template": "DescStatusUsuario"
+	}],
+	"FiltroStatusSistemaOrdSet": [{
+		"label": "lblStatus",
+		"template": "TxtStatusSistema"
+	}, {
+		"label": "lblDesc",
+		"template": "DescStatusSistema"
+	}],
+	"FiltroMaterialSet": [{
+		"label": "lblCodMaterial",
+		"template": "CodMaterial"
+	}, {
+		"label": "lblDesc",
+		"template": "DescMaterial"
+	}],
+	"FiltroOrdemManutencaoSet": [{
+		"label": "lblOrdem",
+		"template": "CodOrdem"
+	}, {
+		"label": "lblDesc",
+		"template": "DescOrdem"
+	}],
+	"FiltroPontoDescargaSet": [{
+		"label": "lblCentro",
+		"template": "Centro"
+	}, {
+		"label": "lblPtoDesc",
+		"template": "PontoDescarga"
+	}],
+	"FiltroRecebedorSet": [{
+		"label": "lblRecebedor",
+		"template": "Recebedor"
+	}, {
+		"label": "lblCodRequi",
+		"template": "CodRequisicao"
+	}, {
+		"label": "lblCodRes",
+		"template": "CodReserva"
+	}],
+	"FiltroRequisitanteSet": [{
+		"label": "lblRespons",
+		"template": "Responsavel"
+	}, {
+		"label": "lblNomeRequi",
+		"template": "NomeRequisitante"
+	}, {
+		"label": "lblCodRequitte",
+		"template": "CodRequisitante"
+	}, {
+		"label": "lblCodRes",
+		"template": "CodReserva"
+	}],
+	"FiltroReservaSet": [{
+		"label": "lblCodRes",
+		"template": "CodReserva"
+	}],
+	"FiltroStatusSet": [{
+		"label": "lblStatus",
+		"template": "Status"
+	}, {
+		"label": "lblDesc",
+		"template": "Descrição"
+	}],
+	"FiltroTipoOrdemSet": [{
+		"label": "lblTipo",
+		"template": "TipoOrdem"
+	}, {
+		"label": "lblDenom",
+		"template": "Denominacao"
+	}],
+	"FiltroStatusQtdSet": [{
+		"label": "lblEstoque",
+		"template": "Estoque"
+	}, {
+		"label": "lblQuantNeces",
+		"template": "QtdNecessaria"
+	}],
+	"FiltroRequisicaoCompraSet": [{
+		"label": "lblCodRequi",
+		"template": "CodRequisicao"
+	}],
+	"FiltroPedidoCompraSet": [{
+		"label": "lblCodRequi",
+		"template": "CodRequisicao"
+	}, {
+		"label": "lblPedido",
+		"template": "Pedido"
+	}],
+	"FiltroCentroSet": [{
+		"label": "lblCentro",
+		"template": "Centro"
+	}, {
+		"label": "lblNomeCent",
+		"template": "NomeCentro"
+	}],
+	"FiltroPartNumberSet": [{
+		"label": "lblCodRequi",
+		"template": "CodRequisicao"
+	}, {
+		"label": "lblNumParc",
+		"template": "NumParceiro"
+	}],
+	"FiltroFornecedorSet": [{
+		"label": "lblCodForn",
+		"template": "CodFornecedor"
+	}, {
+		"label": "lblNome",
+		"template": "Nome"
+	}],
+	"FiltroContratoSet": [{
+		"label": "lblContrato",
+		"template": "Contrato"
+	}],
+	"FiltroGruipoListaTarefasSet": [{
+		"label": "lblListaTarefa",
+		"template": "PLNNR"
+	}, {
+		"label": "lblDesc",
+		"template": "KTEXT"
+	}, {
+		"label": "lblNumGrupo",
+		"template": "PLNAL"
+	}, {
+		"label": "lblCntPlan",
+		"template": "WERKS"
+	}],
+    "FiltroDirExecSet": [{
+		"label": "lblDirExec",
+		"template": "DirExec"
+	}],
+	"FiltroDirSet": [{
+		"label": "lblDir",
+		"template": "Dir"
+	},{
+		"label": "lblDirExec",
+		"template": "DirExec"
+	}],
+	"FiltroGerExecSet": [{
+		"label": "lblGerExec",
+		"template": "GerExec"
+	},{
+		"label": "lblDir",
+		"template": "Dir"
+	}],
+	"FiltroGerAreaSet": [{
+		"label": "lblGerArea",
+		"template": "GerArea"
+	},{
+		"label": "lblGerExec",
+		"template": "GerExec"
+	}],
+	"FiltroSupervSet": [{
+		"label": "lblSuperv",
+		"template": "Superv"
+	},{
+		"label": "lblGerArea",
+		"template": "GerArea"
+	}],
+	"FiltroEquipamentoSet": [{
+		"label": "columnlblEquipamento",
+		"template": "Equipamento"
+	},{
+		"label": "columnlblCentroLocalizacao",
+		"template": "CentroLocalizacao"
+	},{
+		"label": "columnlblDesc",
+		"template": "Descricao"
+	}]
+
+}

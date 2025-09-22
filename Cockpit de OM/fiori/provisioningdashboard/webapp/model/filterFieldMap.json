@@ -1,0 +1,18 @@
+{
+	"LocationCenter": [{
+		"property": "LocationInstallation",
+		"entity": "FiltroLocalInstalacaoSet"
+	}],
+	"CenterWorkCenter": [{
+		"property": "WorkCenter",
+		"entity": "FiltroCentroSet"
+	}],
+	"CenterPlanningGroup": [{
+		"property": "PlanningGroup",
+		"entity": "FiltroGrpPlanejamentoSet"
+	},
+	{
+		"property": "Review",
+		"entity": "FiltroRevisaoSet"
+	}]
+}

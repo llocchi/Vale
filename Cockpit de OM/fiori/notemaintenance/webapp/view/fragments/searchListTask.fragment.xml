@@ -1,0 +1,128 @@
+<core:FragmentDefinition xmlns:vhd="sap.ui.comp.valuehelpdialog" xmlns="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<vhd:ValueHelpDialog title="{i18n>titleGrupoTarefas}" supportMultiselect="false" cancel=".onCancelSearchListTask" key="ListaTarefas"
+		keys="NumeroGrupo" descriptionKey="Descricao" escapeHandler=".escapeHandlerSearchListTask">
+		<vhd:filterBar>
+			<fb:FilterBar id="filterBarSearchTask" search="onSearchListTask" useToolbar="false" showGoOnFB="true" showClearButton="true">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem name="CentroGrpPlanejamento" groupName="g1" visibleInFilterBar="true" label="{i18n>labelCentroPlanejamento}">
+						<fb:control>
+							<MultiInput id="ListTaskCenterPlanningGroup" valueHelpOnly="true" showValueHelp="true"
+								valueHelpRequest=".onFilterHelpPress($event, 'FiltroCentroSet')" tokens="{listTaskModel>/CenterPlanningGroup}">
+								<tokens>
+									<Token editable="false" text="{listTaskModel>text}" key="{listTaskModel>key}"/>
+								</tokens>
+							</MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="GrupoPlanejamento" groupName="g1" visibleInFilterBar="true" label="{i18n>labelGrupoPlanejamento}">
+						<fb:control>
+							<MultiInput type="Text" id="ListTaskPlanningGroup" valueHelpOnly="true" showValueHelp="true"
+								valueHelpRequest=".onFilterPlanningGroupHelpPress($event, 'FiltroGrpPlanejamentoSet')" tokens="{listTaskModel>/PlanningGroup}">
+								<tokens>
+									<Token editable="false" text="{listTaskModel>text}" key="{listTaskModel>key}"/>
+								</tokens>
+							</MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="LocationCenter" groupName="g1" visibleInFilterBar="true" label="{i18n>labelCentroLocaliz}">
+						<fb:control>
+							<MultiInput id="ListTaskLocationCenter" valueHelpOnly="true" showValueHelp="true"
+								valueHelpRequest=".onFilterHelpPress($event, 'FiltroCentroLocalizacaoSet', 'hana')" tokens="{ path: 'listTaskModel>/LocationCenter'}">
+								<tokens>
+									<Token editable="false" text="{listTaskModel>text}" key="{listTaskModel>key}"/>
+								</tokens>
+							</MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="LocalInstalacao" groupName="g1" visibleInFilterBar="true" label="{i18n>labelLocalInstal}">
+						<fb:control>
+							<MultiInput type="Text" id="ListTaskLocationInstallation" valueHelpOnly="true" showValueHelp="true"
+								valueHelpRequest="onFilterLocationInstallationHelpPress($event, 'FiltroLocalInstalacaoSet', 'createOrder', 'hana')"
+								tokens="{listTaskModel>/LocationInstallation}">
+								<tokens>
+									<Token editable="false" text="{listTaskModel>text}" key="{listTaskModel>key}"/>
+								</tokens>
+							</MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="CentroCentroTrabalho" groupName="g1" visibleInFilterBar="true" label="{i18n>labelCentroCtTrab}">
+						<fb:control>
+							<MultiInput type="Text" id="ListTaskCenterWorkCenter" valueHelpOnly="true" showValueHelp="true"
+								valueHelpRequest="onFilterHelpPress($event, 'FiltroCentroSet')" tokens="{listTaskModel>/CenterWorkCenter}">
+								<tokens>
+									<Token editable="false" text="{listTaskModel>text}" key="{listTaskModel>key}"/>
+								</tokens>
+							</MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="CentroTrabalho" groupName="g1" visibleInFilterBar="true" label="{i18n>labelCentroTrabalho}">
+						<fb:control>
+							<MultiInput type="Text" id="ListTaskWorkCenter" showValueHelp="true"
+								valueHelpRequest="onFilterWorkCenterHelpPress($event, 'FiltroCentroTrabalhoSet', 'createOrder', 'hana')" tokens="{listTaskModel>/WorkCenter}">
+								<tokens>
+									<Token editable="false" text="{listTaskModel>text}" key="{listTaskModel>key}"/>
+								</tokens>
+							</MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="Equipamento" groupName="g1" visibleInFilterBar="true" label="{i18n>labelEquipamento}">
+						<fb:control>
+							<MultiInput type="Text" id="ListTaskEquipment" valueHelpOnly="true" showValueHelp="true"
+								valueHelpRequest=".onFilterEquipmentHelpPress($event, 'FiltroEquipamentoSet', hana)" tokens="{listTaskModel>/Equipment}">
+								<tokens>
+									<Token editable="false" text="{listTaskModel>text}" key="{listTaskModel>key}"/>
+								</tokens>
+							</MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="Descricao" groupName="g1" visibleInFilterBar="true" label="{i18n>Descricao}">
+						<fb:control>
+							<Input type="Text" value="{listTaskModel>/Description}" id="ListTaskDescription"></Input>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="NumeradorGrupo" groupName="g1" visibleInFilterBar="true" label="{i18n>labelNumeradorGrupos}">
+						<fb:control>
+							<!--<MultiInput type="Text" id="ListTaskGroupNumerator"-->
+							<!--	enabled="{path:'listTaskModel>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" valueHelpOnly="true"-->
+							<!--	showValueHelp="true" valueHelpRequest=".onFilterGroupNumeratorHelpPress($event, 'FiltroNumeradorGrupoSet', true)"-->
+							<!--	tokens="{listTaskModel>/GroupNumerator}">-->
+							<!--	<tokens>-->
+							<!--		<Token editable="false" text="{listTaskModel>text}" key="{listTaskModel>key}"/>-->
+							<!--	</tokens>-->
+							<!--</MultiInput>-->
+							<Input type="Text" id="ListTaskGroupNumerator" value="{listTaskModel>/GroupNumerator}"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="TipoRoteiro" groupName="g1" visibleInFilterBar="true" label="{i18n>labelTipoRoteiro}">
+						<fb:control>
+							<!--<MultiInput type="Text" id="ListTaskScriptType"-->
+							<!--	enabled="{path:'listTaskModel>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" valueHelpOnly="true"-->
+							<!--	showValueHelp="true" valueHelpRequest=".onFilterHelpPress($event, 'FiltroTipoRoteiroSet', 'ecc')" tokens="{listTaskModel>/ScriptType}">-->
+							<!--	<tokens>-->
+							<!--		<Token editable="false" text="{listTaskModel>text}" key="{listTaskModel>key}"/>-->
+							<!--	</tokens>-->
+							<!--</MultiInput>-->
+							<Select id="ListTaskScriptType" forceSelection="false" selectedKey="{listTaskModel>/ScriptType}"
+								items="{oModelCockpitOM>/FiltroTipoRoteiroSet}">
+								<items>
+									<core:Item text="{oModelCockpitOM>TipoRoteiro} - {oModelCockpitOM>Descricao}" key="{oModelCockpitOM>TipoRoteiro}"/>
+								</items>
+							</Select>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="GrupoListaTarefa" groupName="g1" visibleInFilterBar="true" label="{i18n>fragFilterChave}">
+						<fb:control>
+							<Input type="Text" id="ListTaskTaskListGroup" value="{listTaskModel>/TaskListGroup}"/>
+							<!--<MultiInput type="Text" id="ListTaskTaskListGroup" valueHelpOnly="true" showValueHelp="true"-->
+							<!--	valueHelpRequest=".onFilterHelpPress($event, 'FiltroGruipoListaTarefasSet', 'ecc')" tokens="{listTaskModel>/TaskListGroup}">-->
+							<!--	<tokens>-->
+							<!--		<Token editable="false" text="{listTaskModel>text}" key="{listTaskModel>key}"/>-->
+							<!--	</tokens>-->
+							<!--</MultiInput>-->
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</vhd:filterBar>
+	</vhd:ValueHelpDialog>
+</core:FragmentDefinition>

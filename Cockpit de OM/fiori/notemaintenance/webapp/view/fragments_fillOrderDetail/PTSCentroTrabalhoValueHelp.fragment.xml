@@ -1,0 +1,16 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog 
+		title="{i18n>textCentroEmitente}"
+		class="sapUiPopupWithPadding"
+		items="{oModelCockpitOM_BWHANA>/FiltroCentroTrabalhoSet}"
+		growingThreshold="20"
+		search="_handleValueHelpSearchPTS($event, 'CentroTrb', 'DescCentroTrb')"
+		confirm="_handleValueHelpSelectedPTS"
+		cancel="_handleValueHelpClose">
+		<StandardListItem
+			title="{oModelCockpitOM_BWHANA>CentroTrb} - {oModelCockpitOM_BWHANA>Centro}"
+			description="{oModelCockpitOM_BWHANA>DescCentroTrb}" />
+	</SelectDialog>
+</core:FragmentDefinition>

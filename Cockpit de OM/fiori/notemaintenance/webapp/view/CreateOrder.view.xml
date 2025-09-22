@@ -1,0 +1,200 @@
+<mvc:View controllerName="NoteMaintenance.OM-Cockpit-NoteMaintenance.controller.CreateOrder" xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+	xmlns:fb="sap.ui.comp.filterbar" xmlns:m="sap.m" xmlns:f="sap.f" xmlns:vm="sap.ui.comp.variants" xmlns:l="sap.ui.layout" xmlns="sap.uxap"
+	xmlns:core="sap.ui.core" xmlns:tnt="sap.tnt">
+	<m:NavContainer id="createOrderNavContainer">
+		<m:pages>
+			<ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false"
+				headerContentPinnable="false" isChildPage="true" upperCaseAnchorBar="false">
+				<headerTitle>
+					<ObjectPageDynamicHeaderTitle>
+						<expandedHeading>
+							<m:Title text="OM{jModelOrderMaintenanceCreated>/CodOrdem}" wrapping="true" class="sapUiSmallMarginEnd"/>
+						</expandedHeading>
+						<snappedHeading>
+							<m:Title text="OM{jModelOrderMaintenanceCreated>/CodOrdem}" wrapping="true"/>
+						</snappedHeading>
+						<navigationActions>
+							<m:OverflowToolbarButton type="Transparent" icon="sap-icon://decline" press=".handleClose" tooltip="{i18n>tooltipFecharTela}"
+								visible="{= ${/actionButtonsInfo/endColumn/closeColumn} !== null }"/>
+						</navigationActions>
+					</ObjectPageDynamicHeaderTitle>
+				</headerTitle>
+				<headerContent>
+					<l:Grid defaultSpan="XL4 L4 M6 S12">
+						<m:FlexBox direction="Column" alignItems="Start" width="25em">
+							<m:items>
+								<m:FlexBox direction="Row" alignItems="Start">
+									<m:Label class="sapUiTinyMarginEnd" text="{i18n>textCodNota}" design="Bold"/>
+									<m:Label text="{jModelNoteMaintenanceOfCreating>/CodNota}"/>
+								</m:FlexBox>
+								<m:Label class="sapUiSmallMarginTop sapUiTinyMarginBottom" text="{i18n>textDetalhes}" design="Bold"/>
+								<m:FlexBox direction="Row" alignItems="Start" class="sapUiTinyMarginBottom">
+									<m:Label class="sapUiTinyMarginEnd" text="{i18n>textCentro}"/>
+									<m:Label text="{jModelNoteMaintenanceOfCreating>/Centro}"/>
+								</m:FlexBox>
+								<m:FlexBox direction="Row" alignItems="Start" class="sapUiTinyMarginBottom">
+									<m:Label class="sapUiTinyMarginEnd" text="{i18n>textLocInstal}"/>
+									<m:Label text="{jModelNoteMaintenanceOfCreating>/CodLocalInstalacao}" wrapping="true" wrappingType="Hyphenated"/>
+								</m:FlexBox>
+								<m:FlexBox direction="Row" alignItems="Start" class="sapUiTinyMarginBottom">
+									<m:Label class="sapUiTinyMarginEnd" text="{i18n>txtEquipamento}"/>
+									<m:Label text="{jModelNoteMaintenanceOfCreating>/Equipamento}"/>
+								</m:FlexBox>
+								<m:FlexBox direction="Row" alignItems="Start">
+									<m:Label class="sapUiTinyMarginEnd" text="{i18n>textConjunto}"/>
+									<m:Label text="{jModelNoteMaintenanceOfCreating>/Conjunto}" wrapping="true" wrappingType="Hyphenated"/>
+								</m:FlexBox>
+							</m:items>
+						</m:FlexBox>
+						<m:FlexBox class="sapUiMediumMarginBegin" direction="Column" alignItems="Start">
+							<m:items>
+								<m:Label class="sapUiTinyMarginBottom" text="{i18n>textDescricao}" design="Bold"/>
+								<m:Label text="{jModelNoteMaintenanceOfCreating>/DescNota}" wrapping="true" wrappingType="Hyphenated"/>
+							</m:items>
+						</m:FlexBox>
+						<m:FlexBox direction="Row" alignItems="Start" class="sapUiMediumMarginBegin">
+							<m:FlexBox direction="Column" alignItems="Start">
+								<m:items>
+									<m:Label text="{i18n>textStatusUsuOM}" design="Bold"/>
+									<m:Label class="sapUiSmallMarginBottom" text="{jModelOrderMaintenanceCreated>/StatusUsuario}" wrapping="true" wrappingType="Hyphenated"/>
+									<!--<m:Label text="{i18n>textAvaliaCMA}" design="Bold"/>-->
+									<!--<m:Label text="{ path: 'jModelOrderMaintenanceCreated>/AvaliacaoCMA', formatter: '.formatter.inputNumberFormatter'}" class="labelCMA"/>-->
+								</m:items>
+							</m:FlexBox>
+							<!--<m:FlexBox direction="Column" alignItems="Start" class="sapUiMediumMarginBegin">-->
+							<!--	<m:items>-->
+							<!--		<m:Label text="{i18n>textDispon}" design="Bold"/>-->
+							<!--		<m:Label class="sapUiSmallMarginBottom" text="{jModelOrderMaintenanceCreated>/Disponibilidade}" wrapping="true" wrappingType="Hyphenated"/>-->
+							<!--		<m:Label text="{i18n>textRisco}" design="Bold"/>-->
+							<!--		<tnt:InfoLabel class="infoLabelCrit infoLabelCritDet" text="{ path: 'jModelOrderMaintenanceCreated>/RiscoCMA', formatter: '.formatter.riskFormatterText'}" renderMode="Narrow"-->
+							<!--			colorScheme="{ path: 'jModelOrderMaintenanceCreated>/AvaliacaoCMA', formatter: '.formatter.riskFormatter'}" displayOnly="true"/>-->
+							<!--	</m:items>-->
+							<!--</m:FlexBox>-->
+						</m:FlexBox>
+					</l:Grid>
+				</headerContent>
+				<sections>
+					<ObjectPageSection title="{i18n>titleInfoInspec}">
+						<subSections>
+							<ObjectPageSubSection>
+								<l:Grid defaultSpan="XL3 L4 M6 S12">
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:FlexBox alignContent="Start" direction="Column">
+											<m:items>
+												<m:Label class="labelTitleDetail" text="{i18n>textCodficacao}" design="Bold"/>
+												<m:Label wrapping="true" text="{jModelNoteMaintenanceOfCreating>/CodeCodificacao} - {jModelNoteMaintenanceOfCreating>/DescCodificacao}"
+													class="sapUiSmallMarginBottom labelDetail"/>
+											</m:items>
+										</m:FlexBox>
+										<m:FlexBox alignContent="Start" direction="Column">
+											<m:items>
+												<m:Label class="labelTitleDetail" text="{i18n>textInspetor}" design="Bold"/>
+												<m:Label text="{jModelNoteMaintenanceOfCreating>/Responsavel}" class="sapUiSmallMarginBottom"/>
+											</m:items>
+										</m:FlexBox>
+										<m:FlexBox alignContent="Start" direction="Column">
+											<m:items>
+												<m:Label class="labelTitleDetail" text="{i18n>textRotina}" design="Bold"/>
+												<m:Label wrapping="true" text="{jModelNoteMaintenanceOfCreating>/Rotina}" class="sapUiSmallMarginBottom"/>
+											</m:items>
+										</m:FlexBox>
+										<m:FlexBox alignContent="Start" direction="Column">
+											<m:items>
+												<m:Label class="labelTitleDetail" text="{i18n>txtInicioDesejado}" design="Bold"/>
+												<m:Text wrapping="true" text="{path: 'jModelNoteMaintenanceOfCreating>/DataInicioDesejado', formatter: '.formatter.inputDateFormatter' }"
+													class="sapUiSmallMarginBottom"/>
+											</m:items>
+										</m:FlexBox>
+										<m:FlexBox alignContent="Start" direction="Column">
+											<m:items>
+												<m:Label class="labelTitleDetail" text="{i18n>txtConclusaoDesejada}" design="Bold"/>
+												<m:Text wrapping="true" text="{path: 'jModelNoteMaintenanceOfCreating>/DataConclusaoDesejado', formatter: '.formatter.inputDateFormatter' }"
+													class="sapUiSmallMarginBottom"/>
+											</m:items>
+										</m:FlexBox>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:FlexBox alignContent="Start" direction="Column">
+											<m:items>
+												<m:Label class="labelTitleDetail" text="{i18n>textDataCria}" design="Bold"/>
+												<m:Label text="{path: 'jModelNoteMaintenanceOfCreating>/DataNota', formatter: '.formatter.inputDateFormatter' }"
+													class="sapUiSmallMarginBottom"/>
+											</m:items>
+										</m:FlexBox>
+										<m:FlexBox alignContent="Start" direction="Column">
+											<m:items>
+												<m:Label class="labelTitleDetail" text="{i18n>textDescriDetalh}" design="Bold"/>
+												<m:Label wrapping="true" text="{jModelNoteMaintenanceOfCreating>/DescDetalhadaNota}" class="sapUiSmallMarginBottom"/>
+											</m:items>
+										</m:FlexBox>
+									</m:FlexBox>
+								</l:Grid>
+							</ObjectPageSubSection>
+						</subSections>
+					</ObjectPageSection>
+					<ObjectPageSection title="{i18n>titleSugestPlan}">
+						<subSections>
+							<ObjectPageSubSection>
+								<m:FlexBox height="100px" alignItems="Center" justifyContent="End">
+									<m:Button text="{i18n>textBuscarListTarefa}" press=".onListTaskPress($event, 'GrupoTarefaSet')" class="sapUiSmallMarginEnd"/>
+									<m:Button text="{i18n>textBuscarOM}" press=".onOrderListPress($event, 'OrdemManutencaoSet')" class="sapUiSmallMarginEnd"/>
+									<m:Button text="{i18n>textRecusarSugest}" press="onRejectSuggestion"/>
+								</m:FlexBox>
+								<!--<m:List id="suggestionList" noDataText="Sem sugestões de planejamento" showSeparators="All">-->
+								<!--	<m:CustomListItem>-->
+								<!--		<m:FlexBox class="sapUiSmallMargin" direction="Row">-->
+								<!--			<m:FlexBox class="sapUiMediumMarginEnd" direction="Column" width="30%">-->
+								<!--				<m:Label text="OM20170123" design="Bold"/>-->
+								<!--				<m:Label text="Utilizar esta O.M. como referência para o caso, apresenta semelhanças relevantes." wrapping="true" wrappingType="Hyphenated"/>-->
+								<!--			</m:FlexBox>-->
+								<!--			<m:FlexBox class="sapUiLargeMarginEnd" direction="Column" width="30%">-->
+								<!--				<m:FlexBox direction="Column">-->
+								<!--					<m:Label text="Local de Instalação:" design="Bold"/>-->
+								<!--					<m:Label text="Bomba de Óleo Lubrificante do Redutor"/>-->
+								<!--					<m:Link class="sapUiTinyMarginTop" text="Mais Informações" press="handleInformationPress"/>-->
+								<!--				</m:FlexBox>-->
+								<!--			</m:FlexBox>-->
+								<!--			<m:FlexBox direction="Row" width="40%" alignContent="End" justifyContent="End" alignItems="Center">-->
+								<!--				<m:ObjectStatus class="sapUiTinyMarginEnd" state="Success" text="Maior Relevância"/>-->
+								<!--				<tnt:InfoLabel class="sapUiSmallMarginEnd" text="97%" renderMode="Narrow" colorScheme="7" displayOnly="true"/>-->
+								<!--				<m:Button text="Aceitar" type="Default"/>-->
+								<!--			</m:FlexBox>-->
+								<!--		</m:FlexBox>-->
+								<!--	</m:CustomListItem>-->
+								<!--	<m:CustomListItem>-->
+								<!--		<m:FlexBox class="sapUiSmallMargin" direction="Row">-->
+								<!--			<m:FlexBox class="sapUiMediumMarginEnd" direction="Column" width="30%">-->
+								<!--				<m:Label text="OM20170123" design="Bold"/>-->
+								<!--				<m:Label text="Utilizar esta O.M. como referência para o caso, apresenta semelhanças relevantes." wrapping="true" wrappingType="Hyphenated"/>-->
+								<!--			</m:FlexBox>-->
+								<!--			<m:FlexBox class="sapUiLargeMarginEnd" direction="Column" width="30%">-->
+								<!--				<m:FlexBox direction="Column">-->
+								<!--					<m:Label text="Local de Instalação:" design="Bold"/>-->
+								<!--					<m:Label text="Bomba de Óleo Lubrificante do Redutor"/>-->
+								<!--					<m:Link class="sapUiTinyMarginTop" text="Mais Informações" press="handleInformationPress"/>-->
+								<!--				</m:FlexBox>-->
+								<!--			</m:FlexBox>-->
+								<!--			<m:FlexBox direction="Row" width="40%" alignContent="End" justifyContent="End" alignItems="Center">-->
+								<!--				<m:ObjectStatus class="sapUiTinyMarginEnd" state="Warning" text="Alternativa"/>-->
+								<!--				<tnt:InfoLabel class="sapUiSmallMarginEnd" text="70%" renderMode="Narrow" colorScheme="2" displayOnly="true"/>-->
+								<!--				<m:Button text="Aceitar" type="Default"/>-->
+								<!--			</m:FlexBox>-->
+								<!--		</m:FlexBox>-->
+								<!--	</m:CustomListItem>-->
+								<!--	<m:headerToolbar>-->
+								<!--		<m:OverflowToolbar>-->
+								<!--			<m:ToolbarSpacer/>-->
+								<!--			<m:Button text="Buscar Lista Tarefa" press=".onListTaskPress($event, 'GrupoTarefaSet')"/>-->
+								<!--			<m:Button text="Buscar O.M." press=".onOrderListPress($event, 'OrdemManutencaoSet')"/>-->
+								<!--			<m:Button text="Recusar Sugestões" press="onRejectSuggestion"/>-->
+								<!--		</m:OverflowToolbar>-->
+								<!--	</m:headerToolbar>-->
+								<!--</m:List>-->
+							</ObjectPageSubSection>
+						</subSections>
+					</ObjectPageSection>
+				</sections>
+			</ObjectPageLayout>
+		</m:pages>
+	</m:NavContainer>
+</mvc:View>

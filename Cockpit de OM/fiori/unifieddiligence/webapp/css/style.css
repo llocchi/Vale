@@ -1,0 +1,159 @@
+/* Enter your custom styles here */
+.infoLabelCrit {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	text-align: center !important;
+	width: 90px !important;
+/*	height: 30px !important;*/
+	height: 17px !important;
+}
+
+.infoLabelCrit.backgroundColor0 {
+	background-color: #FFF !important;
+}
+
+.listContent .sapFDynamicPageContent, .sapFDynamicPageContentFitContainer {
+    padding: 0 !important; 
+}
+
+.tabCount .sapMITBFilter .sapMITBCount {
+    overflow: visible !important;
+}
+
+.infoLabelCrit.backgroundColor1 {
+/*	background-color: #0fe600 !important;
+	border: 1px solid #0fe600 !important;*/
+	background-color: #107e3e !important;
+	border: 1px solid #107e3e !important;
+}
+
+.backgroundColor1 .sapTntInfoLabelInner {
+	/*color: #000 !important;*/
+	color: #FFF !important;
+}
+
+.infoLabelCrit.backgroundColor2 {
+	/*background-color: #FCFC00 !important;
+	border: 1px solid #FCFC00 !important;*/
+	background-color: #FAF400 !important;
+	border: 1px solid #FAF400 !important;
+}
+
+.backgroundColor2 .sapTntInfoLabelInner {
+	color: #000 !important;
+}
+
+.infoLabelCrit.backgroundColor3 {
+	/*background-color: #FF7A00 !important;
+	border: 1px solid #FF7A00;*/
+	background-color: #e9730c !important;
+	border: 1px solid #e9730c;
+}
+
+.backgroundColor3 .sapTntInfoLabelInner {
+	color: #FFF !important;
+}
+
+.infoLabelCrit.backgroundColor4 {
+	/*background-color: #BB0000 !important;
+	border: 1px solid #BB0000 !important;*/
+	background-color: #bb0000 !important;
+	border: 1px solid #bb0000 !important;
+}
+
+.backgroundColor4 .sapTntInfoLabelInner {
+	color: #FFF !important;
+}
+
+.infoLabelCrit.backgroundColor5 {
+	/*background-color: #000 !important;
+	border: 1px solid #000 !important;*/
+	background-color: #7030A0 !important;
+	border: 1px solid #7030A0 !important;
+}
+
+.backgroundColor5 .sapTntInfoLabelInner {
+	color: #FFF !important;
+}
+
+.backgroundColor6 .sapTntInfoLabelInner {
+	color: #FFF !important;
+}
+
+
+/* Marcell Abreu - C0615452 - Inicio em 04.09.2020 - Ajuste de layout da lista ( TASK 97971 ) */
+.infoLabelCrit.backgroundColor6 {
+	background-color: #000000 !important;
+	border: 1px solid #000000 !important;
+}
+/* Marcell Abreu - C0615452 -Fim em 04.09.2020 - Ajuste de layout da lista ( TASK 97971 ) */
+
+.sapMLIBHighlightIndication01 {
+	/* Marcell Abreu - C0615452 - Inicio em 04.09.2020 - Ajuste de layout da lista ( TASK 97971 ) */
+	/*background: #0fe600 !important;*/
+	background: #000000 !important;
+	/*Marcell Abreu - C0615452 - Fim em 04.09.2020 - Ajuste de layout da lista ( TASK 97971 ) */
+}
+
+.sapMLIBHighlightIndication02 {
+	/* Marcell Abreu - C0615452 - Inicio em 04.09.2020 - Ajuste de layout da lista ( TASK 97971 ) */
+	/*background: #FCFC00 !important;*/
+	background: #FAF400 !important;
+	/*Marcell Abreu - C0615452 - Fim em 04.09.2020 - Ajuste de layout da lista ( TASK 97971 ) */
+}
+
+.sapMLIBHighlightIndication03 {
+	/*Marcell Abreu - C0615452 - Inicio em 04.09.2020 - Ajuste de layout da lista ( TASK 97971 ) */
+	/*background: #FF7A00 !important;*/
+	background: #FF920D !important;
+	/*Marcell Abreu - C0615452 - Fim em 04.09.2020 - Ajuste de layout da lista ( TASK 97971 ) */
+}
+
+.sapMLIBHighlightIndication04 {
+	/*Marcell Abreu - C0615452 - Inicio em 04.09.2020 - Ajuste de layout da lista ( TASK 97971 ) */
+	/*background: #BB0000 !important;*/
+	background: #D31B1F !important;
+	/*Marcell Abreu - C0615452 - Fim em 04.09.2020 - Ajuste de layout da lista ( TASK 97971 ) */
+}
+
+.sapMLIBHighlightIndication05 {
+	/*Marcell Abreu - C0615452 - Inicio em 04.09.2020 - Ajuste de layout da lista ( TASK 97971 ) */
+	/*background: #000 !important;*/
+	background: #7030A0 !important;
+	/*Marcell Abreu - C0615452 - Fim em 04.09.2020 - Ajuste de layout da lista ( TASK 97971 ) */
+}
+
+/* Inicio - Marcell Abreu - 24/08/2020 */
+.listBoxLarge {
+    margin-left: 5px;
+    width: 352px;
+}
+.listBoxSmall {
+    margin-left: 5px;
+    width: 115px;
+}
+.listBoxMedium {
+    margin-left: 5px;
+    width: 230px;
+}
+.configCheckField {
+    width: 200px;
+}
+.iconTabClass .sapMITH {
+    background-color: rgb(0 0 0 / 0%);
+    border-top: 0.125rem solid #eff4f9;
+}
+
+.panelMargin .sapMSplitContainerHideMode>.sapMSplitContainerDetail .sapUiResponsiveMargin, .sapUiResponsiveMargin {
+    margin: 0rem !important;
+}
+
+/*Início - Gabriel Aquino - C0621885 - 09/10/2023 - Customização do unit do campo Valor Total do Pedido.*/
+.customUnitFontSize .sapMObjectNumberUnit  {
+    font-size: 15px !important;
+    /*color: green;*/
+}
+/*Fim - Gabriel Aquino - C0621885 - 09/10/2023 - Customização do unit do campo Valor Total do Pedido.*/
+
+/* Fim - Marcell Abreu - 24/08/2020 */

@@ -1,0 +1,265 @@
+/* Enter your custom styles here */
+.barChart .sapSuiteIBCBar {
+    background-color: #ECB11F !important;
+}
+.sapSuiteUiCommonsChartContainerToolBarArea {
+	height: 0px;
+}
+
+.sapUiTableRowHighlightSuccess .sapUiTableCell {
+    background-color: #dff0d8 !important;
+}
+
+.sapUiTableRowHighlightError .sapUiTableCell {
+    background-color: #f2dede !important;
+}
+.subtotal {
+            background-color: #fbffc6 !important;
+        }
+.total {
+            background-color: #f6f731 !important;
+        }
+.yellow {
+            background-color: #FFFF66; 
+    }
+
+/* Adicione este CSS ao seu arquivo CSS */
+.cellSuccess {
+    background-color: #dff0d8 !important;
+}
+
+.cellError {
+    background-color: #f2dede !important;
+}
+
+.cellWarning {
+    background-color: #fcf8e3 !important;
+}
+
+.cellInformation {
+    background-color: #d9edf7 !important;
+}
+
+.TipoTextMsg {
+    font-size: .750rem !important;
+}
+
+.sapFCardHeader.materialTile{
+	background: #00cc00 !important;
+	box-shadow: 0 0 0.25rem 0 rgba(0,0,0,0.15), inset 0 -0.0625rem 0 0 #008800 !important;
+}
+
+.materialTile .sapMLIBContent {
+	background: #00cc00 !important;
+}
+
+.materialTile .sapUiIcon.sapUiIconMirrorInRTL {
+	color: #dad9ff !important;
+}
+
+.materialTile .sapMTextMaxLine.sapMTextLineClamp {
+	color: #FFF !important;
+}
+
+.materialTile .sapMLabel.sapUiSelectable.sapMLabelMaxWidth {
+	color: #DDD !important;
+}
+
+.materialTile .sapMGTHdrTxt>.sapMText {
+	color: #FFF !important;
+}
+
+.materialTile .sapMGTSubHdrTxt>.sapMText,.sapMGTSubHdrTxt {
+	color: #ebebeb !important;
+}
+
+.materialTile .sapMTitle {
+	color: #FFF !important;
+	text-shadow: 0 0 0.125rem #AAA !important;
+}
+
+.materialTile .sapMTileCntFooterTextColorNeutral {
+    color: #ebebeb !important;
+}
+
+/* GRN */
+div[id$="orderMaterialProgressIndicator-0-bar"]{
+	background:#000000 !important; 
+}
+
+/* Emergencial */
+div[id$="orderMaterialProgressIndicator-1-bar"]{
+	background:#7030A0 !important; 
+}
+
+/* Muito Alto */
+div[id$="orderMaterialProgressIndicator-2-bar"]{
+	background:#BB0000 !important; 
+}
+
+/* Alto */
+div[id$="orderMaterialProgressIndicator-3-bar"]{
+	background:#e78c07 !important; 
+}
+
+/* Médio */
+div[id$="orderMaterialProgressIndicator-4-bar"]{
+	background:#FAF400 !important; 
+}
+
+/* Baixo */
+div[id$="orderMaterialProgressIndicator-5-bar"]{
+	background:#2b7c2b !important; 
+}
+/*
+.orderMaintenanceCardWithoutMaterialProgressIndicator .sapMPIBarPositive {
+    background: #00cc00 !important;
+}
+
+.orderMaintenanceCardWithoutMaterialProgressIndicator .sapMPIBarCritical {
+    background: #fee83f !important;
+}
+
+.orderMaintenanceCardWithoutMaterialProgressIndicator .sapMPIBarInformation {
+    background: #ff8500 !important;
+}
+
+.orderMaintenanceCardWithoutMaterialProgressIndicator .sapMPIBarNegative {
+    background: #cc0000 !important;
+} 
+
+.orderMaintenanceCardWithoutMaterialProgressIndicator .sapMPIBarNeutral {
+    background: #7030A0;
+}*/
+
+
+.firstDashColumn {
+	min-width: 303px;
+	margin-right: 10px;	
+}
+.secondDashColumn {
+	min-width: 303px;
+	margin-right: 10px;	
+}
+
+.thirdDashColumn {
+	min-width: 303px;
+	margin-right: 10px;	
+}
+
+.fourthDashColumn {
+	min-width: 303px;
+}
+
+.largeCard{
+
+	width: 303px !important;
+	margin-bottom: 10px;
+	/*margin-right: 11px;*/
+	height: 545px !important;
+	margin-left: 9px;
+}
+
+.smallCard {
+	width: 303px !important;
+	margin-bottom: 10px;
+    height: 265px !important;
+	/*width: 172px !important;*/
+	
+	
+}
+
+.secondCardH {
+	margin-left: 10px;
+}
+
+.firstCardH {
+	margin-right: 10px;
+}
+
+.dashboardGrid{
+	width: 100%;
+}
+
+.harveyBallForAllMaterials{
+	background-color: #00cc00;
+}
+
+.harveyBallChart{
+	/*margin-bottom: 10px;*/
+	margin-top: 10px;
+}
+
+.harveyBallChartStock{
+	margin-bottom: 10px;
+}
+
+.harveyBallChartLabel{
+	margin-top: 15px !important;
+}
+
+.harveyBallChartSubLabel{
+	font-size: 12px;
+}
+
+.harveyBallChartAllMaterials{
+	margin-left: 1px;
+	padding-top: 2px;
+}
+
+.harveyBallChartOrderMaintenance{
+	padding-left: 15px;
+}
+
+.harveyBallChartLabelAllMaterials{
+	color:#ffffff;
+	font-weight: bolder;
+}
+
+.harveyBallCardContainer{
+	margin-left: 37px !important;
+	margin-top: 3px;
+}
+
+.CustomListItemBG{
+	background: #f8aeae !important;
+    text-align: center;
+}
+
+
+.harveyBallForAllMaterials .sapSuiteHBMCValueContainer{
+	color:#FFFFFF !important;
+}
+
+.harveyBallForAllMaterials .sapSuiteHBMCTotalContainer{
+	color:#FFFFFF !important;
+}
+
+.harveyBallChart .sapSuiteHBMCSegment{
+	stroke: none;
+}
+
+.harveyBallChartStock .sapSuiteHBMCSegment{
+	stroke: none;
+}
+
+.harveyBallItemContainer .sapSuiteHBMCSegment{
+	stroke: none;
+}
+
+.harveyBallChartStock .sapSuiteHBMCBackgroundCircle {
+    fill: #dcdcdc;
+}
+
+.harveyBallChart .sapSuiteHBMCBackgroundCircle {
+    fill: #dcdcdc;
+}
+
+.harveyBallItemContainer{
+	margin-top: 7px;
+}
+
+.harveyBallSecondItem{
+	margin-left: 20px;
+	
+}

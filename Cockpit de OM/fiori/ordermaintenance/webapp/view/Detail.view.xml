@@ -1,0 +1,735 @@
+<mvc:View controllerName="OrderMaintenance.OM-Cockpit-OrderMaintenance.controller.Detail" xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+	xmlns:m="sap.m" xmlns:l="sap.ui.layout" xmlns="sap.uxap" xmlns:tnt="sap.tnt">
+	<m:App>
+		<ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false"
+			headerContentPinnable="false" isChildPage="true" upperCaseAnchorBar="false">
+			<headerTitle>
+				<ObjectPageDynamicHeaderTitle id="riskIndicator">
+					<expandedHeading>
+						<m:Title text="{i18n>textORDEM} ({OrderMaintenanceDetail>/CodOrdem})" wrapping="true" class="sapUiSmallMarginEnd"/>
+					</expandedHeading>
+					<snappedHeading>
+						<m:Title text="{i18n>textORDEM} ({OrderMaintenanceDetail>/CodOrdem})" wrapping="true"/>
+					</snappedHeading>
+					<navigationActions>
+						<!-- Inicio - 17/05/2021 - Marcell Abreu - Remoção dos Botões de Ação na ordem -->
+						<!--<m:Button class="buttonFollow" text="{i18n>txtLibOrd}" enabled="false" press=".onPressReleaseOrder"-->
+						<!--	visible="{= ${/actionButtonsInfo/midColumn/exitFullScreen} !== null }"></m:Button>-->
+						<!--<m:Button class="buttonFollow" text="{i18n>textAlterarStatus}" press=".onPressChangeOrderStatus($event, 'changeStatusValueHelp')"-->
+						<!--	visible="{= ${/actionButtonsInfo/midColumn/exitFullScreen} !== null }"></m:Button>-->
+						<!--<m:Button class="buttonFollow" text="{i18n>textEditar}" press=".onPressEditOrder"-->
+						<!--	visible="{= ${/actionButtonsInfo/midColumn/exitFullScreen} !== null }"></m:Button>-->
+						<m:Button class="buttonFollow" text="Liberar Ordem" enabled="false" press=".onPressReleaseOrder"
+							visible="false"></m:Button>
+						<m:Button class="buttonFollow" text="Alterar Status" press=".onPressChangeOrderStatus($event, 'changeStatusValueHelp')"
+							visible="false"></m:Button>
+						<m:Button class="buttonFollow" text="Editar" press=".onPressEditOrder"
+							visible="false"></m:Button>
+						<!-- Fim - 17/05/2021 - Marcell Abreu - Remoção dos Botões de Ação na ordem -->
+						<m:OverflowToolbarButton type="Transparent" icon="sap-icon://full-screen" press=".handleFullScreen" tooltip="{i18n>tooltipMTC}"
+							visible="{= ${/actionButtonsInfo/midColumn/fullScreen} !== null }"/>
+						<m:OverflowToolbarButton type="Transparent" icon="sap-icon://exit-full-screen" press=".handleExitFullScreen" tooltip="{i18n>tooltipSTC}"
+							visible="{= ${/actionButtonsInfo/midColumn/exitFullScreen} !== null }"/>
+						<m:OverflowToolbarButton type="Transparent" icon="sap-icon://decline" press=".handleClose" tooltip="{i18n>tooltipFC}"
+							visible="{= ${/actionButtonsInfo/midColumn/closeColumn} !== null }"/>
+					</navigationActions>
+				</ObjectPageDynamicHeaderTitle>
+			</headerTitle>
+			<headerContent>
+				<l:Grid defaultSpan="XL3 L3 M6 S12">
+					<m:FlexBox direction="Column" alignItems="Start">
+						<m:items>
+							<m:Label text="{i18n>txtDescr}" design="Bold"/>
+							<m:Text text="{OrderMaintenanceDetail>/DescOrdem}"/>
+						</m:items>
+					</m:FlexBox>
+					<m:FlexBox direction="Column" alignItems="Start">
+						<m:items>
+							<m:Label text="{i18n>txtTipOrd}" design="Bold"/>
+							<m:Text text="{OrderMaintenanceDetail>/TipoOrdem}"/>
+						</m:items>
+					</m:FlexBox>
+					<m:FlexBox direction="Column" alignItems="Start" class="sapUiLargeMarginEnd">
+						<m:items>
+							<m:Label text="{i18>txtStatusSist}" design="Bold"/>
+							<m:Text text="{path: 'OrderMaintenanceDetail>/TxtStatusSistema'}" wrapping="true" wrappingType="Hyphenated"/>
+						</m:items>
+					</m:FlexBox>
+					<m:FlexBox direction="Column" alignItems="Start" class="sapUiLargeMarginEnd">
+						<m:items>
+							<m:Label text="{i18n>txtStatusUsu}" design="Bold"/>
+							<m:Text text="{path: 'OrderMaintenanceDetail>/TxtStatusUsuario'}" wrapping="true" wrappingType="Hyphenated"/>
+						</m:items>
+					</m:FlexBox>
+					<m:FlexBox direction="Column" alignItems="Start">
+						<m:items>
+							<m:Label text="{i18n>txtNumNotMan}" design="Bold"/>
+							<m:Text text="{OrderMaintenanceDetail>/CodNota}"/>
+						</m:items>
+					</m:FlexBox>
+					<m:FlexBox direction="Column" alignItems="Start">
+						<m:items>
+							<m:Label text="{i18n>txtPrioriz}" design="Bold"/>
+							<m:Label text="{ path: 'OrderMaintenanceDetail>/AvaliacaoCMA', formatter: '.formatter.inputNumberFormatter'}"/>
+						</m:items>
+					</m:FlexBox>
+					<m:FlexBox direction="Column" alignItems="Start">
+						<m:items>
+							<m:Label text="{i18n>txtRisco}" design="Bold"/>
+							<tnt:InfoLabel class="infoLabelCrit infoLabelCritDet"
+								text="{ path: 'OrderMaintenanceDetail>/RiscoCMA', formatter: '.formatter.riskFormatterText'}" renderMode="Narrow"
+								colorScheme="{ path: 'OrderMaintenanceDetail>/RiscoCMA', formatter: '.formatter.riskFormatter'}" displayOnly="true"/>
+						</m:items>
+					</m:FlexBox>
+				</l:Grid>
+			</headerContent>
+			<sections>
+				<ObjectPageSection title="{i18n>ttlInfo}">
+					<subSections>
+						<ObjectPageSubSection>
+							<l:Grid defaultSpan="XL3 L4 M6 S12">
+								<m:FlexBox alignContent="Start" direction="Column">
+									<!--<m:FlexBox alignContent="Start" direction="Column">-->
+									<!--	<m:items>-->
+									<!--		<m:Label class="labelTitleDetail" title="Descrição detalhada"/>-->
+									<!--		<m:Label wrapping="true" text="{OrderMaintenanceDetail>/DescDetalhadaNota}" class="sapUiSmallMarginBottom"/>-->
+									<!--	</m:items>-->
+									<!--</m:FlexBox>-->
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtLocInst}"/>
+											<m:Text wrapping="true" text="{OrderMaintenanceDetail>/CodLocalInstalacao}" class="sapUiSmallMarginBottom labelDetail"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtEquipa}"/>
+											<m:Text wrapping="true" text="{OrderMaintenanceDetail>/Equipamento}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtConj}"/>
+											<m:Text wrapping="true" text="{OrderMaintenanceDetail>/Conjunto}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtGrpPlan}"/>
+											<m:Text wrapping="true" text="{OrderMaintenanceDetail>/GrpPlanejamento} - {OrderMaintenanceDetail>/DescGrpPlanejamento}"
+												class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtCTcnt}"/>
+											<m:Text wrapping="true" text="{OrderMaintenanceDetail>/CentroTrabalho} / {OrderMaintenanceDetail>/CentroCentroTrabalho}"
+												class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtRespons}"/>
+											<m:Text wrapping="true" text="{OrderMaintenanceDetail>/Responsavel}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtTipoAM}"/>
+											<m:Text wrapping="true" text="{OrderMaintenanceDetail>/TipoAtividade} - {OrderMaintenanceDetail>/DescTipoAtividade}"
+												class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtCondInst}"/>
+											<m:Text wrapping="true" text="{OrderMaintenanceDetail>/DescCondicaoInstalacao}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+								</m:FlexBox>
+								<m:FlexBox alignContent="Start" direction="Column">
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtInicBase}"/>
+											<m:Text wrapping="true" text="{path: 'OrderMaintenanceDetail>/DataInicioBase', formatter: '.formatter.inputDateFormatter' }"
+												class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtFimBase}"/>
+											<m:Text wrapping="true" text="{path: 'OrderMaintenanceDetail>/DataConclusaoBase', formatter: '.formatter.inputDateFormatter' }"
+												class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtRevsCnt}"/>
+											<m:Text wrapping="true" text="{OrderMaintenanceDetail>/Revisao} / {OrderMaintenanceDetail>/Centro}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtPriori}"/>
+											<m:Text wrapping="true" text="{OrderMaintenanceDetail>/DescPrioridade}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtCodABC}"/>
+											<m:Text wrapping="true" text="{OrderMaintenanceDetail>/CodigoAbc}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+								</m:FlexBox>
+							</l:Grid>
+						</ObjectPageSubSection>
+					</subSections>
+				</ObjectPageSection>
+				<ObjectPageSection title="{i18n>ttlDetalNot}">
+					<subSections>
+						<ObjectPageSubSection>
+							<l:Grid defaultSpan="XL3 L4 M6 S12">
+								<m:FlexBox alignContent="Start" direction="Column">
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtNumNot}"/>
+											<m:Text text="{NoteMaintenanceDetail>/CodNota}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDescrDaNotif}"/>
+											<m:Text text="{NoteMaintenanceDetail>/DescNota}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtTipoNot}"/>
+											<m:Text text="{NoteMaintenanceDetail>/TipoNota}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtLocInst}"/>
+											<m:Text text="{NoteMaintenanceDetail>/LocalInstalacao}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtStatusUsu}"/>
+											<m:Text text="{NoteMaintenanceDetail>/TxtStatusUsuario}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtPriori}"/>
+											<m:Text text="{NoteMaintenanceDetail>/DescPrioridade}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtCTcnt}"/>
+											<m:Text text="{NoteMaintenanceDetail>/CentroTrabalho} / {NoteMaintenanceDetail>/CentroCentroTrabalho}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtRevsCnt}"/>
+											<m:Text text="{NoteMaintenanceDetail>/Revisao} / {NoteMaintenanceDetail>/Centro}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDescrDetalNot}"/>
+											<m:Text text="{NoteMaintenanceDetail>/qmtxt_det}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+								</m:FlexBox>
+								<m:FlexBox alignContent="Start" direction="Column">
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtEquipa}"/>
+											<m:Text text="{NoteMaintenanceDetail>/Equipamento}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtConj}"/>
+											<m:Text text="{NoteMaintenanceDetail>/Conjunto}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtGrpPlan}"/>
+											<m:Text text="{NoteMaintenanceDetail>/GrpPlanejamento} - {NoteMaintenanceDetail>/DescGrpPlanejamento}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtCodific}"/>
+											<m:Text text="{NoteMaintenanceDetail>/DescCodificacao}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtParteObj}"/>
+											<m:Text text="{NoteMaintenanceDetail>/DescParteObjeto}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtSintomaDano}"/>
+											<m:Text text="{NoteMaintenanceDetail>/DescSintomaDano}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtCausas}"/>
+											<m:Text text="{NoteMaintenanceDetail>/DescCausa}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtAcoes}"/>
+											<m:Text text="{NoteMaintenanceDetail>/DescAcao}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+								</m:FlexBox>
+								<m:FlexBox alignContent="Start" direction="Column">
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDatNot}"/>
+											<m:Label text="{path: 'NoteMaintenanceDetail>/DataNota', formatter: '.formatter.inputDateFormatter' }" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtInicDesej}"/>
+											<m:Label text="{path: 'NoteMaintenanceDetail>/DataInicioDesejado', formatter: '.formatter.inputDateFormatter' }"
+												class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtConcDesej}"/>
+											<m:Label text="{path: 'NoteMaintenanceDetail>/DataConclusaoDesejado', formatter: '.formatter.inputDateFormatter' }"
+												class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtParada}"/>
+											<m:Text text="{NoteMaintenanceDetail>/Parada}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtDuracPrdH}"/>
+											<m:Text text="{NoteMaintenanceDetail>/DuracaoParada}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtRespons}"/>
+											<m:Text text="{NoteMaintenanceDetail>/Responsavel}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtNotifc}"/>
+											<m:Text text="{NoteMaintenanceDetail>/Notificador}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+								</m:FlexBox>
+							</l:Grid>
+						</ObjectPageSubSection>
+					</subSections>
+				</ObjectPageSection>
+				<ObjectPageSection title="{i18n>ttlClassCont}">
+					<subSections>
+						<ObjectPageSubSection>
+							<l:Grid defaultSpan="XL3 L4 M6 S12">
+								<m:FlexBox alignContent="Start" direction="Column">
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtCentCust}"/>
+											<m:Text text="{OrderMaintenanceDetail>/CentroCusto}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtElementoPEP}"/>
+											<m:Text text="{OrderMaintenanceDetail>/ElementoPep}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+									<m:FlexBox alignContent="Start" direction="Column">
+										<m:items>
+											<m:Label class="labelTitleDetail" text="{i18n>txtOrdApropri}"/>
+											<m:Text text="{OrderMaintenanceDetail>/OrdemApropriacao}" class="sapUiSmallMarginBottom"/>
+										</m:items>
+									</m:FlexBox>
+								</m:FlexBox>
+							</l:Grid>
+						</ObjectPageSubSection>
+					</subSections>
+				</ObjectPageSection>
+				<ObjectPageSection title="{i18n>ttlOperacao}">
+					<subSections>
+						<ObjectPageSubSection>
+							<m:Table id="operationTable" items="{ path: 'OrderMaintenanceDetail>/expandProperty/OrdemManutencaoToOrdemOperacao/'}" growing="true"
+								growingThreshold="4">
+								<m:headerToolbar>
+									<m:OverflowToolbar>
+										<m:Title text="Itens ({CounterOperation>/Count})" busyIndicatorSize="Auto" level="H2"/>
+									</m:OverflowToolbar>
+								</m:headerToolbar>
+								<m:columns>
+									<m:Column id="columnOperacaoOperacao">
+										<m:Text text="{i18n>txtOperacao}"/></m:Column>
+									<m:Column id="columnSubOperacao">
+										<m:Text text="{i18n>txtSupOpera}"/></m:Column>
+									<m:Column id="columnChaveControle">
+										<m:Text text="{i18n>txtChaveCont}"/></m:Column>
+									<m:Column id="columnChaveTrabalho" minScreenWidth="40em" demandPopin="true">
+										<m:Text text="{i18n>txtCntTrab}"/></m:Column>
+									<m:Column id="columnTipoAtividade" minScreenWidth="40em">
+										<m:Text text="{i18n>txtTipoAtv}"/></m:Column>
+									<m:Column id="columnLocalInstalacao" minScreenWidth="40em">
+										<m:Text text="{i18n>txtLocInst}"/></m:Column>
+									<m:Column id="columnEquipamento" minScreenWidth="40em">
+										<m:Text text="{i18n>txtEquipa}"/></m:Column>
+								</m:columns>
+								<m:items>
+									<m:ColumnListItem vAlign="Top">
+										<m:cells>
+											<m:FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+												<m:items>
+													<m:Label design="Bold" text="{OrderMaintenanceDetail>Operacao}"/>
+													<m:Label class="Size2" text="{i18n>txtDescr}"/>
+													<m:Label wrapping="true" wrappingType="Hyphenated" text="{OrderMaintenanceDetail>Descricao}"/>
+												</m:items>
+											</m:FlexBox>
+											<m:FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+												<m:items>
+													<m:Label design="Bold" text="{OrderMaintenanceDetail>SubOperacao}"/>
+													<m:VBox>
+														<m:Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>txtCentro}"/>
+														<m:Label wrapping="true" wrappingType="Hyphenated" text="{OrderMaintenanceDetail>Centro}"/>
+													</m:VBox>
+													<m:VBox>
+														<m:Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>txtRelevReserv}"/>
+														<m:Label wrapping="true" wrappingType="Hyphenated"
+															text="{path: 'OrderMaintenanceDetail>RelevanciaReserva', formatter: '.formatter.relevanciaReservaFormatter'}"/>
+													</m:VBox>
+												</m:items>
+											</m:FlexBox>
+											<m:FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+												<m:items>
+													<m:Label design="Bold" text="{OrderMaintenanceDetail>ChaveControle}"/>
+													<m:VBox>
+														<m:Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>txtTrabalho}"/>
+														<m:Label wrapping="true" wrappingType="Hyphenated" text="{OrderMaintenanceDetail>Trabalho} {OrderMaintenanceDetail>Unidade}"/>
+													</m:VBox>
+													<m:VBox>
+														<m:Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>txtCapacNec}"/>
+														<m:Label wrapping="true" wrappingType="Hyphenated" text="{OrderMaintenanceDetail>NumCapacidade} {OrderMaintenanceDetail>Unidade}"/>
+													</m:VBox>
+													<m:VBox>
+														<m:Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>txtDuracao}"/>
+														<m:Label wrapping="true" wrappingType="Hyphenated" text="{OrderMaintenanceDetail>Duracao} {OrderMaintenanceDetail>UnidDuracao}"/>
+													</m:VBox>
+												</m:items>
+											</m:FlexBox>
+											<m:Label design="Bold" text="{OrderMaintenanceDetail>CentroTrabalho}"/>
+											<m:FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+												<m:items>
+													<m:Label design="Bold" text="{OrderMaintenanceDetail>CodNota}"/>
+													<m:VBox>
+														<m:Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>txtRestrInic}"/>
+														<m:Label wrapping="true" wrappingType="Hyphenated" text="{OrderMaintenanceDetail>RestricaoInicio}"/>
+													</m:VBox>
+													<m:VBox>
+														<m:Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>textDataHoraRestInic}"/>
+														<m:Label wrapping="true" wrappingType="Hyphenated"
+															text="{path: 'OrderMaintenanceDetail>DataHoraRestricaoInicio', formatter: '.formatter.inputDateTimeFormatter'}"/>
+													</m:VBox>
+													<!--<HBox>-->
+													<!--	<m:Label class="Size2" wrapping="true" wrappingType="Hyphenated"-->
+													<!--		text="Hora Rest. Início: {path: 'OrderMaintenanceDetail>DataHoraRestricaoInicio', type: 'sap.ui.model.odata.type.Time', formatOptions: { pattern : 'HH:mss' } }"/>-->
+													<!--</HBox>-->
+												</m:items>
+											</m:FlexBox>
+											<m:FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+												<m:items>
+													<m:Label design="Bold" text="{OrderMaintenanceDetail>LocalInstalacao}"/>
+													<m:VBox>
+														<m:Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>txtRestrFim}"/>
+														<m:Label wrapping="true" wrappingType="Hyphenated" text="{OrderMaintenanceDetail>RestricaoFim}"/>
+													</m:VBox>
+													<m:VBox>
+														<m:Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>textDataHoraRestFim}"/>
+														<m:Label wrapping="true" wrappingType="Hyphenated"
+															text="{path: 'OrderMaintenanceDetail>DataHoraRestricaoFim', formatter: '.formatter.inputDateTimeFormatter'}"/>
+													</m:VBox>
+													<!--<HBox>-->
+													<!--	<m:Label class="Size2" wrapping="true" wrappingType="Hyphenated"-->
+													<!--		text="Hora Rest. Fim: {path: 'OrderMaintenanceDetail>DataHoraRestricaoFim', type: 'sap.ui.model.odata.type.Time', formatOptions: { pattern : 'HH:mss' } }"/>-->
+													<!--</HBox>-->
+												</m:items>
+											</m:FlexBox>
+											<m:FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+												<m:items>
+													<m:Label design="Bold" text="{OrderMaintenanceDetail>Equipamento}"/>
+													<m:VBox>
+														<m:Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>txtCondInstal}"/>
+														<m:Label wrapping="true" wrappingType="Hyphenated" text="{OrderMaintenanceDetail>CondicaoSistema}"/>
+													</m:VBox>
+												</m:items>
+											</m:FlexBox>
+										</m:cells>
+									</m:ColumnListItem>
+								</m:items>
+							</m:Table>
+						</ObjectPageSubSection>
+					</subSections>
+				</ObjectPageSection>
+				<ObjectPageSection title="{i18n>ttlOrdenacoes}">
+					<subSections>
+						<ObjectPageSubSection>
+							<m:Table id="ordenacoesTable" items="{ path: 'OrderMaintenanceDetail>/expandProperty/OrdemManutencaoToOrdemOrdenacao/'}" growing="true"
+								growingThreshold="2">
+								<m:headerToolbar>
+									<m:OverflowToolbar>
+										<m:Title text="{i18n>txtItens} ({CounterOrdinations>/Count})" busyIndicatorSize="Auto" level="H2"/>
+									</m:OverflowToolbar>
+								</m:headerToolbar>
+								<m:columns>
+									<m:Column id="columnOperacaoOrdenacao">
+										<m:Text text="{i18n>txtOperacao}"/></m:Column>
+									<m:Column id="columnTipoOperacao">
+										<m:Text text="{i18n>textTipoOrdenacao}"/></m:Column>
+									<m:Column id="columnOperacaoOrdenacaoPred">
+										<m:Text text="{i18n>textOperaPredec}"/></m:Column>
+									<m:Column id="columnOrdem">
+										<m:Text text="{i18n>txtOrdem}"/></m:Column>
+									<m:Column id="columnDescricao" minScreenWidth="40em">
+										<m:Text text="{i18n>lblDesc}"/></m:Column>
+									<m:Column id="columnDuracao" minScreenWidth="40em">
+										<m:Text text="{i18n>textDuracao}"/></m:Column>
+									<m:Column id="columnUnidade" minScreenWidth="40em">
+										<m:Text text="{i18n>txtUnidade}"/></m:Column>
+								</m:columns>
+								<m:items>
+									<m:ColumnListItem>
+										<m:cells>
+											<m:Text text="{OrderMaintenanceDetail>Operacao}"/>
+											<m:Text text="{OrderMaintenanceDetail>TipoOrdenacao}"/>
+											<m:Text text="{OrderMaintenanceDetail>OperacaoPredecessora}"/>
+											<m:Text text="{OrderMaintenanceDetail>OrdemPredecessora}"/>
+											<m:Text text="{OrderMaintenanceDetail>Descricao}"/>
+											<m:Text text="{OrderMaintenanceDetail>Duracao}"/>
+											<m:Text text="{OrderMaintenanceDetail>Unidade}"/>
+										</m:cells>
+									</m:ColumnListItem>
+								</m:items>
+							</m:Table>
+						</ObjectPageSubSection>
+					</subSections>
+				</ObjectPageSection>
+				<ObjectPageSection title="{i18n>ttlMAP}">
+					<subSections>
+						<ObjectPageSubSection>
+							<m:Table id="meioAuxProdTable" items="{ path: 'OrderMaintenanceDetail>/expandProperty/OrdemManutencaoToOrdemMap/'}" growing="true"
+								growingThreshold="2">
+								<m:headerToolbar>
+									<m:OverflowToolbar>
+										<m:Title text="{i18n>txtItens} ({CounterAuxProd>/Count})" busyIndicatorSize="Auto" level="H2"/>
+									</m:OverflowToolbar>
+								</m:headerToolbar>
+								<m:columns>
+									<m:Column id="columnOperacaoMeioAuxProd">
+										<m:Text text="{i18n>txtOperacao}"/></m:Column>
+									<!--<m:Column id="columnDescriptionMeioAuxProd">-->
+									<!--	<m:Text text="Descrição"/></m:Column>-->
+									<m:Column id="columnMeioAuxProd">
+										<m:Text text="{i18n>txtMAP}"/></m:Column>
+									<m:Column id="columnMaterialMAP">
+										<m:Text text="{i18n>txtMaterial}"/></m:Column>
+									<m:Column id="columnEquipamentoMAP">
+										<m:Text text="{i18n>txtEquipa}"/></m:Column>
+									<m:Column id="columnQuantidade" width="100px" hAlign="Center" minScreenWidth="40em">
+										<m:Text text="{i18n>txtQuant}"/></m:Column>
+									<m:Column id="columnUnidadeMAP" width="70px" hAlign="Center" minScreenWidth="40em">
+										<m:Text text="{i18n>txtUnidade}"/></m:Column>
+									<m:Column id="columnChaveControleMAP" minScreenWidth="40em">
+										<m:Text text="{i18n>txtChaveCont}"/></m:Column>
+								</m:columns>
+								<m:items>
+									<m:ColumnListItem vAlign="Top">
+										<m:cells>
+											<m:FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+												<m:items>
+													<m:Text text="{OrderMaintenanceDetail>Operacao}"/>
+													<m:Label class="Size1" text="{i18n>textItem}"/>
+													<m:Text text="{OrderMaintenanceDetail>Item}"/>
+												</m:items>
+											</m:FlexBox>
+											<!--<m:Text text="{OrderMaintenanceDetail>Descricao}"/>-->
+											<m:Text text="{OrderMaintenanceDetail>MeioAuxiliar}"/>
+											<m:FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+												<m:items>
+													<m:Text text="{OrderMaintenanceDetail>Material}"/>
+													<m:Label class="Size1" text="{i18n>txtCentro}"/>
+													<m:Text text="{OrderMaintenanceDetail>Centro}" wrapping="true" wrappingType="Hyphenated"/>
+												</m:items>
+											</m:FlexBox>
+											<m:Text text="{OrderMaintenanceDetail>Equipamento}"/>
+											<m:Text text="{OrderMaintenanceDetail>Quantidade}"/>
+											<m:Text text="{OrderMaintenanceDetail>Unidade}"/>
+											<m:Text text="{OrderMaintenanceDetail>ChaveControle}"/>
+										</m:cells>
+									</m:ColumnListItem>
+								</m:items>
+							</m:Table>
+						</ObjectPageSubSection>
+					</subSections>
+				</ObjectPageSection>
+				<ObjectPageSection title="{i18n>ttlCompont}">
+					<subSections>
+						<ObjectPageSubSection>
+							<m:Table id="componentesTable" items="{ path: 'OrderMaintenanceDetail>/expandProperty/OrdemManutencaoToOrdemComponente/'}" growing="true"
+								growingThreshold="2">
+								<m:headerToolbar>
+									<m:OverflowToolbar>
+										<m:Title text="{i18n>txtItens} ({CounterComponent>/Count})" busyIndicatorSize="Auto" level="H2"/>
+									</m:OverflowToolbar>
+								</m:headerToolbar>
+								<m:columns>
+									<m:Column id="columnOperacaoComponents">
+										<m:Text text="{i18n>textOperacao}"/></m:Column>
+									<m:Column id="columnItemComponente">
+										<m:Text text="{i18n>textItemCompo}"/></m:Column>
+									<m:Column id="columnReserva" minScreenWidth="40em">
+										<m:Text text="{i18n>textReserva}"/></m:Column>
+									<m:Column id="columnItemReserva" minScreenWidth="40em">
+										<m:Text text="{i18n>textItemReserva}"/></m:Column>
+									<m:Column id="columnTipoReserva" minScreenWidth="40em">
+										<m:Text text="{i18n>textTipoReserva}"/></m:Column>
+									<m:Column id="columnQuantidadeComponente" minScreenWidth="40em">
+										<m:Text text="{i18n>txtQuant}"/></m:Column>
+									<m:Column id="columnMaterial" minScreenWidth="40em">
+										<m:Text text="{i18n>txtMaterial}"/></m:Column>
+									<m:Column id="columnPartNumber" minScreenWidth="40em">
+										<m:Text text="{i18n>textPartNumber}"/></m:Column>
+									<m:Column id="columnFornecedor" minScreenWidth="40em">
+										<m:Text text="{i18n>txtFornec}"/></m:Column>
+									<m:Column id="columnDataNecessidade" minScreenWidth="40em">
+										<m:Text text="{i18n>textDataNec}"/></m:Column>
+									<m:Column id="columnUnidadeComponente" minScreenWidth="40em">
+										<m:Text text="{i18n>txtUnidade}"/></m:Column>
+									<m:Column id="columnValorTotal" minScreenWidth="40em">
+										<m:Text text="{i18n>txtVT}"/></m:Column>
+									<m:Column id="columnAnexo" minScreenWidth="40em">
+										<m:Text text=""/></m:Column>
+								</m:columns>
+								<m:items>
+									<m:ColumnListItem vAlign="Top">
+										<m:cells>
+											<m:FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+												<m:items>
+													<m:Text text="{OrderMaintenanceDetail>Operacao}"/>
+													<m:Label class="Size1" text="{i18n>txtCentro}"/>
+													<m:Text text="{OrderMaintenanceDetail>Centro}" wrapping="true" wrappingType="Hyphenated"/>
+													<m:Label class="Size1" text="{i18n>textContaRazao}" wrapping="true" wrappingType="Hyphenated"/>
+													<m:Text text="{OrderMaintenanceDetail>ContaRazao}" wrapping="true" wrappingType="Hyphenated"/>
+												</m:items>
+											</m:FlexBox>
+											<m:FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+												<m:items>
+													<m:Text text="{OrderMaintenanceDetail>Item}"/>
+													<m:Label class="Size1" text="{i18n>textGrupoMerc}" wrapping="true" wrappingType="Hyphenated"/>
+													<m:Text text="{OrderMaintenanceDetail>GpMercadoria}" wrapping="true" wrappingType="Hyphenated"/>
+													<m:Label class="Size1" text="{i18n>textDeposito}"/>
+													<m:Text text="{OrderMaintenanceDetail>Deposito}" wrapping="true" wrappingType="Hyphenated"/>
+												</m:items>
+											</m:FlexBox>
+											<m:FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+												<m:items>
+													<m:Text text="{OrderMaintenanceDetail>Reserva}"/>
+													<m:Label class="Size1" text="{i18n>textGrpCompradores}" wrapping="true" wrappingType="Hyphenated"/>
+													<m:Text text="{OrderMaintenanceDetail>GpCompradores}" wrapping="true" wrappingType="Hyphenated"/>
+													<m:Label class="Size1" text="{i18n>textLote}"/>
+													<m:Text text="{OrderMaintenanceDetail>Lote}" wrapping="true" wrappingType="Hyphenated"/>
+												</m:items>
+											</m:FlexBox>
+											<m:FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+												<m:items>
+													<m:Text text="{OrderMaintenanceDetail>ItemReserva}"/>
+													<m:Label class="Size1" text="{i18n>textOrgCompras}" wrapping="true" wrappingType="Hyphenated"/>
+													<m:Text text="{OrderMaintenanceDetail>OrgCompras}" wrapping="true" wrappingType="Hyphenated"/>
+													<m:Label class="Size1" text="{i18n>textRecebedor}"/>
+													<m:Text text="{OrderMaintenanceDetail>Recebedor}" wrapping="true" wrappingType="Hyphenated"/>
+												</m:items>
+											</m:FlexBox>
+											<m:FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+												<m:items>
+													<m:Text text="{OrderMaintenanceDetail>TipoReserva}"/>
+													<m:Label class="Size1" text="{i18n>textContrato}"/>
+													<m:Text text="{OrderMaintenanceDetail>Contrato}" wrapping="true" wrappingType="Hyphenated"/>
+													<m:Label class="Size1" text="{i18n>textPtoDesc}" wrapping="true" wrappingType="Hyphenated"/>
+													<m:Text text="{OrderMaintenanceDetail>PontoDescarga}" wrapping="true" wrappingType="Hyphenated"/>
+												</m:items>
+											</m:FlexBox>
+											<m:FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+												<m:items>
+													<m:Text text="{OrderMaintenanceDetail>QtdNecessaria}"/>
+													<m:Label class="Size1" text="{i18n>textItemContr}"/>
+													<m:Text text="{OrderMaintenanceDetail>ItemContrato}" wrapping="true" wrappingType="Hyphenated"/>
+													<m:Label class="Size1" text="Categoria Item:" wrapping="true" wrappingType="Hyphenated"/>
+													<m:Text text="{OrderMaintenanceDetail>CategItem}" wrapping="true" wrappingType="Hyphenated"/>
+												</m:items>
+											</m:FlexBox>
+											<m:FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+												<m:items>
+													<m:Text text="{OrderMaintenanceDetail>Material}" wrapping="true" wrappingType="Hyphenated"/>
+													<m:Label class="Size1" text="{i18n>textDescr}"/>
+													<m:Text text="{OrderMaintenanceDetail>Descricao}" wrapping="true" wrappingType="Hyphenated"/>
+												</m:items>
+											</m:FlexBox>
+											<m:FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+												<m:items>
+													<m:Text text="{OrderMaintenanceDetail>NumParceiro}"/>
+													<m:Label class="Size1" text="{i18n>textRelevCusto}"/>
+													<m:Text text="{OrderMaintenanceDetail>RelevCusto}" wrapping="true" wrappingType="Hyphenated"/>
+													<m:Label class="Size1" text="{i18n>textPrazoEntrga}" wrapping="true" wrappingType="Hyphenated"/>
+													<m:Text text="{OrderMaintenanceDetail>PrazoEntrega}" wrapping="true" wrappingType="Hyphenated"/>
+												</m:items>
+											</m:FlexBox>
+											<m:FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+												<m:items>
+													<m:Text text="{OrderMaintenanceDetail>Fornecedor}"/>
+													<m:Label class="Size1" text="{i18n>textRequisit}"/>
+													<m:Text text="{OrderMaintenanceDetail>Requisitante}" wrapping="true" wrappingType="Hyphenated"/>
+												</m:items>
+											</m:FlexBox>
+											<m:FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+												<m:items>
+													<m:Text text="{path: 'OrderMaintenanceDetail>DataNecessidade', formatter: '.formatter.inputDateFormatter' }"/>
+													<m:Label class="Size1" text="{i18n>textRelevReserv}"/>
+													<m:Text text="{OrderMaintenanceDetail>RelevanciaReserva}" wrapping="true" wrappingType="Hyphenated"/>
+												</m:items>
+											</m:FlexBox>
+											<m:Text text="{OrderMaintenanceDetail>Unidade}"/>
+											<m:Text text="{OrderMaintenanceDetail>Valor}"/>
+											<m:Button icon="sap-icon://attachment" enabled="false" press="onReviewAttachmentButtonPress"></m:Button>
+										</m:cells>
+									</m:ColumnListItem>
+								</m:items>
+							</m:Table>
+						</ObjectPageSubSection>
+					</subSections>
+				</ObjectPageSection>
+			</sections>
+		</ObjectPageLayout>
+	</m:App>
+</mvc:View>

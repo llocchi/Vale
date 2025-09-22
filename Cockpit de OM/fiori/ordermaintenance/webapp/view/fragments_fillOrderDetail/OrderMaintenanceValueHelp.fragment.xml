@@ -1,0 +1,16 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog
+		title="{i18n>titleOrdemManu}"
+		class="sapUiPopupWithPadding"
+		items="{oModelCockpitOM>/FiltroOrdemManutencaoSet}"
+		growingThreshold="20"
+		search="_handleValueHelpSearch($event, 'Ordem', 'DescOrdem')"
+		confirm="_handleValueHelpSelectedOrdination"
+		cancel="_handleValueHelpClose">
+		<StandardListItem
+			title="{oModelCockpitOM>Ordem}"
+			description="{oModelCockpitOM>DescOrdem}"/>
+	</SelectDialog>
+</core:FragmentDefinition>

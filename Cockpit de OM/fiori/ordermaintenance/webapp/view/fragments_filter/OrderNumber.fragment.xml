@@ -1,0 +1,21 @@
+<core:FragmentDefinition xmlns="sap.ui.comp.valuehelpdialog" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<ValueHelpDialog title="{i18n>ttlNumOrd}" ok=".onDialogOkPress" cancel=".onDialogCancelPress" key="CodOrdem"
+		descriptionKey="DescOrdem" supportRanges="true">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search="onFilterBarSearch">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="CodOrdem" label="{i18n>lblNOrdem}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="CodOrdem"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+				<!--	<fb:FilterGroupItem groupName="__$INTERNAL$" name="DescOrdemFiltro" label="Descrição" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="DescOrdemFiltro"/>
+						</fb:control>
+					</fb:FilterGroupItem>-->
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

@@ -1,0 +1,557 @@
+<mvc:View controllerName="OrderMaintenance.OM-Cockpit-OrderMaintenance.controller.List" xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+	xmlns="sap.m" xmlns:f="sap.f" xmlns:l="sap.ui.layout" xmlns:uxap="sap.uxap" xmlns:tnt="sap.tnt" xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:core="sap.ui.core" xmlns:vm="sap.ui.comp.variants" xmlns:form="sap.ui.layout.form">
+	<f:DynamicPage id="dynamicPageListOrderMaintenance" xmlns:mc="sap.suite.ui.microchart">
+		<!-- DynamicPage Title -->
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:heading>
+					<Title text="{i18n>txtListOrdMan}"/>
+				</f:heading>
+			</f:DynamicPageTitle>
+		</f:title>
+		<!-- DynamicPage Header -->
+		<f:header>
+			<f:DynamicPageHeader pinnable="true">
+				<vm:VariantManagement variantItems="{/VariantsOrder}" visible="false" standardItemText="{i18n>standItemtxtPadr}" select="onSelectVariant"
+					save="onSaveAsVariant" enabled="true" manage="onManageVariant" showExecuteOnSelection="false" showShare="false" id="variantManagement" showSetAsDefault="false">
+					<vm:variantItems>
+						<vm:VariantItem text="{VariantName}" key="{VariantKey}"/>
+					</vm:variantItems>
+				</vm:VariantManagement>
+				<fb:FilterBar id="filterBar" visible="false" search="onSearch" useToolbar="false" showGoOnFB="true" showFilterConfiguration="false"
+					clear="onPressClearFilterBar" showClearOnFB="true">
+					<fb:filterGroupItems>
+						<fb:FilterGroupItem name="CentroGrpPlanejamento" groupName="g1" visibleInFilterBar="true" label="{i18n>lblCntPlan}">
+							<fb:control>
+								<MultiInput id="CenterPlanningGroup" valueHelpOnly="true" showValueHelp="true" required="true"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroCentroSet')" tokens="{filterOrder>/CenterPlanningGroup}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+					
+						<fb:FilterGroupItem name="CentroCentroTrabalho" groupName="g1" visibleInFilterBar="true" label="{i18n>lblCntCT}">
+							<fb:control>
+								<MultiInput type="Text" id="CenterWorkCenter" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest="onFilterHelpPress($event, 'FiltroCentroSet')" tokens="{filterOrder>/CenterWorkCenter}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<fb:FilterGroupItem name="CentroTrabalho" groupName="g1" visibleInFilterBar="true" label="{i18n>lblCntDeTrab}">
+							<fb:control>
+								<MultiInput type="Text" id="WorkCenter" enabled="{path:'filterOrder>/CenterWorkCenter', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpOnly="true" showValueHelp="true" valueHelpRequest=".onFilterWorkCenterHelpPress($event, 'FiltroCentroTrabalhoSet')"
+									tokens="{filterOrder>/WorkCenter}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!-- Inicio - Raphael Barros (C0615451) - 16/10/2020 - Inclusão dos campos de Diretoria -->
+						<!--<fb:FilterGroupItem groupName="g1" name="DirExec" visibleInFilterBar="true" label="{i18n>lblDirExe}">
+							<fb:control>
+								<MultiInput id="DirExec" valueHelpOnly="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" showValueHelp="true"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroDirExecSet')" tokens="{filterOrder>/DirExec}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<fb:FilterGroupItem groupName="g1" name="Dir" visibleInFilterBar="true" label="{i18n>lblDir}">
+							<fb:control>
+								<MultiInput id="Dir" valueHelpOnly="true" enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									showValueHelp="true" valueHelpRequest=".onFilterHelpPress($event, 'FiltroDirSet')" tokens="{filterOrder>/Dir}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<fb:FilterGroupItem groupName="g1" name="GerExec" visibleInFilterBar="true" label="{i18n>lblGerExe}">
+							<fb:control>
+								<MultiInput id="GerExec" valueHelpOnly="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" showValueHelp="true"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroGerExecSet')" tokens="{filterOrder>/GerExec}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<fb:FilterGroupItem groupName="g1" name="GerArea" visibleInFilterBar="true" label="{i18n>lblGerArea}">
+							<fb:control>
+								<MultiInput id="GerArea" valueHelpOnly="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" showValueHelp="true"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroGerAreaSet')" tokens="{filterOrder>/GerArea}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<fb:FilterGroupItem groupName="g1" name="Superv" visibleInFilterBar="true" label="{i18n>lblSuperv}">
+							<fb:control>
+								<MultiInput id="Superv" valueHelpOnly="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" showValueHelp="true"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroSupervSet')" tokens="{filterOrder>/Superv}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>-->
+						<!-- Fim - Raphael Barros (C0615451) - 16/10/2020 - Inclusão dos campos de Diretoria -->
+						<fb:FilterGroupItem name="GrupoPlanejamento" groupName="g1" visibleInFilterBar="true" label="{i18n>lblGrpPlanej}">
+							<fb:control>
+								<MultiInput type="Text" id="PlanningGroup"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" valueHelpOnly="true" showValueHelp="true"
+									valueHelpRequest=".onFilterPlanningGroupHelpPress($event, 'FiltroGrpPlanejamentoSet')" tokens="{filterOrder>/PlanningGroup}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<fb:FilterGroupItem name="Revisao" groupName="g1" visibleInFilterBar="true" label="{i18n>lblRevs}">
+							<fb:control>
+								<MultiInput type="Text" id="Review" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroRevisaoSet')" tokens="{filterOrder>/Review}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<fb:FilterGroupItem name="LocationCenter" groupName="g1" visibleInFilterBar="true" label="{i18n>lblCntLoc}">
+							<fb:control>
+								<MultiInput id="LocationCenter" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroCentroLocalizacaoSet')" tokens="{ path: 'filterOrder>/LocationCenter'}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<fb:FilterGroupItem name="LocalInstalacao" groupName="g1" visibleInFilterBar="true" label="{i18n>lblLocInst}">
+							<fb:control>
+								<MultiInput type="Text" id="LocationInstallation" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterOrder>/LocationCenter', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest="onFilterLocationInstallationHelpPress($event, 'FiltroLocalInstalacaoSet')" tokens="{filterOrder>/LocationInstallation}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<fb:FilterGroupItem name="UserStatus" groupName="g1" visibleInFilterBar="true" label="{i18n>lblStatusUsu}">
+							<fb:control>
+								<MultiInput id="UserStatus" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest=".onFilterUserStatusHelpPress($event, 'FiltroStatusUsuarioOrdSet')" tokens="{filterOrder>/UserStatus}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<fb:FilterGroupItem name="SystemStatus" groupName="g1" visibleInFilterBar="true" label="{i18n>lblStatusSist}">
+							<fb:control>
+								<!-- Gabriel Aquino (C0621885) - 23/10/2020 - Inclusão do required="true" - Linha 172 -->
+								<MultiInput id="SystemStatus" valueHelpOnly="true" showValueHelp="true" required="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroStatusSistemaOrdSet')" tokens="{filterOrder>/SystemStatus}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!-- Início - Gabriel Aquino - C0621885 - 10/01/2022 - Backlog 413939 - Inclusão do campo Equipamento.-->
+						<fb:FilterGroupItem name="Equipment" groupName="g1" visibleInFilterBar="true" label="{i18n>labelEquipamento}">
+							<fb:control>
+								<MultiInput id="Equipment" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroEquipamentoSet')" tokens="{filterOrder>/Equipment}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!-- Fim - Gabriel Aquino - C0621885 - 10/01/2022 - Backlog 413939 - Inclusão do campo Equipamento.-->
+						<fb:FilterGroupItem name="OrderNumber" groupName="g1" visibleInFilterBar="true" label="{i18n>lblNOrdem}">
+							<fb:control>
+								<MultiInput id="OrderNumber" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroOrdemManutencaoSet')" tokens="{ path: 'filterOrder>/OrderNumber'}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!--Início - Marcell Abreu (C0615452) - 03/08/2020 - Alteração formato do campo (Task 90692)-->
+						<!--<fb:FilterGroupItem name="OrderType" groupName="g1" visibleInFilterBar="true" label="Tipo">
+							<fb:control>
+								<MultiInput type="Text" id="OrderType" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" 
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroTipoOrdemSet')" tokens="{filterOrder>/OrderType}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>-->
+						<fb:FilterGroupItem name="OrderType" groupName="g1" visibleInFilterBar="true" label="{i18n>lblTipo}">
+							<fb:control>
+								<!-- Gabriel Aquino (C0621885) - 20/11/2020 - Linha 207 - Inclusão do items="{FiltroTipoOrdemModel>/TipoOrdem}" -->
+								<MultiComboBox showSecondaryValues="true" id="OrderType" width="500px" items="{FiltroTipoOrdemModel>/TipoOrdem}"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" selectedKeys="{filterOrder>/OrderType}">
+									<!-- Gabriel Aquino (C0621885) - 20/11/2020 - Linha 210 - Inclusão do <core:ListItem key="{FiltroTipoOrdemModel>TipoOrdem}" text="{FiltroTipoOrdemModel>TipoOrdem} - {FiltroTipoOrdemModel>Denominacao}"/> -->
+									<core:ListItem key="{FiltroTipoOrdemModel>TipoOrdem}" text="{FiltroTipoOrdemModel>TipoOrdem} - {FiltroTipoOrdemModel>Denominacao}"/>
+								</MultiComboBox>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!--Fim - Marcell Abreu (C0615452) - 03/08/2020 - Alteração formato do campo (Task 90692)-->
+						<!--Início - Marcell Abreu (C0615452) - 03/08/2020 - Inclusão do campo Ativo Crítico (Task 90684)-->
+						<fb:FilterGroupItem name="AtivoCritico" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFlagAC}">
+							<fb:control>
+								<ComboBox enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									selectedKey="{filterOrder>/AtivoCritico}">
+									<core:Item key="" text="{i18>txtTodos}"/>
+									<core:Item key="S" text="{i18n>txtSim}"/>
+									<core:Item key="N" text="{i18n>txtNao}"/>
+								</ComboBox>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!-- Fim - Marcell Abreu (C0615452) - 03/08/2020 - Inclusão do campo Ativo Crítico (Task 90684)-->
+					</fb:filterGroupItems>
+				</fb:FilterBar>
+				<form:Form id="formFiltros" visible="false" editable="false">
+					<form:title>
+						<core:Title text="{i18n>txtFilt} ({filterOrder>/cardTitle})"/>
+					</form:title>
+					<form:layout>
+						<form:ColumnLayout columnsM="2" columnsL="3" columnsXL="4"/>
+					</form:layout>
+					<form:formContainers>
+						<form:FormContainer formElements="{path: 'filterOrder>/formFiltersDashboard/', templateShareable: true}">
+							<form:formElements >
+								<form:FormElement label="{filterOrder>label}">
+									<form:fields>
+										<Text text="{filterOrder>key}"/>
+									</form:fields>
+								</form:FormElement>
+							</form:formElements>
+						</form:FormContainer>
+					</form:formContainers>
+				</form:Form>
+				<FlexBox id="flexBoxButtonSearch" visible="false" direction="RowReverse" alignItems="Start">
+					<items>
+						<Button text="{i18n>txtNovaCons}" icon="sap-icon://search" press="onPressNovaConsulta" type="Emphasized"/>
+						<!--<Button text="Voltar" icon="sap-icon://search" press="onPressVoltarDashboard" type="Emphasized"/>-->
+					</items>
+				</FlexBox>
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<!-- Raphael Barros - C0615451 - Inicio em 29.06.2020 - Ajuste de layout da lista -->
+			<!--<Table id="OrderMaintenanceTable" inset="false" growing="true" growingThreshold="12">-->
+			<List id="OrderMaintenanceTable"  updateStarted=".onUpdateListStarted" updateFinished=".onUpdateListFinished" inset="false" growing="true" growingThreshold="12">
+				<!-- Raphael Barros - C0615451 - Fim em 29.06.2020 - Ajuste de layout da lista -->
+				<headerToolbar>
+					<OverflowToolbar>
+						<Title id="titleOrdemManutencaoTable" text="{i18n>txtOrdMan} {filterOrder>/countListOrder}" busyIndicatorSize="Auto" level="H2"/>
+						<ToolbarSpacer/>
+						<Button id="idSortSettingsButton" tooltip="{i18n>sortSettings}" icon="sap-icon://sort" press="handleSortButtonPressed" visible="false" />
+						<!--<Button icon="sap-icon://action-settings" press="onPersoButtonPressed">-->
+						<!--	<layoutData>-->
+						<!--		<OverflowToolbarLayoutData priority="NeverOverflow"/>-->
+						<!--	</layoutData>-->
+						<!--</Button>-->
+						<!-- Inicio - Ricardo Magno - C0622403 - 11/10/2021 - Export da Lista -->
+						<Button id="idExportButton" tooltip="{i18n>buttonExport}" icon="sap-icon://excel-attachment" press="onLoadExport" visible="false" />
+						<!-- Fim - Ricardo Magno - C0622403 - 11/10/2021 - Export da Lista -->
+					</OverflowToolbar>
+				</headerToolbar>
+				<!-- Raphael Barros - C0615451 - Inicio em 29.06.2020 - Ajuste de layout da lista -->
+				<!--<columns>
+					<Column id="columnCodigo">
+						<Text text="Ordem de manutenção" wrapping="true"/></Column>
+					<Column id="columnCentroLocalizacao" minScreenWidth="40em">
+						<Text text="Centro Localização"/></Column>
+					<Column id="columnLocalInstalacao" minScreenWidth="40em">
+						<Text text="Local Instalação"/></Column>
+					<Column id="columnLocalInstalacao1" minScreenWidth="40em" hAlign="Right">
+						<Text text=""/></Column>
+					<Column id="columnLocalInstalacao2" minScreenWidth="1000px" hAlign="Right">
+						<Text text=""/></Column>
+					<Column id="columnEquipamento" width="180px" hAlign="Center" minScreenWidth="1000px">
+						<Text text="Equipamento"/></Column>
+					<Column id="columnAtivo">
+						<Text text="Ativo crítico" wrapping="true"/></Column>
+					<Column id="columnEntregaMat" minScreenWidth="1000px" hAlign="Left" vAlign="Middle">
+						<Text text="Entrega Mat." wrapping="true"/></Column>
+					<Column id="columnPriorizacao">
+						<Text text="Priorização"/></Column>
+					<Column id="columnRisco" minScreenWidth="40em">
+						<Text text="Risco"/></Column>
+				</columns>-->
+				<!-- Raphael Barros - C0615451 - Fim em 29.06.2020 - Ajuste de layout da lista -->
+				<dependents>
+					<!-- Raphael Barros - C0615451 - Inicio em 29.06.2020 - Ajuste de layout da lista ( TASK 90359 ) -->
+					<CustomListItem type="Navigation" id="columnListItemOrderMaintenance" press=".onListItemPress" class="highlightOrder"
+						highlight="{path: 'oModelCockpitOM_BWHANA>RiscoCMA', formatter: '.formatter.riskHighlightFormatter'}">
+						<HBox width="100%" wrap="Wrap">
+							<VBox width="90%">
+								<HBox wrap="Wrap" alignContent="SpaceAround" width="100%">
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtNOrdem}" wrapping="true"/>
+											<Text maxLines="1" text="{oModelCockpitOM_BWHANA>CodOrdem}"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxLarge">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtDescr}" wrapping="true"/>
+											<Label text="{oModelCockpitOM_BWHANA>DescOrdem}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtTipoOrd}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>TipoOrdem'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtCentro}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>Centro'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtCentTrab}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>CentroTrabalho'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>lblGrpPlanej}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>GrpPlanejamento'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtRevis}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>Revisao'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtCntLoc}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>CentroLocalizacao'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxLarge">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtLocInstal}" wrapping="true"/>
+											<Label text="{oModelCockpitOM_BWHANA>CodLocalInstalacao}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtEquipmt}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>CodEqpto'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxLarge">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtEquipmtDesc}" wrapping="true"/>
+											<Label text="{oModelCockpitOM_BWHANA>Equipamento}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtAtvCrit}" wrapping="true"/>
+											<!--	<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>AtivoCritico'}" wrapping="true"/>-->
+											<tnt:InfoLabel id="il2" class="infoLabelCrit" text="{path: 'oModelCockpitOM_BWHANA>AtivoCritico'}" renderMode="Narrow"
+												visible="{ path: 'oModelCockpitOM_BWHANA>AtivoCritico' , formatter: '.formatter.criticalFormatterVisible'}"
+												colorScheme="{ path: 'oModelCockpitOM_BWHANA>AtivoCritico' , formatter: '.formatter.criticalFormatter'}" displayOnly="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label class="Size1" design="Bold" text="{i18n>txtNnota}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>CodNota'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtDataCri}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataCriacao', formatter: '.formatter.inputDateFormatter'}"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtDiasPV}" wrapping="true"/>
+											<!--<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DiaRestante'}"/>-->
+											<ObjectStatus text="{path: 'oModelCockpitOM_BWHANA>DiaRestante'}"
+												state="{path: 'oModelCockpitOM_BWHANA>DiaRestante', formatter: '.formatter.formatterVencido'}"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtDataV}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataVencimento', formatter: '.formatter.inputDateFormatter'}"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxLarge">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtStatusSist}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>TxtStatusSistema'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxLarge">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtStatusUsu}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>TxtStatusUsuario'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtPrioriza}"/>
+											<Text maxLines="1" textAlign="Center" text="{ path: 'oModelCockpitOM_BWHANA>AvaliacaoCMA', formatter: '.formatter.inputNumberFormatter'}"
+												wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Button visible="{= ${oModelCockpitOM_BWHANA>QtdeRequisitada} ? true : false}" icon="sap-icon://action"
+												press="onNavigateToDiligence(${oModelCockpitOM_BWHANA>CodOrdem})" text="{i18n>txtIrParaDilig}"/>
+										</items>
+									</VBox>
+								</HBox>
+							</VBox>
+							<VBox class="VBoxLast">
+								<HBox wrap="Wrap" alignContent="SpaceAround" width="100%">
+									<VBox class="listBoxSmall">
+										<Label design="Bold" class="Size1" text="{i18n>txtRisc}"/>
+										<tnt:InfoLabel id="il1" class="infoLabelCrit" text="{ path: 'oModelCockpitOM_BWHANA>RiscoCMA', formatter: '.formatter.riskFormatterText'}"
+											renderMode="Narrow" colorScheme="{ path: 'oModelCockpitOM_BWHANA>RiscoCMA', formatter: '.formatter.riskFormatter'}" displayOnly="true"/>
+										<Label design="Bold" class="Size1" text="{i18n>txtEM}" wrapping="true"/>
+										<mc:RadialMicroChart class="radialMicroChartEntregaMat" size="S"
+											valueColor="{ parts: [{path: 'oModelCockpitOM_BWHANA>QtdeEntregue'},{path: 'oModelCockpitOM_BWHANA>QtdeRequisitada'}], formatter:'.formatter.microChartEntregaMatFormatter'}"
+											percentage="{ parts: [{path: 'oModelCockpitOM_BWHANA>QtdeEntregue'},{path: 'oModelCockpitOM_BWHANA>QtdeRequisitada'}], formatter:'.formatter.microChartPercententregaMatStateFormatter'}"
+											tooltip=""></mc:RadialMicroChart>
+										<ObjectStatus class="objectStatusEntregaMat" text="{oModelCockpitOM_BWHANA>QtdeEntregue} de {oModelCockpitOM_BWHANA>QtdeRequisitada}"
+											state="{ parts: [{path: 'oModelCockpitOM_BWHANA>QtdeEntregue'},{path: 'oModelCockpitOM_BWHANA>QtdeRequisitada'}], formatter:'.formatter.entregaMatStateFormatter'}"/>
+									</VBox>
+								</HBox>
+							</VBox>
+						</HBox>
+					</CustomListItem>
+					<!--<ColumnListItem type="Navigation" id="columnListItemOrderMaintenance" press=".onListItemPress" vAlign="Top" class="highlightOrder"-->
+					<!--	highlight="{path: 'oModelCockpitOM_BWHANA>AvaliacaoCMA', formatter: '.formatter.riskHighlightFormatter'}">-->
+					<!--	<cells>-->
+					<!--		<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">-->
+					<!--			<items>-->
+					<!--				<Label design="Bold" text="{oModelCockpitOM_BWHANA>CodOrdem}"/>-->
+					<!--				<Label class="Size1" text="Descrição:"/>-->
+					<!--				<Label text="{oModelCockpitOM_BWHANA>DescOrdem}"/>-->
+					<!--			</items>-->
+					<!--		</FlexBox>-->
+					<!--		<Text text=""></Text>-->
+					<!--		<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">-->
+					<!--			<items>-->
+					<!--				<Label text="{oModelCockpitOM_BWHANA>CodLocalInstalacao}"/>-->
+					<!--			</items>-->
+					<!--		</FlexBox>-->
+					<!--		<FlexBox direction="Column" alignItems="Center" class="sapUiContentPadding">-->
+					<!--			<items>-->
+					<!--				<Text text="" wrapping="true"/>-->
+					<!--				<Label class="Size1" text="Tipo Ordem:"/>-->
+					<!--				<Text text="{path: 'oModelCockpitOM_BWHANA>TipoOrdem'}"/>-->
+					<!--			</items>-->
+					<!--		</FlexBox>-->
+					<!--		<FlexBox direction="Column" alignItems="Center" class="sapUiContentPadding">-->
+					<!--			<items>-->
+					<!--				<Text text="" wrapping="true"/>-->
+					<!--				<Label class="Size1" text="Grupo Planej.:"/>-->
+					<!--				<Text text="{path: 'oModelCockpitOM_BWHANA>GrpPlanejamento'}"/>-->
+					<!--			</items>-->
+					<!--		</FlexBox>-->
+					<!--		<FlexBox direction="Column" alignItems="Center" class="sapUiContentPadding">-->
+					<!--			<items>-->
+					<!--				<Text text="" wrapping="true"/>-->
+					<!--				<FlexBox alignItems="Start" justifyContent="SpaceBetween">-->
+					<!--					<items>-->
+					<!--						<VBox class="sapUiMediumMarginEnd">-->
+					<!--							<Label class="Size1" text="Centro:"/>-->
+					<!--							<Text text="{path: 'oModelCockpitOM_BWHANA>Centro'}"/>-->
+					<!--						</VBox>-->
+					<!--						<VBox>-->
+					<!--							<Label class="Size1" text="Centro Trab.:"/>-->
+					<!--							<Text text="{path: 'oModelCockpitOM_BWHANA>CentroTrabalho'}"/>-->
+					<!--						</VBox>-->
+					<!--					</items>-->
+					<!--				</FlexBox>-->
+					<!--			</items>-->
+					<!--		</FlexBox>-->
+					<!--		<FlexBox direction="Column" alignItems="Start" class="sapUiContentPadding">-->
+					<!--			<items>-->
+					<!--				<Text text="" wrapping="true"/>-->
+					<!--				<Label class="Size1" text="Status Sistema:"/>-->
+					<!--				<Text text="{path: 'oModelCockpitOM_BWHANA>TxtStatusSistema'}"/>-->
+					<!--			</items>-->
+					<!--		</FlexBox>-->
+					<!--		<FlexBox direction="Column" justifyContent="Start" alignItems="Start">-->
+					<!--			<mc:RadialMicroChart class="radialMicroChartEntregaMat" size="S"-->
+					<!--				valueColor="{ parts: [{path: 'oModelCockpitOM_BWHANA>QtdeEntregue'},{path: 'oModelCockpitOM_BWHANA>QtdeRequisitada'}], formatter:'.formatter.microChartEntregaMatFormatter'}"-->
+					<!--				percentage="{ parts: [{path: 'oModelCockpitOM_BWHANA>QtdeEntregue'},{path: 'oModelCockpitOM_BWHANA>QtdeRequisitada'}], formatter:'.formatter.microChartPercententregaMatStateFormatter'}"-->
+					<!--				tooltip=""></mc:RadialMicroChart>-->
+					<!--			<ObjectStatus class="objectStatusEntregaMat"-->
+					<!--				text="{oModelCockpitOM_BWHANA>QtdeEntregue} de {oModelCockpitOM_BWHANA>QtdeRequisitada}"-->
+					<!--				state="{ parts: [{path: 'oModelCockpitOM_BWHANA>QtdeEntregue'},{path: 'oModelCockpitOM_BWHANA>QtdeRequisitada'}], formatter:'.formatter.entregaMatStateFormatter'}"/>-->
+					<!--		</FlexBox>-->
+					<!--<ObjectStatus class="objectStatusEntregaMat"-->
+					<!--	text="{ parts: [{path: 'oModelCockpitOM_BWHANA>QtdeEntregue'},{path: 'oModelCockpitOM_BWHANA>QtdeRequisitada'}], formatter:'.formatter.entregaMatValueFormatter'}"-->
+					<!--	state="{ parts: [{path: 'oModelCockpitOM_BWHANA>QtdeEntregue'},{path: 'oModelCockpitOM_BWHANA>QtdeRequisitadass'}], formatter:'.formatter.entregaMatStateFormatter'}"/>-->
+					<!--		<FlexBox direction="Column" alignItems="Start" class="sapUiContentPadding">-->
+					<!--			<items>-->
+					<!--				<Text textAlign="Center" text="{ path: 'oModelCockpitOM_BWHANA>AvaliacaoCMA', formatter: '.formatter.inputNumberFormatter'}" wrapping="true"/>-->
+					<!--				<Label class="Size1" text="Status Usuário:"/>-->
+					<!--				<Text text="{path: 'oModelCockpitOM_BWHANA>TxtStatusUsuario'}"/>-->
+					<!--			</items>-->
+					<!--		</FlexBox>-->
+					<!--		<FlexBox direction="Column" alignItems="Start" class="sapUiContentPadding">-->
+					<!--			<items>-->
+					<!--				<tnt:InfoLabel id="il1" class="infoLabelCrit" text="{ path: 'oModelCockpitOM_BWHANA>RiscoCMA'}" renderMode="Narrow"-->
+					<!--					colorScheme="{ path: 'oModelCockpitOM_BWHANA>AvaliacaoCMA', formatter: '.formatter.riskFormatter'}" displayOnly="true"/>-->
+					<!--				<Label class="Size1" text="Data Vencimento:"/>-->
+					<!--				<Text text="{path: 'oModelCockpitOM_BWHANA>DataVencimento', formatter: '.formatter.inputDateFormatter'}"/>-->
+					<!--<Label class="Size1" text="{path: 'oModelCockpitOM_BWHANA>', formatter: '.formatter.orderConclusionDateTextFormatter'}"/>-->
+					<!--<Text text="{path: 'oModelCockpitOM_BWHANA>', formatter: '.formatter.orderConclusionDateFormatter'}"/>-->
+					<!--			</items>-->
+					<!--		</FlexBox>-->
+					<!--	</cells>-->
+					<!--</ColumnListItem>-->
+				</dependents>
+			</List>
+			<!--</Table>-->
+			<!-- Raphael Barros - C0615451 - Fim em 29.06.2020 - Ajuste de layout da lista ( TASK 90359 ) -->
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

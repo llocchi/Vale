@@ -1,0 +1,72 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Dialog title="{i18n>titleARTPRO}">
+		<!--contentHeight="50%" contentWidth="50%">-->
+		<!--<FlexBox direction="Column">-->
+		<VBox>
+			<HBox>
+				<Table id="artTable" mode="MultiSelect" updateFinished="onListUpdateFinished" updateStarted="onListUpdateStarted"
+					items="{ path: 'jModelOrderMaintenanceCreated>/OrdemManutencaoToOrdemPtsART/'}">
+					<headerToolbar>
+						<OverflowToolbar style="Clear">
+							<content>
+								<ToolbarSpacer/>
+								<CheckBox id="artCheck" text="{i18n>artCheck}" select="onActiveHandlingArt"
+									selected="{ parts: [{path: 'jModelOrderMaintenanceCreated>/OrdemManutencaoToOrdemPtsART/0/ART_ACTV'}], formatter: '.formatter.fPtsArtOrProActiv'}"/>
+								<ToolbarSpacer/>
+								<Button press="onPressAddART" icon="sap-icon://add" class="sapUiTinyMarginEnd"/>
+								<Button press="onPressRemoveART" icon="sap-icon://less" class="sapUiTinyMarginEnd"/>
+							</content>
+						</OverflowToolbar>
+					</headerToolbar>
+					<columns>
+						<Column>
+							<Title text="{i18n>titleART}"/>
+						</Column>
+					</columns>
+					<items>
+						<ColumnListItem class="navTableItemLayout" press="onItemSelect" vAlign="Middle">
+							<cells>
+								<Input value="{jModelOrderMaintenanceCreated>ART_NR}"/>
+							</cells>
+						</ColumnListItem>
+					</items>
+				</Table>
+				<Table id="proTable" mode="MultiSelect" updateFinished="onListUpdateFinished" updateStarted="onListUpdateStarted"
+					items="{ path: 'jModelOrderMaintenanceCreated>/OrdemManutencaoToOrdemPtsPRO/'}">
+					<headerToolbar>
+						<OverflowToolbar style="Clear">
+							<content>
+								<CheckBox id="proCheck" text="{i18n>proCheck}" select="onActiveHandlingPro"
+									selected="{ parts: [{path: 'jModelOrderMaintenanceCreated>/OrdemManutencaoToOrdemPtsPRO/0/PRO_ACTV'}], formatter: '.formatter.fPtsArtOrProActiv'}"/>
+								<ToolbarSpacer/>
+								<Button press="onPressAddPRO" icon="sap-icon://add" class="sapUiTinyMarginEnd"/>
+								<Button press="onPressRemovePRO" icon="sap-icon://less" class="sapUiTinyMarginEnd"/>
+							</content>
+						</OverflowToolbar>
+					</headerToolbar>
+					<columns>
+						<Column>
+							<Title text="{i18n>titlePRO}"/>
+						</Column>
+					</columns>
+					<items>
+						<ColumnListItem class="navTableItemLayout" press="onItemSelect" vAlign="Middle">
+							<cells>
+								<Input value="{jModelOrderMaintenanceCreated>PRO_NR}"/>
+							</cells>
+						</ColumnListItem>
+					</items>
+				</Table>
+			</HBox>
+			<FlexBox width="100%" height="10%" alignContent="Stretch" alignItems="Stretch">
+				<TextArea value="{i18n>txtPriorityTask}" rows="4" cols="80" width="100%"/>
+			</FlexBox>
+		</VBox>
+		<beginButton>
+			<Button text="{i18n>textAceitar}" press="onPressAcceptPtsArtPro" class="sapUiTinyMarginEnd"/>
+		</beginButton>
+		<endButton>
+			<Button text="{i18n>textCancelar}" press="onPressCancelARTPRO"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

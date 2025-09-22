@@ -1,0 +1,50 @@
+class ZCL_Z_GW_COCKPIT_OM_MPC_EXT definition
+  public
+  inheriting from ZCL_Z_GW_COCKPIT_OM_MPC
+  create public .
+
+public section.
+
+  types TS_NOTIFICATION type TS_NOTAMANUTENCAO .
+
+  methods DEFINE
+    redefinition .
+protected section.
+private section.
+ENDCLASS.
+
+
+
+CLASS ZCL_Z_GW_COCKPIT_OM_MPC_EXT IMPLEMENTATION.
+
+
+METHOD define.
+  super->define( ).
+  DATA:
+    lo_annotation    TYPE REF TO /iwbep/if_mgw_odata_annotation,
+    lo_entity_type   TYPE REF TO /iwbep/if_mgw_odata_entity_typ,
+    lo_complex_type  TYPE REF TO /iwbep/if_mgw_odata_cmplx_type,
+    lo_property      TYPE REF TO /iwbep/if_mgw_odata_property,
+    lo_entity_set    TYPE REF TO /iwbep/if_mgw_odata_entity_set,
+
+* Para anexos
+    lo_entity_type_1 TYPE REF TO /iwbep/if_mgw_odata_entity_typ,
+    lo_property_1    TYPE REF TO /iwbep/if_mgw_odata_property.
+
+* ******************************************************************  *****************************************************************
+*	*   ENTITY - Deep Entity
+* ******************************************************************  *****************************************************************
+  lo_entity_type = model->get_entity_type( iv_entity_name = 'OrdemManutencao' ). "#EC NOTEXT
+  lo_entity_type->bind_structure( iv_structure_name  =  'ZCL_Z_GW_COCKPIT_OM_MPC_EXT=>TS_NOTIFICATION' ). "#EC NOTEXT
+
+* ******************************************************************  *****************************************************************
+*	*   ENTITY - Media Entity
+* ******************************************************************  *****************************************************************
+  lo_entity_type_1 = model->get_entity_type( iv_entity_name = 'SalvaAnexo' ). "#EC NOTEXT
+  IF lo_entity_type_1 is BOUND.
+      lo_property_1 = lo_entity_type_1->get_property( iv_property_name = 'FileName' ).
+      lo_property_1->set_as_content_type( ).
+  ENDIF.
+
+ENDMETHOD.
+ENDCLASS.

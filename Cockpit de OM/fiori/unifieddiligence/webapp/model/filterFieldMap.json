@@ -1,0 +1,11 @@
+{
+	"LocationCenter": [{
+		"property": "LocationInstallation"
+	}],
+	"CenterWorkCenter": [{
+		"property": "WorkCenter"
+	}],
+	"CenterPlanningGroup": [{
+		"property": "PlanningGroup"
+	}]
+}

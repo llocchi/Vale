@@ -1,0 +1,14 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Dialog title="{i18n>titleRejeitar}">
+		<FlexBox direction="Column" class="sapUiSmallMargin">
+			<Text class="sapUiTinyMarginBottom" text="{i18n>textRejeitarNotaManu} {/noteCode}?"/>
+			<TextArea value="{/rejectReason}"  valueState="{/rejectReasonState}" valueStateText="{/rejectReasonText}" placeholder="{placeholderInserirMotRejObg}" required="true" height="7em" width="100%"/>
+		</FlexBox>
+		<beginButton>
+			<Button text="{i18n>textRejeitar}" press="onPressReject" class="sapUiTinyMarginEnd"/>
+		</beginButton>
+		<endButton>
+			<Button text="{i18n>textCancelar}" press="onCancelRejection"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

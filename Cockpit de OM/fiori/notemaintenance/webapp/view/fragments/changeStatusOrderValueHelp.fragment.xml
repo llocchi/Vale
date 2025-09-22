@@ -1,0 +1,63 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<Dialog id="changeStatus" title="{i18n>titleStatusUsu}" contentWidth="40%">
+		<VBox>
+			<Table id="idUserStatusChangeNumericTable" mode="SingleSelectLeft" inset="false"
+				items="{ path: 'ChangeStatusOrderMaintenanceDetail>/NumericFiltroStatusUsuarioOrdSet'}" selectionChange=".validateTokenRemoved">
+				<headerToolbar>
+					<OverflowToolbar>
+						<Title text="{i18n>lblCntPlanNumeric}" level="H2"/>
+					</OverflowToolbar>
+				</headerToolbar>
+				<columns>
+					<Column width="200px">
+						<Text text="{i18n>ColStatus}"/>
+					</Column>
+					<Column>
+						<Text text="{i18n>ColDescricao}"/>
+					</Column>
+				</columns>
+				<items>
+					<ColumnListItem vAlign="Middle" type="Inactive">
+						<cells>
+							<ObjectIdentifier title="{ChangeStatusOrderMaintenanceDetail>TxtStatusUsuario}"/>
+							<Text text="{ChangeStatusOrderMaintenanceDetail>DescStatusUsuario}"/>
+							<Text text="{ChangeStatusOrderMaintenanceDetail>StatusUsuarioID}"/>
+						</cells>
+					</ColumnListItem>
+				</items>
+			</Table>
+			<ScrollContainer height="100%" width="100%" vertical="true" focusable="true">
+				<Table id="idUserStatusChangeNonNumericTable" mode="MultiSelect" inset="false"
+					items="{ path: 'ChangeStatusOrderMaintenanceDetail>/NonNumericFiltroStatusUsuarioOrdSet'}" selectionChange=".validateTokenRemoved">
+					<headerToolbar>
+						<OverflowToolbar>
+							<Title text="{i18n>lblCntPlanNonNumeric}" level="H2"/>
+						</OverflowToolbar>
+					</headerToolbar>
+					<columns>
+						<Column width="200px">
+							<Text text="{i18n>ColStatus}"/>
+						</Column>
+						<Column>
+							<Text text="{i18n>ColDescricao}"/>
+						</Column>
+					</columns>
+					<items>
+						<ColumnListItem vAlign="Middle" type="Inactive">
+							<cells>
+								<ObjectIdentifier title="{ChangeStatusOrderMaintenanceDetail>TxtStatusUsuario}"/>
+								<Text text="{ChangeStatusOrderMaintenanceDetail>DescStatusUsuario}"/>
+							</cells>
+						</ColumnListItem>
+					</items>
+				</Table>
+			</ScrollContainer>
+		</VBox>
+		<beginButton>
+			<Button text="{i18n>textAceitar}" press="_handleChangeStatusOrderValueHelpSelected" class="sapUiTinyMarginEnd"/>
+		</beginButton>
+		<endButton>
+			<Button text="{i18n>textCancelar}" press="onPressCloseDialogChangeUserStatus"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

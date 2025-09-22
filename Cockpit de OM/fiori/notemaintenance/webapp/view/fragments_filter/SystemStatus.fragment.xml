@@ -1,0 +1,21 @@
+<core:FragmentDefinition xmlns="sap.ui.comp.valuehelpdialog" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<ValueHelpDialog title="{i18n>fragFilterStatusSistema}"  supportRanges="true" ok=".onDialogOkPress" cancel=".onDialogCancelPress" key="TxtStatusSistema" keys="StatusSistema"
+		descriptionKey="DescStatusSistema">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search="onFilterBarSearch">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="TxtStatusSistemaFilter" label="{i18n>fragFilterStatus}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="TxtStatusSistemaFilter"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="DescStatusSistemaFilter" label="{i18n>fragFilterDescricao}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="DescStatusSistemaFilter"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

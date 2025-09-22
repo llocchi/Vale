@@ -1,0 +1,14 @@
+ID: unifieddiligence
+version: 1.0.88
+_schema-version: '3.1'
+parameters:
+  hcp-deployer-version: 1.1.0
+modules:
+- name: unifieddiligence
+  type: com.sap.hcp.html5
+  path: dist
+  build-parameters:
+    builder: zip
+  parameters:
+    name: unifieddiligence
+    version: 1.0.88

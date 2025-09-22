@@ -1,0 +1,16 @@
+<core:FragmentDefinition xmlns="sap.ui.comp.valuehelpdialog" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<ValueHelpDialog title="{i18n>ttlGER}"  supportRanges="false" ok=".onDialogOkPress" cancel=".onDialogCancelPress" key="GerGeral"
+		descriptionKey="GerGeral">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search="onFilterBarSearch">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="GerGeral" label="{i18n>lblGER}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="GerGeralFiltro"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

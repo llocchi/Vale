@@ -1,0 +1,167 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Popover title="Ordem ({/objRequisicao/CodOrdem})" xmlns:l="sap.ui.layout" class="sapUiContentPadding" contentWidth="15em"
+		contentHeight="20em" placement="Right">
+		<VBox>
+			<ScrollContainer vertical="true" horizontal="false">
+				<FlexBox renderType="Bare" class="customMargin sapUiSmallMarginBottom">
+					<core:Icon xmlns:core="sap.ui.core" color="#00688B" class="sapUiTinyMarginEnd size1" src="sap-icon://receipt" tooltip="Mercadoria Recebida"/>
+					<VBox>
+						<FlexBox direction="Column">
+							<Text class="textColor" text="Mercadoria Recebida"/>
+						</FlexBox>
+						<FlexBox direction="Column">
+							<ObjectStatus state="Information" text="24/09/2019"/>
+						</FlexBox>
+					</VBox>
+				</FlexBox>
+				<FlexBox renderType="Bare" class="customMargin sapUiSmallMarginBottom">
+					<core:Icon xmlns:core="sap.ui.core" color="#00688B" class="sapUiTinyMarginEnd size1" src="sap-icon://supplier" tooltip="Mercadoria Coletada"/>
+					<VBox>
+						<FlexBox direction="Column">
+							<Text class="textColor" text="Mercadoria Coletada"/>
+						</FlexBox>
+						<FlexBox direction="Column">
+							<ObjectStatus state="Information" text="24/09/2019"/>
+						</FlexBox>
+					</VBox>
+				</FlexBox>
+				<FlexBox renderType="Bare" class="customMargin sapUiSmallMarginBottom">
+					<core:Icon xmlns:core="sap.ui.core" color="#00688B" class="sapUiTinyMarginEnd size1" src="sap-icon://workflow-tasks"
+						tooltip="Chegada na Portaria"/>
+					<VBox>
+						<FlexBox direction="Column">
+							<Text class="textColor" text="Chegada na Portaria"/>
+						</FlexBox>
+						<FlexBox direction="Column">
+							<ObjectStatus state="Information" text="24/09/2019"/>
+						</FlexBox>
+					</VBox>
+				</FlexBox>
+				<FlexBox renderType="Bare" class="customMargin sapUiSmallMarginBottom">
+					<core:Icon xmlns:core="sap.ui.core" color="#00688B" class="sapUiTinyMarginEnd size1" src="sap-icon://accelerated"
+						tooltip="Previsão Material Coletado"/>
+					<VBox>
+						<FlexBox direction="Column">
+							<Text class="textColor" text="Previsão Material Coletado"/>
+						</FlexBox>
+						<FlexBox direction="Column">
+							<ObjectStatus state="Information" text="24/09/2019"/>
+						</FlexBox>
+					</VBox>
+				</FlexBox>
+				<FlexBox renderType="Bare" class="customMargin sapUiSmallMarginBottom">
+					<core:Icon xmlns:core="sap.ui.core" color="#00688B" class="sapUiTinyMarginEnd size1" src="sap-icon://accept" tooltip="ASN Aceito"/>
+					<VBox>
+						<FlexBox direction="Column">
+							<Text class="textColor" text="ASN Aceito"/>
+						</FlexBox>
+						<FlexBox direction="Column">
+							<ObjectStatus state="Information" text="24/09/2019"/>
+						</FlexBox>
+					</VBox>
+				</FlexBox>
+				<FlexBox renderType="Bare" class="customMargin sapUiSmallMarginBottom">
+					<core:Icon xmlns:core="sap.ui.core" color="#00688B" class="sapUiTinyMarginEnd size1" src="sap-icon://create"
+						tooltip="Criação da ASN"/>
+					<VBox>
+						<FlexBox direction="Column">
+							<Text class="textColor" text="Criação da ASN"/>
+						</FlexBox>
+						<FlexBox direction="Column">
+							<ObjectStatus state="Information" text="24/09/2019"/>
+						</FlexBox>
+					</VBox>
+				</FlexBox>
+				<FlexBox renderType="Bare" class="customMargin sapUiSmallMarginBottom">
+					<core:Icon xmlns:core="sap.ui.core" color="#00688B" class="sapUiTinyMarginEnd size1" src="sap-icon://copy" tooltip="Nota Fiscal"/>
+					<VBox>
+						<FlexBox direction="Column">
+							<Text class="textColor" text="Nota Fiscal"/>
+						</FlexBox>
+						<FlexBox direction="Column">
+							<ObjectStatus state="Information" text="24/09/2019"/>
+						</FlexBox>
+					</VBox>
+				</FlexBox>
+				<FlexBox renderType="Bare" class="customMargin sapUiSmallMarginBottom">
+					<core:Icon xmlns:core="sap.ui.core" color="#00688B" class="sapUiTinyMarginEnd size1" src="sap-icon://accept"
+						tooltip="Aceite do Fornecedor"/>
+					<VBox>
+						<FlexBox direction="Column">
+							<Text class="textColor" text="Aceite do Fornecedor"/>
+						</FlexBox>
+						<FlexBox direction="Column">
+							<ObjectStatus state="Information" text="24/09/2019"/>
+						</FlexBox>
+					</VBox>
+				</FlexBox>
+				<FlexBox renderType="Bare" class="customMargin sapUiSmallMarginBottom">
+					<core:Icon xmlns:core="sap.ui.core" color="#00688B" class="sapUiTinyMarginEnd size1" src="sap-icon://approvals"
+						tooltip="Aprovação do Pedido"/>
+					<VBox>
+						<FlexBox direction="Column">
+							<Text class="textColor" text="Aprovação do Pedido"/>
+						</FlexBox>
+						<FlexBox direction="Column">
+							<ObjectStatus state="Information" text="24/09/2019"/>
+						</FlexBox>
+					</VBox>
+				</FlexBox>
+				<FlexBox renderType="Bare" class="customMargin sapUiSmallMarginBottom">
+					<core:Icon xmlns:core="sap.ui.core" color="#00688B" class="sapUiTinyMarginEnd size1" src="sap-icon://create"
+						tooltip="Criação do Pedido"/>
+					<VBox>
+						<FlexBox direction="Column">
+							<Text class="textColor" text="Criação do Pedido"/>
+						</FlexBox>
+						<FlexBox direction="Column">
+							<ObjectStatus state="Information" text="24/09/2019"/>
+						</FlexBox>
+					</VBox>
+				</FlexBox>
+				<FlexBox renderType="Bare" class="customMargin sapUiSmallMarginBottom">
+					<core:Icon xmlns:core="sap.ui.core" color="#00688B" class="sapUiTinyMarginEnd size1" src="sap-icon://approvals"
+						tooltip="Aprovação da Requisição"/>
+					<VBox>
+						<FlexBox direction="Column">
+							<Text class="textColor" text="Aprovação da Requisição"/>
+						</FlexBox>
+						<FlexBox direction="Column">
+							<ObjectStatus state="Information" text="24/09/2019"/>
+						</FlexBox>
+					</VBox>
+				</FlexBox>
+				<FlexBox renderType="Bare" class="customMargin sapUiSmallMarginBottom">
+					<core:Icon xmlns:core="sap.ui.core" color="#00688B" class="sapUiTinyMarginEnd size1" src="sap-icon://write-new-document"
+						tooltip="Solicitação da Requisição"/>
+					<VBox>
+						<FlexBox direction="Column">
+							<Text class="textColor" text="Solicitação da Requisição"/>
+						</FlexBox>
+						<FlexBox direction="Column">
+							<ObjectStatus state="Information" text="24/09/2019"/>
+						</FlexBox>
+					</VBox>
+				</FlexBox>
+				<FlexBox renderType="Bare" class="customMargin sapUiSmallMarginBottom">
+					<core:Icon xmlns:core="sap.ui.core" color="#00688B" class="sapUiTinyMarginEnd size1" src="sap-icon://customer-order-entry"
+						tooltip="Status da Carga"/>
+					<VBox>
+						<FlexBox direction="Column">
+							<Text class="textColor" text="Status da Carga"/>
+						</FlexBox>
+						<FlexBox direction="Column">
+							<ObjectStatus state="Information" text="24/09/2019"/>
+						</FlexBox>
+					</VBox>
+				</FlexBox>
+			</ScrollContainer>
+		</VBox>
+		<footer>
+			<Toolbar>
+				<ToolbarSpacer/>
+				<Button text="Fechar" press="handleClosePress"/>
+			</Toolbar>
+		</footer>
+	</Popover>
+</core:FragmentDefinition>

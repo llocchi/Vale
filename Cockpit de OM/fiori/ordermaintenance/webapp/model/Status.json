@@ -1,0 +1,110 @@
+{
+	"systemStatus": [{
+		"status": "ABER",
+		"description": "Aberto"
+	}, {
+		"status": "LIB",
+		"description": "Liberado"
+	}, {
+		"status": "CONF",
+		"description": "Confirmada"
+	}, {
+		"status": "ENTE",
+		"description": "Encerrada tecnicamente"
+	}, {
+		"status": "ENCE",
+		"description": "Encerrada comercialmente"
+	}],
+
+	"userStatus": [{
+		"status": "AGPL",
+		"description": "Aguardando planejamento"
+	}, {
+		"status": "AGDO",
+		"description": "Aguardando"
+	}, {
+		"status": "EXEC",
+		"description": "Em execução"
+	}, {
+		"status": "ENCR",
+		"description": "Encerrado"
+	}, {
+		"status": "RETR",
+		"description": "Retrabalho"
+	}, {
+		"status": "AGEF",
+		"description": "Ag. Equipamento / Ferramenta"
+	}, {
+		"status": "AGMO",
+		"description": "Ag. Mão de obra"
+	}, {
+		"status": "AGMT",
+		"description": "Aguardando material"
+	}, {
+		"status": "AGSE",
+		"description": "Ag. Serviços externos"
+	}, {
+		"status": "AGSI",
+		"description": "Ag. Serviços internos"
+	}, {
+		"status": "AGCS",
+		"description": "Condição de segurança"
+	}, {
+		"status": "AGPR",
+		"description": "Ag. Programação"
+	}, {
+		"status": "AGPE",
+		"description": "Ag. Parada do Eqpto"
+	}, {
+		"status": "URGT",
+		"description": "Urgente"
+	}, {
+		"status": "CANC",
+		"description": "Cancelado"
+	}, {
+		"status": "REPR",
+		"description": "Reprogramado"
+	}, {
+		"status": "ABCO",
+		"description": "Aberto no coletor"
+	}, {
+		"status": "CRCO",
+		"description": "Criado no coletor"
+	}, {
+		"status": "ENCO",
+		"description": "Encerrado no coletor"
+	}, {
+		"status": "EXCO",
+		"description": "Execução no coletor"
+	}, {
+		"status": "FNCO",
+		"description": "Finalizado no coletor"
+	}, {
+		"status": "APRV",
+		"description": "Aprovado"
+	}, {
+		"status": "EVCO",
+		"description": "Enviado para o coletor"
+	}, {
+		"status": "AGRL",
+		"description": "Aguardando Replanejamento"
+	}, {
+		"status": "AGRP",
+		"description": "Aguardando Reprogramação"
+	}, {
+		"status": "AGAP",
+		"description": "Aguardando Aprovação"
+	}, {
+		"status": "AGEN",
+		"description": "Aguardando Engenharia"
+	}, {
+		"status": "SEGU",
+		"description": "Segurança"
+	}, {
+		"status": "SAUD",
+		"description": "Saúde"
+	}, {
+		"status": "MAMB",
+		"description": "Meio Ambiente"
+	}]
+}

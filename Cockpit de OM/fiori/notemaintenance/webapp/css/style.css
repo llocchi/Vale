@@ -1,0 +1,260 @@
+/* Enter your custom styles here */
+
+.textSize {
+	font-size: 20px;
+}
+
+.textColor {
+	color: grey;
+}
+
+.Size1 {
+	color: #666 !important;
+	font-size: 0.9em !important;
+	margin-top: 0.5em !important;
+}
+
+.Size2 {
+	color: #666 !important;
+	font-size: 0.9em !important;
+	margin-right: 0.5em !important;
+}
+
+.sapMLIBHighlightIndication05 {
+	/* Raphael Barros - C0615451 - Inicio em 05.08.2020 - Ajuste de layout da lista ( TASK 90359 ) */
+	/*background: #FFF !important;*/
+	background: #7030A0 !important;
+	/* Raphael Barros - C0615451 - Fim em 05.08.2020 - Ajuste de layout da lista ( TASK 90359 ) */
+	
+}
+
+.sapMLIBHighlightIndication01 {
+	/* Raphael Barros - C0615451 - Inicio em 05.08.2020 - Ajuste de layout da lista ( TASK 90359 ) */
+	/*background: #BB0000 !important;*/
+	background: #000000 !important;
+	/* Raphael Barros - C0615451 - Fim em 05.08.2020 - Ajuste de layout da lista ( TASK 90359 ) */
+}
+
+.sapMLIBHighlightIndication02 {
+	/* Raphael Barros - C0615451 - Inicio em 05.08.2020 - Ajuste de layout da lista ( TASK 90359 ) */
+	/*background: #FF7A00 !important;*/
+	background: #FAF400 !important;
+	/* Raphael Barros - C0615451 - Fim em 05.08.2020 - Ajuste de layout da lista ( TASK 90359 ) */
+}
+
+.sapMLIBHighlightIndication03 {
+	/* Raphael Barros - C0615451 - Inicio em 05.08.2020 - Ajuste de layout da lista ( TASK 90359 ) */
+	/*background: #FCFC00 !important;*/
+	background: #e9730c !important;
+	/* Raphael Barros - C0615451 - Fim em 05.08.2020 - Ajuste de layout da lista ( TASK 90359 ) */
+}
+
+.sapMLIBHighlightIndication04 {
+	/* Raphael Barros - C0615451 - Inicio em 05.08.2020 - Ajuste de layout da lista ( TASK 90359 ) */
+	/*background: #0fe600 !important;*/
+	background: #D31B1F !important;
+	/* Raphael Barros - C0615451 - Fim em 05.08.2020 - Ajuste de layout da lista ( TASK 90359 ) */
+}
+
+.sapMLIBHighlightSuccess {
+	background: #107e3e !important;
+}
+
+.sapMLIBHighlightError {
+	background: #BB0000 !important;
+
+}
+
+.sapMLIBHighlightWarning {
+	background: #e9730c !important;
+}
+
+/* Raphael Barros - C0615451 - Inicio em 09.06.2020 - Identificador de risco no header do detalhe */
+.Success{
+	border: 5px solid #107e3e;
+    border-right: none;
+    border-bottom: none;
+    border-top: none;	
+}
+
+.Error{
+	border: 5px solid #BB0000;
+    border-right: none;
+    border-bottom: none;
+    border-top: none;	
+}
+
+.Warning{
+	border: 5px solid #e9730c;
+    border-right: none;
+    border-bottom: none;
+    border-top: none;	
+}
+
+/* GRN */
+.Indication01{
+	border: 5px solid #000000;
+    border-right: none;
+    border-bottom: none;
+    border-top: none;	
+}
+
+.Indication02{
+	border: 5px solid #FAF400;
+    border-right: none;
+    border-bottom: none;
+    border-top: none;
+}
+
+.Indication03{
+	border: 5px solid #FF920D;
+    border-right: none;
+    border-bottom: none;
+    border-top: none;	
+}
+
+.Indication04{
+	border: 5px solid #D31B1F;
+    border-right: none;
+    border-bottom: none;
+    border-top: none;	
+}
+
+.Indication05{
+	border: 5px solid #7030A0;
+    border-right: none;
+    border-bottom: none;
+    border-top: none;	
+}
+
+.Indication06{
+	border: 5px solid #000000;
+    border-right: none;
+    border-bottom: none;
+    border-top: none;	
+}
+
+/* Raphael Barros - C0615451 - Fim em 09.06.2020 - Identificador de risco no header do detalhe */
+
+/* Raphael Barros - C0615451 - Inicio em 24.06.2020 - Alteração de layout da lista de resultados */
+
+.listBoxLarge {
+    margin-left: 5px;
+    /*width: 245px;*/
+    width: 355px;
+    
+}
+
+.listBoxMedium {
+    margin-left: 10px;
+    /*width: 20%;*/
+    min-width: 141px;
+}
+
+.listBoxSmall {
+    margin-left: 5px;
+    width: 115px;
+}
+
+.vBoxLast{
+	max-width: 10%;
+    min-width: 60px;
+}
+
+.infoLabelCrit {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	text-align: center !important;
+	width: 90px !important;
+	height: 17px;
+}
+
+.infoLabelCrit.backgroundColor0 {
+	background-color: #FFF !important;
+}
+
+.infoLabelCrit.backgroundColor1 {
+/* Raphael Barros - C0615451 - Inicio em 29.06.2020 - Ajuste de layout da lista ( TASK 90359 ) */	
+	/*background-color: #0fe600 !important;
+	border: 1px solid #0fe600 !important;*/
+	background-color: #107e3e !important;
+	border: 1px solid #107e3e !important;
+/* Raphael Barros - C0615451 - Fim em 29.06.2020 - Ajuste de layout da lista ( TASK 90359 ) */	
+}
+
+.backgroundColor1 .sapTntInfoLabelInner {
+/* Raphael Barros - C0615451 - Inicio em 29.06.2020 - Ajuste de layout da lista ( TASK 90359 ) */	
+	/*color: #000 !important;*/
+	color: #FFF !important;
+/* Raphael Barros - C0615451 - Fim em 29.06.2020 - Ajuste de layout da lista ( TASK 90359 ) */	
+	
+}
+
+.backgroundColor6 .sapTntInfoLabelInner {
+    color: #FFF !important;
+}
+
+.infoLabelCrit.backgroundColor2 {
+/* Raphael Barros - C0615451 - Inicio em 29.06.2020 - Ajuste de layout da lista ( TASK 90359 ) */		
+	/*background-color: #FCFC00 !important;
+	border: 1px solid #FCFC00 !important;*/
+	background-color: #FAF400 !important;
+	border: 1px solid #FAF400 !important;
+/* Raphael Barros - C0615451 - Fim em 29.06.2020 - Ajuste de layout da lista ( TASK 90359 ) */		
+}
+
+.backgroundColor2 .sapTntInfoLabelInner {
+	color: #000 !important;
+}
+
+.infoLabelCrit.backgroundColor3 {
+/* Raphael Barros - C0615451 - Inicio em 29.06.2020 - Ajuste de layout da lista ( TASK 90359 ) */		
+	/*background-color: #FF7A00 !important;
+	border: 1px solid #FF7A00;*/
+	background-color: #e9730c !important;
+	border: 1px solid #e9730c;
+/* Raphael Barros - C0615451 - Fim em 29.06.2020 - Ajuste de layout da lista ( TASK 90359 ) */		
+}
+
+.backgroundColor3 .sapTntInfoLabelInner {
+	color: #FFF !important;
+}
+
+.infoLabelCrit.backgroundColor4 {
+/* Raphael Barros - C0615451 - Inicio em 29.06.2020 - Ajuste de layout da lista ( TASK 90359 ) */	
+	/*background-color: #BB0000 !important;
+	border: 1px solid #BB0000 !important;*/
+	background-color: #bb0000 !important;
+	border: 1px solid #bb0000 !important;
+/* Raphael Barros - C0615451 - Fim em 29.06.2020 - Ajuste de layout da lista ( TASK 90359 ) */	
+}
+
+.backgroundColor4 .sapTntInfoLabelInner {
+	color: #FFF !important;
+}
+
+.infoLabelCrit.backgroundColor5 {
+/* Raphael Barros - C0615451 - Inicio em 29.06.2020 - Ajuste de layout da lista ( TASK 90359 ) */		
+	/*background-color: #000 !important;
+	border: 1px solid #000 !important;*/
+	background-color: #7030A0 !important;
+	border: 1px solid #7030A0 !important;
+
+/* Raphael Barros - C0615451 - Fim em 29.06.2020 - Ajuste de layout da lista ( TASK 90359 ) */		
+}
+
+/* Raphael Barros - C0615451 - Inicio em 29.06.2020 - Ajuste de layout da lista ( TASK 90359 ) */
+.infoLabelCrit.backgroundColor6 {
+	background-color: #000000 !important;
+	border: 1px solid #000000 !important;
+}
+/* Raphael Barros - C0615451 - Fim em 29.06.2020 - Ajuste de layout da lista ( TASK 90359 ) */
+
+.backgroundColor5 .sapTntInfoLabelInner {
+	color: #FFF !important;
+}
+
+.sapMTSItemCloseBtnCnt {
+	visibility: hidden !important;
+}

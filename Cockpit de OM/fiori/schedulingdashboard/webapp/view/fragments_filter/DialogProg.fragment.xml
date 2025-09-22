@@ -1,0 +1,682 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified" xmlns:l="sap.ui.layout" xmlns:t="sap.ui.table">
+	<Dialog id="dialogProg" title="{i18n>programacao}" resizable="true" stretch="true" draggable="true">
+		<!--<customHeader>
+			<Toolbar>
+				<ToolbarSpacer/>
+				<Button icon="sap-icon://exit-full-screen" press="onMinimize"/>
+				<Button icon="sap-icon://full-screen" press="onMaximize"/>
+			</Toolbar>
+		</customHeader>-->
+		<content>
+			<IconTabBar id="IconTabBarId">
+				<items>
+					<!--Aba Programar-->
+					<IconTabFilter text="{i18n>abaProgramar}">
+						<l:VerticalLayout class="sapUiMediumMarginBegin">
+							<Label class="sapUiSmallMarginTop" text="{i18n>selectType}" labelFor="idComboBoxSuccess" required="true"></Label>
+							<HBox>
+								<ComboBox showValueStateMessage="false" class="sapUiSmallMarginEnd" id="idComboBox" selectionChange="onSelectionChange" width="350px">
+									<core:Item key="1" text="{i18n>importCapacidade}"/>
+									<core:Item key="2" text="{i18n>importOperacao}"/>
+									<core:Item key="3" text="{i18n>importRevisao}"/>
+								</ComboBox>
+								<Link class="sapUiSmallMarginEnd" id="downloadLink" text="{i18n>templateDownload}" visible="false" href="" target="_blank"/>
+							</HBox>
+							<Label text="{i18n>importFile}"></Label>
+							<u:FileUploader id="fileUploader" name="myFileUpload" mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+								uploadUrl="upload/" tooltip="{i18n>tTipSelectTypeFile}" uploadComplete="handleUploadComplete" width="350px"/>
+							<Button id="buttonImportar" text="{i18n>executar}" press="onImportar" type="Emphasized"/>
+							<Table class="sapUiSmallMarginEnd" width="100%" id="idTable" items="{/messages}">
+								<headerToolbar>
+									<OverflowToolbar>
+										<Title text="{i18n>txtMensagens}" level="H2"/>
+										<ToolbarSpacer/>
+										<SearchField id="idSearchField" placeholder="{i18n>pHFilter}" value="{ui>/globalFilter}" search="onFilter" width="15rem"/>
+									</OverflowToolbar>
+								</headerToolbar>
+								<items>
+									<ColumnListItem>
+										<cells>
+											<ObjectStatus class="sapUiSmallMarginBottom" icon="{path: 'Type', formatter: '.formatter.statusIcon'}"
+												state="{path: 'Type', formatter: '.formatter.statusState'}"/>
+											<Text text="{Message}"></Text>
+										</cells>
+									</ColumnListItem>
+								</items>
+								<columns>
+									<Column width="20%">
+										<Text text="{i18n>type}"></Text>
+									</Column>
+									<Column width="80%">
+										<Text text="{i18n>message}"></Text>
+									</Column>
+								</columns>
+							</Table>
+						</l:VerticalLayout>
+					</IconTabFilter>
+					<!-- Aba Finalizar Programação-->
+					<IconTabFilter id="IconTabFilterId" text="{i18n>abaFinalProg}">
+						<l:VerticalLayout width="96%" id="VerticalLId" class="sapUiMediumMarginBegin">
+							<HBox>
+								<Label text="{i18n>txtCTrab}" width="140px" required="true"/>
+								<Input id="inputCentroTrabalho" value="{filterModel>/Filters/Arbpl}" maxLength="8" width="80px"/>
+							</HBox>
+							<HBox>
+								<Label text="{i18n>txtPlanta}" width="140px" required="true"/>
+								<Input id="inputPlanta" value="{filterModel>/Filters/Werks}" maxLength="4" width="50px"/>
+							</HBox>
+							<!-- Início - Gabriel Aquino - C06218865 - US1724012 - 20/06/2025-->
+							<!--<HBox>
+								<Label text="{i18n>txtNSemana}" width="140px" required="true"/>
+								<Input id="inputNumeroSemana" value="{ path: '', formatter: '.checkWeekNumber' }" maxLength="6" width="70px" enabled="false"/>
+							</HBox>-->
+							<HBox>
+								<Label text="{i18n>txtNSemana}" width="140px" required="true"/>
+								<!--<Select id="selectNumeroSemana" width="100px" selectedKey="{/selectedWeek}" change=".onWeekChange" items="{ path: '/weekOptions' }"
+									forceSelection="true">
+									<core:Item key="{key}" text="{text}"/>
+								</Select>-->
+								<Select id="selectNumeroSemana" width="100px" selectedKey="{semanaModel>/selectedWeek}" change=".onWeekChange"
+									items="{ path: 'semanaModel>/weekOptions' }" forceSelection="true">
+									<core:Item key="{semanaModel>key}" text="{semanaModel>text}"/>
+								</Select>
+							</HBox>
+							<!-- Fim - Gabriel Aquino - C06218865 - US1724012 - 20/06/2025-->
+							<Button id="buttonPesquisar" text="{i18n>buttonPesquisar}" press="onPesquisar" type="Emphasized"/>
+							<!--<Label class="sapUiSmallMarginTop" text="{i18n>txtProgSemana}" design="Bold"/>-->
+							<ScrollContainer visible="false" height="100%" width="1270px" vertical="false" focusable="false">
+								<Table id="idTable2" class="sapUiSmallMarginEnd" width="5000px" items="{programacaoModel>/results}">
+									<columns>
+										<Column width="10%">
+											<Label text="{i18n>colCTrab}" wrapping="true"/>
+										</Column>
+										<Column width="10%">
+											<Label text="{i18n>colOrdem}" wrapping="true"/>
+										</Column>
+										<Column width="20%">
+											<Label text="{i18n>colTextOper}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colEquip}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colNEquip}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colCapacPlanej}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colTrab}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colDataInc}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colDataFim}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colDataIncReal}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colDataConcReal}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colCodDesvNovo}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colLocalInstal}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colDescCodDesvNovo}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colPlanta}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colSemana}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colStatusSistOrd}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colOperacao}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colTrabReal}" wrapping="true"/>
+										</Column>
+									</columns>
+									<items>
+										<ColumnListItem>
+											<cells>
+												<Text text="{C. Trab}"/>
+												<Text text="{Ordem}"/>
+												<Text text="{Texto operação}"/>
+												<Text text="{Equipamento}"/>
+												<Text text="{Nome Equipamento}"/>
+												<Text text="{Capacidade Planejada}"/>
+												<Text text="{Trabalho}"/>
+												<Text text="{Data início}"/>
+												<Text text="{Data Fim}"/>
+												<Text text="{Data de início real}"/>
+												<Text text="{Data de conclusão real}"/>
+												<Text text="{Código de Desvio (NOVO)}"/>
+												<Text text="{Local Instalação}"/>
+												<Text text="{Desc. Cod. Desvio (NOVO)}"/>
+												<Text text="{Planta}"/>
+												<Text text="{Semana}"/>
+												<Text text="{Status Sistema Ordem}"/>
+												<Text text="{Operação}"/>
+												<Text text="{Trabalho Real}"/>
+											</cells>
+										</ColumnListItem>
+									</items>
+								</Table>
+							</ScrollContainer>
+							<t:Table id="alv" width="100%" rows="{programacaoModel>/results}" selectionMode="None" paste="onPaste"
+								visibleRowCount="{programacaoModel>/rowCount}" ariaLabelledBy="title" enableGrouping="false" rowsUpdated=".onRowsUpdated">
+								<t:extension>
+									<OverflowToolbar style="Clear">
+										<Title id="title" text="{i18n>txtProgSemana} {semanaModel>/nSemana}"/>
+										<ToolbarSpacer/>
+										<Button id="saveButton" visible="true" text="{i18n>saveBaseline}" icon="sap-icon://save" tooltip="{i18n>saveBaseline}" press="saveBaseline"
+											type="Emphasized" enabled="false"/>
+										<!--	<Button text="Desagrupar" tooltip="{i18n>saveBaseline}" press="onRemoveGrouping" type="Emphasized"/>										
+										<Button text="Agrupar por CT" tooltip="{i18n>saveBaseline}" press="onGrouping" type="Emphasized"/>		-->
+									</OverflowToolbar>
+								</t:extension>
+								<t:columns>
+									<t:Column width="5rem">
+										<Label text="{i18n>colSemana}"/>
+										<t:template>
+											<Label text="{programacaoModel>Week}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="4rem">
+										<Label text="{i18n>colPlanta}"/>
+										<t:template>
+											<Label text="{programacaoModel>Werks}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="6rem">
+										<Label text="{i18n>colCTrab}"/>
+										<t:template>
+											<Text id="Arbpl" class="{path: 'programacaoModel>isSubtotal', formatter: '.formatter.formatCellStyle'}" text="{programacaoModel>Arbpl}"
+												wrapping="false"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="7rem">
+										<Label text="{i18n>colOrdem}"/>
+										<t:template>
+											<Text text="{programacaoModel>Aufnr}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="5rem">
+										<Label text="{i18n>colOperacao}"/>
+										<t:template>
+											<Label text="{programacaoModel>Vornr}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="15rem">
+										<Label text="{i18n>colLocalInstal}"/>
+										<t:template>
+											<Label tooltip="{programacaoModel>Tplnr}" text="{programacaoModel>Tplnr}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="20rem">
+										<Label text="{i18n>colTextOper}"/>
+										<t:template>
+											<Label tooltip="{programacaoModel>Ltxa1}" text="{programacaoModel>Ltxa1}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="5rem">
+										<Label tooltip="{i18n>colCapacPlanej}" text="{i18n>colCapacPlanej}"/>
+										<t:template>
+											<Label text="{programacaoModel>Anzzl}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="5rem">
+										<Label text="{i18n>colTrab}"/>
+										<t:template>
+											<Label text="{ path: 'programacaoModel>Arbei', type: 'sap.ui.model.type.Float'}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="9rem">
+										<Label text="{i18n>colDataInc}"/>
+										<t:template>
+											<!--Start -INC0369339 - Op.assistida - Adriano Raposo Cavalcanti- 11/06/2025  -->
+											<!--<Label text="{ path: 'Fsavd', formatter: '.formatter.inputDateFormatter'}"/>-->
+											<Label text="{ path: 'programacaoModel>Fsavd', formatter: '.formatter.inputDateFormatterDateTime'}"/>
+											<!--End - INC03693395 - Op.assistida - Adriano Raposo Cavalcanti- 11/06/2025  -->
+										</t:template>
+									</t:Column>
+									<t:Column width="9rem">
+										<Label text="{i18n>colDataFim}"/>
+										<t:template>
+											<!--Start -INC0369339 - Op.assistida - Adriano Raposo Cavalcanti- 11/06/2025  -->
+											<!--<Label text="{ path: 'Fsedd', formatter: '.formatter.inputDateFormatter'}"/>-->
+											<Label text="{ path: 'programacaoModel>Fsedd', formatter: '.formatter.inputDateFormatterDateTime'}"/>
+											<!--End - INC03693395 - Op.assistida - Adriano Raposo Cavalcanti- 11/06/2025  -->
+										</t:template>
+									</t:Column>
+									<t:Column width="11rem">
+										<Label text="{i18n>colTrabReal}"/>
+										<t:template>
+											<Label text="{ path: 'programacaoModel>Ismnw', type: 'sap.ui.model.type.Float'}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="6rem">
+										<Label text="{i18n>colCodDesvNovo}"/>
+										<t:template>
+											<Label text="{programacaoModel>Devcode}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="11rem">
+										<Label text="{i18n>colDescCodDesvNovo}"/>
+										<t:template>
+											<Label text="{programacaoModel>Devcodesc}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="20rem">
+										<Label text="{i18n>colStatusSistOrd}"/>
+										<t:template>
+											<Label tooltip="{programacaoModel>Sttxt}" text="{programacaoModel>Sttxt}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="9rem">
+										<Label text="{i18n>colEquip}"/>
+										<t:template>
+											<Label text="{programacaoModel>Equnr}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="9rem">
+										<Label text="{i18n>colNEquip}"/>
+										<t:template>
+											<Label text="{programacaoModel>Eqktx}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="12rem">
+										<Label text="{i18n>colDataIncReal}"/>
+										<t:template>
+											<Label text="{path: 'programacaoModel>Isdd', formatter: '.formatter.inputDateFormatter'}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="12rem">
+										<Label text="{i18n>colDataConcReal}"/>
+										<t:template>
+											<Label text="{ path: 'programacaoModel>Iedd', formatter: '.formatter.inputDateFormatter'}"/>
+										</t:template>
+									</t:Column>
+								</t:columns>
+								<!--<t:rowSettingsTemplate>
+									<t:RowSettings highlight="{path: 'Aufnr', formatter: '.formatter.formatRowHighlight'}"/>
+								</t:rowSettingsTemplate>-->
+							</t:Table>
+						</l:VerticalLayout>
+					</IconTabFilter>
+					<!-- Início - Gabriel Aquino - C06218865 - US1724012 - 20/06/2025-->
+					<!-- Aba Visualizar Semana Atual-->
+					<IconTabFilter id="IconTabFilterIdVSA" text="{i18n>ttlVSA}">
+						<l:VerticalLayout width="96%" id="VerticalLIdVSA" class="sapUiMediumMarginBegin">
+							<HBox>
+								<Label text="{i18n>txtCTrab}" width="140px" required="true"/>
+								<Input id="inputCentroTrabalhoVSA" value="{filterModelVSA>/Filters/Arbpl}" maxLength="8" width="80px"/>
+							</HBox>
+							<HBox>
+								<Label text="{i18n>txtPlanta}" width="140px" required="true"/>
+								<Input id="inputPlantaVSA" value="{filterModelVSA>/Filters/Werks}" maxLength="4" width="50px"/>
+							</HBox>
+							<Button id="buttonPesquisarVSA" text="{i18n>buttonPesquisar}" press="onPesquisarVSA" type="Emphasized"/>
+							<ScrollContainer visible="false" height="100%" width="1270px" vertical="false" focusable="false">
+								<!--<Table id="idTableVSA" class="sapUiSmallMarginEnd" width="5000px" items="{/ProductCollection}">-->
+								<Table id="idTableVSA" class="sapUiSmallMarginEnd" width="5000px" items="{programacaoModelVSA>/results}">
+									<columns>
+										<Column width="10%">
+											<Label text="{i18n>colCTrab}" wrapping="true"/>
+										</Column>
+										<Column width="10%">
+											<Label text="{i18n>colOrdem}" wrapping="true"/>
+										</Column>
+										<Column width="20%">
+											<Label text="{i18n>colTextOper}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colEquip}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colNEquip}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colCapacPlanej}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colTrab}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colDataInc}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colDataFim}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colDataIncReal}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colDataConcReal}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colCodDesvNovo}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colLocalInstal}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colDescCodDesvNovo}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colPlanta}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colSemana}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colStatusSistOrd}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colOperacao}" wrapping="true"/>
+										</Column>
+										<Column>
+											<Label text="{i18n>colTrabReal}" wrapping="true"/>
+										</Column>
+									</columns>
+									<items>
+										<ColumnListItem>
+											<cells>
+												<Text text="{C. Trab}"/>
+												<Text text="{Ordem}"/>
+												<Text text="{Texto operação}"/>
+												<Text text="{Equipamento}"/>
+												<Text text="{Nome Equipamento}"/>
+												<Text text="{Capacidade Planejada}"/>
+												<Text text="{Trabalho}"/>
+												<Text text="{Data início}"/>
+												<Text text="{Data Fim}"/>
+												<Text text="{Data de início real}"/>
+												<Text text="{Data de conclusão real}"/>
+												<Text text="{Código de Desvio (NOVO)}"/>
+												<Text text="{Local Instalação}"/>
+												<Text text="{Desc. Cod. Desvio (NOVO)}"/>
+												<Text text="{Planta}"/>
+												<Text text="{Semana}"/>
+												<Text text="{Status Sistema Ordem}"/>
+												<Text text="{Operação}"/>
+												<Text text="{Trabalho Real}"/>
+											</cells>
+										</ColumnListItem>
+									</items>
+								</Table>
+							</ScrollContainer>
+							<!--<t:Table id="alvVSA" width="100%" rows="{programacaoModelVSA>/results}" selectionMode="None" paste="onPaste" visibleRowCount="{/rowCount}" ariaLabelledBy="title"
+								enableGrouping="false" rowsUpdated=".onRowsUpdated">
+								<t:extension>
+									<OverflowToolbar style="Clear">
+										<Title id="titleVSA" text="{i18n>txtProgSemana} {semanaModelVSA>/nSemanaVSA}"/>
+										<ToolbarSpacer/>
+									</OverflowToolbar>
+								</t:extension>
+								<t:columns>
+									<t:Column width="5rem">
+										<Label text="{i18n>colSemana}"/>
+										<t:template>
+											<Label text="{Week}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="4rem">
+										<Label text="{i18n>colPlanta}"/>
+										<t:template>
+											<Label text="{Werks}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="6rem">
+										<Label text="{i18n>colCTrab}"/>
+										<t:template>
+											<Text id="ArbplVSA" class="{path: 'isSubtotal', formatter: '.formatter.formatCellStyle'}" text="{Arbpl}" wrapping="false"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="7rem">
+										<Label text="{i18n>colOrdem}"/>
+										<t:template>
+											<Text text="{Aufnr}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="5rem">
+										<Label text="{i18n>colOperacao}"/>
+										<t:template>
+											<Label text="{Vornr}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="15rem">
+										<Label text="{i18n>colLocalInstal}"/>
+										<t:template>
+											<Label tooltip="{Tplnr}" text="{Tplnr}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="20rem">
+										<Label text="{i18n>colTextOper}"/>
+										<t:template>
+											<Label tooltip="{Ltxa1}" text="{Ltxa1}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="5rem">
+										<Label tooltip="{i18n>colCapacPlanej}" text="{i18n>colCapacPlanej}"/>
+										<t:template>
+											<Label text="{Anzzl}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="5rem">
+										<Label text="{i18n>colTrab}"/>
+										<t:template>
+											<Label text="{ path: 'Arbei', type: 'sap.ui.model.type.Float'}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="9rem">
+										<Label text="{i18n>colDataInc}"/>
+										<t:template>
+											<Label text="{ path: 'Fsavd', formatter: '.formatter.formatDateToBR'}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="9rem">
+										<Label text="{i18n>colDataFim}"/>
+										<t:template>
+											<Label text="{ path: 'Fsedd', formatter: '.formatter.formatDateToBR'}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="11rem">
+										<Label text="{i18n>colTrabReal}"/>
+										<t:template>
+											<Label text="{ path: 'Ismnw', type: 'sap.ui.model.type.Float'}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="6rem">
+										<Label text="{i18n>colCodDesvNovo}"/>
+										<t:template>
+											<Label text="{Devcode}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="11rem">
+										<Label text="{i18n>colDescCodDesvNovo}"/>
+										<t:template>
+											<Label text="{Devcodesc}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="20rem">
+										<Label text="{i18n>colStatusSistOrd}"/>
+										<t:template>
+											<Label tooltip="{Sttxt}" text="{Sttxt}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="9rem">
+										<Label text="{i18n>colEquip}"/>
+										<t:template>
+											<Label text="{Equnr}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="9rem">
+										<Label text="{i18n>colNEquip}"/>
+										<t:template>
+											<Label text="{Eqktx}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="12rem">
+										<Label text="{i18n>colDataIncReal}"/>
+										<t:template>
+											<Label text="{path: 'Isdd', formatter: '.formatter.inputDateFormatter'}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="12rem">
+										<Label text="{i18n>colDataConcReal}"/>
+										<t:template>
+											<Label text="{ path: 'Iedd', formatter: '.formatter.inputDateFormatter'}"/>
+										</t:template>
+									</t:Column>
+								</t:columns>
+							</t:Table>-->
+							<t:Table id="alvVSA" width="100%" rows="{programacaoModelVSA>/results}" selectionMode="None" paste="onPaste"
+								visibleRowCount="{programacaoModelVSA>/rowCount}" ariaLabelledBy="title" enableGrouping="false" rowsUpdated=".onRowsUpdated">
+								<t:extension>
+									<OverflowToolbar style="Clear">
+										<Title id="titleVSA" text="{i18n>txtProgSemana} {semanaModelVSA>/nSemanaVSA}"/>
+										<ToolbarSpacer/>
+									</OverflowToolbar>
+								</t:extension>
+								<t:columns>
+									<t:Column width="5rem">
+										<Label text="{i18n>colSemana}"/>
+										<t:template>
+											<Label text="{programacaoModelVSA>Week}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="4rem">
+										<Label text="{i18n>colPlanta}"/>
+										<t:template>
+											<Label text="{programacaoModelVSA>Werks}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="6rem">
+										<Label text="{i18n>colCTrab}"/>
+										<t:template>
+											<Text id="ArbplVSA" class="{path: 'programacaoModelVSA>isSubtotal', formatter: '.formatter.formatCellStyle'}"
+												text="{programacaoModelVSA>Arbpl}" wrapping="false"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="7rem">
+										<Label text="{i18n>colOrdem}"/>
+										<t:template>
+											<Text text="{programacaoModelVSA>Aufnr}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="5rem">
+										<Label text="{i18n>colOperacao}"/>
+										<t:template>
+											<Label text="{programacaoModelVSA>Vornr}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="15rem">
+										<Label text="{i18n>colLocalInstal}"/>
+										<t:template>
+											<Label tooltip="{programacaoModelVSA>Tplnr}" text="{programacaoModelVSA>Tplnr}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="20rem">
+										<Label text="{i18n>colTextOper}"/>
+										<t:template>
+											<Label tooltip="{programacaoModelVSA>Ltxa1}" text="{programacaoModelVSA>Ltxa1}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="5rem">
+										<Label tooltip="{i18n>colCapacPlanej}" text="{i18n>colCapacPlanej}"/>
+										<t:template>
+											<Label text="{programacaoModelVSA>Anzzl}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="5rem">
+										<Label text="{i18n>colTrab}"/>
+										<t:template>
+											<Label text="{ path: 'programacaoModelVSA>Arbei', type: 'sap.ui.model.type.Float'}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="9rem">
+										<Label text="{i18n>colDataInc}"/>
+										<t:template>
+											<Label text="{ path: 'programacaoModelVSA>Fsavd', formatter: '.formatter.formatDateToBR'}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="9rem">
+										<Label text="{i18n>colDataFim}"/>
+										<t:template>
+											<Label text="{ path: 'programacaoModelVSA>Fsedd', formatter: '.formatter.formatDateToBR'}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="11rem">
+										<Label text="{i18n>colTrabReal}"/>
+										<t:template>
+											<Label text="{ path: 'programacaoModelVSA>Ismnw', type: 'sap.ui.model.type.Float'}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="6rem">
+										<Label text="{i18n>colCodDesvNovo}"/>
+										<t:template>
+											<Label text="{programacaoModelVSA>Devcode}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="11rem">
+										<Label text="{i18n>colDescCodDesvNovo}"/>
+										<t:template>
+											<Label text="{programacaoModelVSA>Devcodesc}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="20rem">
+										<Label text="{i18n>colStatusSistOrd}"/>
+										<t:template>
+											<Label tooltip="{programacaoModelVSA>Sttxt}" text="{programacaoModelVSA>Sttxt}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="9rem">
+										<Label text="{i18n>colEquip}"/>
+										<t:template>
+											<Label text="{programacaoModelVSA>Equnr}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="9rem">
+										<Label text="{i18n>colNEquip}"/>
+										<t:template>
+											<Label text="{programacaoModelVSA>Eqktx}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="12rem">
+										<Label text="{i18n>colDataIncReal}"/>
+										<t:template>
+											<Label text="{ path: 'programacaoModelVSA>Isdd', formatter: '.formatter.inputDateFormatter'}"/>
+										</t:template>
+									</t:Column>
+									<t:Column width="12rem">
+										<Label text="{i18n>colDataConcReal}"/>
+										<t:template>
+											<Label text="{ path: 'programacaoModelVSA>Iedd', formatter: '.formatter.inputDateFormatter'}"/>
+										</t:template>
+									</t:Column>
+								</t:columns>
+							</t:Table>
+						</l:VerticalLayout>
+					</IconTabFilter>
+					<!-- Fim - Gabriel Aquino - C06218865 - US1724012 - 20/06/2025-->
+				</items>
+			</IconTabBar>
+		</content>
+		<!--<beginButton>
+			<Button text="{i18n>buttonSave}" press="saveDialogProg"/>
+		</beginButton>-->
+		<endButton>
+			<Button text="{i18n>close}" press="closeDialogProg"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

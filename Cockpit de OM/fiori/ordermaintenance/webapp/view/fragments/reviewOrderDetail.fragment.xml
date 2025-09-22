@@ -1,0 +1,468 @@
+<core:FragmentDefinition height="100%" xmlns:layout="sap.ui.layout" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns="sap.m"
+	xmlns:l="sap.ui.layout">
+	<Page id="wizardBranchingReviewPage" showHeader="true" floatingFooter="true" title="{i18n>titleOrdManu} ({jModelOrderMaintenanceCreated>/CodOrdem})">
+		<content>
+			<!--<ObjectHeader	title="Ordem de manutenção ({jModelOrderMaintenanceCreated>/CodOrdem})" />-->
+			<form:SimpleForm title="{i18n>titleSituacao}" minWidth="1024" editable="false" layout="ResponsiveGridLayout">
+				<form:content>
+					<l:Grid defaultSpan="XL4 L4 M6 S12">
+						<FlexBox direction="Column" class="sapUiSmallMarginEnd">
+							<VBox>
+								<Text class="textColor" text="{i18n>textNNotaManu}"/>
+								<Text class="sapUiSmallMarginBottom" text="{jModelNoteMaintenanceOfCreating>/CodNota}"/>
+								<Text class="textColor" text="{i18n>textDescricao}"/>
+								<Text class="sapUiSmallMarginBottom" text="{jModelNoteMaintenanceOfCreating>/DescNota}"/>
+								<Text class="textColor" text="{i18n>textCodificacao}"/>
+								<VBox>
+									<Text class="sapUiTinyMarginBottom" text="{jModelNoteMaintenanceOfCreating>/DescCodificacao}"/>
+								</VBox>
+							</VBox>
+							<HBox>
+								<VBox class="sapUiMediumMarginEnd">
+									<Text class="textColor" text="{i18n>txtInicDesej}"/>
+									<Text class="sapUiSmallMarginBottom"
+										text="{path: 'jModelNoteMaintenanceOfCreating>/DataInicioDesejado', formatter: '.formatter.inputDateFormatter'}"/>
+								</VBox>
+								<VBox>
+									<Text class="textColor" text="{i18n>txtConcDesej}"/>
+									<Text class="sapUiSmallMarginBottom"
+										text="{path: 'jModelNoteMaintenanceOfCreating>/DataConclusaoDesejado', formatter: '.formatter.inputDateFormatter'}"/>
+								</VBox>
+							</HBox>
+						</FlexBox>
+						<FlexBox direction="Column" class="sapUiSmallMarginEnd">
+							<Text class="textColor" text="{i18n>textRevisao}"/>
+							<Text class="sapUiSmallMarginBottom" text="{jModelNoteMaintenanceOfCreating>/Revisao}"/>
+							<Text class="textColor" text="{i18n>textDescDetalhada}"/>
+							<Text class="sapUiSmallMarginBottom" text="{jModelNoteMaintenanceOfCreating>/DescDetalhadaNota}"/>
+						</FlexBox>
+						<!--<FlexBox direction="Column" class="sapUiSmallMarginEnd">-->
+						<!--	<Text class="textColor" text="Materiais Necessários"/>-->
+						<!--	<Text class="sapUiSmallMarginBottom" text="?????? Qual campo ???????"/>-->
+						<!--</FlexBox>-->
+					</l:Grid>
+				</form:content>
+			</form:SimpleForm>
+			<form:SimpleForm title="Checklist" minWidth="1024" editable="false" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="3"
+				labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="4" emptySpanM="0" emptySpanS="0" columnsXL="2"
+				columnsL="1" columnsM="1">
+				<form:content>
+					<Label text="{i18n>textPerg200}"/>
+					<Text text="{jModelOrderMaintenanceDetailCheckList>/CondInadequadas}" class="sapUiTinyMarginBottom"/>
+					<Label text="{i18n>textPerg201}"/>
+					<Text text="{jModelOrderMaintenanceDetailCheckList>/RACsEnvolvidos}" class="sapUiTinyMarginBottom"/>
+					<Label text="{i18n>textPerg202}"/>
+					<Text text="{jModelOrderMaintenanceDetailCheckList>/InterdicaoRua}" class="sapUiTinyMarginBottom"/>
+					<Label text="{i18n>textPerg203}"/>
+					<Text text="{jModelOrderMaintenanceDetailCheckList>/InterdicaoBloq}" class="sapUiTinyMarginBottom"/>
+					<core:Title text="{i18n>textPreparacao}"/>
+					<Label text="{i18n>textPerg05}"/>
+					<Text text="{jModelOrderMaintenanceDetailCheckList>/PrepAtividade}" class="sapUiTinyMarginBottom"/>
+					<core:Title text="{i18n>textRecursos}"/>
+					<Label text="{i18n>textPerg06}"/>
+					<Text text="{jModelOrderMaintenanceDetailCheckList>/EquipMoveis}"/>
+					<Label text="{i18n>textAndaime}"/>
+					<Text text="{jModelOrderMaintenanceDetailCheckList>/Andaime}"/>
+					<Label text="{i18n>textPerg07}"/>
+					<Text text="{jModelOrderMaintenanceDetailCheckList>/LocRecursos}"/>
+					<Label text="{i18n>textFerInst}"/>
+					<Text text="{jModelOrderMaintenanceDetailCheckList>/FerrInstrumentos}" class="sapUiTinyMarginBottom"/>
+					<!--<Text text="Pá mecânica?"/>-->
+					<!--<Input  class="sapUiTinyMarginBottom"/>-->
+					<Label text="{i18n>textPerg08}"/>
+					<Text text="{jModelOrderMaintenanceDetailCheckList>/Talha}" class="sapUiTinyMarginBottom"/>
+					<Label text="{i18n>textPerg209}"/>
+					<Text text="{jModelOrderMaintenanceDetailCheckList>/RecDesmobilizacao}" class="sapUiTinyMarginBottom"/>
+					<Label text="{i18n>textPerg210}"/>
+					<Text text="{jModelOrderMaintenanceDetailCheckList>/MatReaproveitado}" class="sapUiTinyMarginBottom"/>
+					<core:Title text="{i18n>textDmdaParaOutrasEspec}"/>
+					<Label text="{i18n>textPerg211}"/>
+					<Text text="{jModelOrderMaintenanceDetailCheckList>/ApoioOperacao}" class="sapUiTinyMarginBottom"/>
+					<Label text="{i18n>textPerg212}"/>
+					<Text text="{jModelOrderMaintenanceDetailCheckList>/ServicosApoio}" class="sapUiTinyMarginBottom"/>
+				</form:content>
+			</form:SimpleForm>
+			<form:SimpleForm title="{i18n>titleDetalhes}" minWidth="1024" editable="false" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="3"
+				labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="4" emptySpanM="0" emptySpanS="0" columnsXL="2"
+				columnsL="1" columnsM="1">
+				<form:content>
+					<Label text="{i18n>textDataHoraInicio}"/>
+					<Text
+						text="{path: 'jModelNoteMaintenanceOfCreating>/DataInicioDesejado', formatter: '.formatter.inputDateFormatter' } - {path: 'jModelNoteMaintenanceOfCreating>/HoraInicio', formatter: '.formatter.inputTimeFormatter'}"
+						class="sapUiTinyMarginBottom"/>
+					<Label text="{i18n>textDataHoraTerm}"/>
+					<Text
+						text="{path: 'jModelNoteMaintenanceOfCreating>/DataConclusaoDesejado', formatter: '.formatter.inputDateFormatter' } - {path: 'jModelNoteMaintenanceOfCreating>/HoraFim', formatter: '.formatter.inputTimeFormatter'}"
+						class="sapUiTinyMarginBottom"/>
+					<Label text="{i18n>textDuracaoH}"/>
+					<Text class="sapUiTinyMarginBottom" text="{jModelNoteMaintenanceOfCreating>/DuracaoParada}"/>
+					<Label text="{i18n>textPrioridade}"/>
+					<Text class="sapUiTinyMarginBottom" text="{jModelNoteMaintenanceOfCreating>/DescPrioridade}"/>
+					<Label text="{i18n>textTipoOrd}"/>
+					<Text text="{jModelOrderMaintenanceCreated>/TipoOrdem}" class="sapUiTinyMarginBottom"/>
+					<Label text="{i18n>textTipoAtvManu}"/>
+					<Text text="{jModelOrderMaintenanceCreated>/TipoAtividade}" class="sapUiTinyMarginBottom"/>
+					<Label text="{i18n>textCentTrabResp}"/>
+					<Text class="sapUiTinyMarginBottom" text="{jModelNoteMaintenanceOfCreating>/CentroTrabalho}"/>
+					<Label text="{i18n>textCondInstal}"/>
+					<Text width="100%" text="{jModelOrderMaintenanceCreated>/CondicaoInstalacao}" class="sapUiTinyMarginBottom"/>
+					<Label text="{i18n>textLocInstal}"/>
+					<Text class="sapUiTinyMarginBottom" text="{jModelNoteMaintenanceOfCreating>/CodLocalInstalacao}"/>
+					<Label text="{i18n>textGrpPlanj}"/>
+					<Text class="sapUiTinyMarginBottom" text="{jModelNoteMaintenanceOfCreating>/GrpPlanejamento}"/>
+					<Label text="{i18n>textEquipamento}"/>
+					<Text class="sapUiTinyMarginBottom" text="{jModelNoteMaintenanceOfCreating>/Equipamento}"/>
+					<Label text="{i18n>textConjunto}"/>
+					<Text class="sapUiTinyMarginBottom" text="{jModelNoteMaintenanceOfCreating>/Conjunto}"/>
+					<Label text="{i18n>textResponsavel}"/>
+					<Text class="sapUiTinyMarginBottom" text="{jModelOrderMaintenanceCreated>/Responsavel}"/>
+					<!--<Label text="Plano de Manutenção:"/>-->
+					<!--<Text text="{jModelNoteMaintenanceOfCreating>/PlanoManutencao}" class="sapUiTinyMarginBottom"/>-->
+					<!--<Label text="Descrição do Plano:"/>-->
+					<!--<Text text="{jModelNoteMaintenanceOfCreating>/DescPlanoManutencao}" class="sapUiTinyMarginBottom"/>-->
+					<Label text="{i18n>textRevisao2pts}"/>
+					<Text class="sapUiTinyMarginBottom" text="{/Revisao}"/>
+				</form:content>
+			</form:SimpleForm>
+			<form:SimpleForm title="{i18n>titleOperacoes}" minWidth="1024" editable="false" layout="ResponsiveGridLayout">
+				<form:content>
+					<Table id="taskTable" showSeparators="All" items="{jModelOrderMaintenanceCreated>/OrdemManutencaoToOrdemOperacao}" growing="true"
+						alternateRowColors="true" growingThreshold="10" growingScrollToLoad="false">
+						<columns>
+							<Column id="columnOperacaoOperacao">
+								<Text text="{i18n>textOperacao}"/></Column>
+							<Column id="columnSubOperacao">
+								<Text text="{i18n>textSubOperacao}"/></Column>
+							<Column id="columnChaveControle">
+								<Text text="{i18n>textCentroTrabalho}"/></Column>
+							<Column id="columnChaveTrabalho" minScreenWidth="40em" demandPopin="true">
+								<Text text="{i18n>textCentroTrabalho}"/></Column>
+							<Column id="columnTipoAtividade" minScreenWidth="40em">
+								<Text text="{i18n>textTipoAtiv}"/></Column>
+							<Column id="columnLocalInstalacao" minScreenWidth="40em">
+								<Text text="{i18n>txtLocInst}"/></Column>
+							<Column id="columnEquipamento" minScreenWidth="40em">
+								<Text text="{i18n>txtEquipa}"/></Column>
+							<!--<Column id="columnEdit" vAlign="Middle"  minScreenWidth="40em" width="5%">			 <Text text=""/></Column>-->
+						</columns>
+						<items>
+							<ColumnListItem vAlign="Top">
+								<cells>
+									<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+										<items>
+											<Label design="Bold" text="{jModelOrderMaintenanceCreated>Operacao}"/>
+											<Label class="Size2" text="{i18n>textDescr}"/>
+											<Label wrapping="true" wrappingType="Hyphenated" text="{jModelOrderMaintenanceCreated>Descricao}"/>
+										</items>
+									</FlexBox>
+									<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+										<items>
+											<Label design="Bold" text="{jModelOrderMaintenanceCreated>SubOperacao}"/>
+											<VBox>
+												<Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>textCentro2pts}"/>
+												<Label wrapping="true" wrappingType="Hyphenated" text="{jModelOrderMaintenanceCreated>Centro}"/>
+											</VBox>
+											<VBox>
+												<Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>txtRelevReserv}"/>
+												<Label wrapping="true" wrappingType="Hyphenated"
+													text="{path: 'jModelOrderMaintenanceCreated>RelevanciaReserva', formatter: '.formatter.relevanciaReservaFormatter'}"/>
+											</VBox>
+										</items>
+									</FlexBox>
+									<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+										<items>
+											<Label design="Bold" text="{jModelOrderMaintenanceCreated>ChaveControle}"/>
+											<VBox>
+												<Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>txtTrabalho}"/>
+												<Label wrapping="true" wrappingType="Hyphenated" text="{jModelOrderMaintenanceCreated>Trabalho} {jModelOrderMaintenanceCreated>Unidade}"/>
+											</VBox>
+											<VBox>
+												<Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>txtCapacNec}"/>
+												<Label wrapping="true" wrappingType="Hyphenated"
+													text="{jModelOrderMaintenanceCreated>NumCapacidade} {jModelOrderMaintenanceCreated>Unidade}"/>
+											</VBox>
+											<VBox>
+												<Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>txtDuracao}"/>
+												<Label wrapping="true" wrappingType="Hyphenated" text="{jModelOrderMaintenanceCreated>Duracao} {jModelOrderMaintenanceCreated>UnidDuracao}"/>
+											</VBox>
+										</items>
+									</FlexBox>
+									<Label design="Bold" text="{jModelOrderMaintenanceCreated>CentroTrabalho}"/>
+									<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+										<items>
+											<Label design="Bold" text="{jModelOrderMaintenanceCreated>CodNota}"/>
+											<VBox>
+												<Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>txtRestrInic}"/>
+												<Label wrapping="true" wrappingType="Hyphenated" text="{jModelOrderMaintenanceCreated>RestricaoInicio}"/>
+											</VBox>
+											<VBox>
+												<Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>textDataHoraRestInicio}"/>
+												<Label wrapping="true" wrappingType="Hyphenated" text="{path: 'jModelOrderMaintenanceCreated>DataHoraRestricaoInicio', formatter: '.formatter.inputDateTimeFormatter'}"/>
+											</VBox>
+											<!--<HBox>-->
+											<!--	<Label class="Size2" wrapping="true" wrappingType="Hyphenated"-->
+											<!--		text="Hora Rest. Início: {path: 'jModelOrderMaintenanceCreated>DataHoraRestricaoInicio', type: 'sap.ui.model.odata.type.Time', formatOptions: { pattern : 'HH:mss' } }"/>-->
+											<!--</HBox>-->
+										</items>
+									</FlexBox>
+									<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+										<items>
+											<Label design="Bold" text="{jModelOrderMaintenanceCreated>LocalInstalacao}"/>
+											<VBox>
+												<Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>textRestricaoFim}"/>
+												<Label wrapping="true" wrappingType="Hyphenated" text="{jModelOrderMaintenanceCreated>RestricaoFim}"/>
+											</VBox>
+											<VBox>
+												<Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>textDatHoraRestFim}"/>
+												<Label wrapping="true" wrappingType="Hyphenated" text="{path: 'jModelOrderMaintenanceCreated>DataHoraRestricaoFim', formatter: '.formatter.inputDateTimeFormatter'}"/>
+											</VBox>
+											<!--<HBox>-->
+											<!--	<Label class="Size2" wrapping="true" wrappingType="Hyphenated"-->
+											<!--		text="Hora Rest. Fim: {path: 'jModelOrderMaintenanceCreated>DataHoraRestricaoFim', type: 'sap.ui.model.odata.type.Time', formatOptions: { pattern : 'HH:mss' } }"/>-->
+											<!--</HBox>-->
+										</items>
+									</FlexBox>
+									<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+										<items>
+											<Label design="Bold" text="{jModelOrderMaintenanceCreated>Equipamento}"/>
+											<VBox>
+												<Label class="Size2" wrapping="true" wrappingType="Hyphenated" text="{i18n>txtCondInstal}"/>
+												<Label wrapping="true" wrappingType="Hyphenated" text="{jModelOrderMaintenanceCreated>CondicaoSistema}"/>
+											</VBox>
+										</items>
+									</FlexBox>
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+				</form:content>
+			</form:SimpleForm>
+			<form:SimpleForm title="{i18n>ttlOrdenacoes}" minWidth="1024" editable="false" layout="ResponsiveGridLayout">
+				<form:content>
+					<Table id="ordenationTable" showSeparators="All" items="{jModelOrderMaintenanceCreated>/OrdemManutencaoToOrdemOrdenacao}" growing="true"
+						alternateRowColors="true" growingThreshold="10" growingScrollToLoad="false">
+						<columns>
+							<Column id="columnOperacaoOrdenacao">
+								<Text text="{i18n>textOperacao}"/></Column>
+							<Column id="columnTipoOperacao">
+								<Text text="{i18n>textTipOrdenacao}"/></Column>
+							<Column id="columnOperacaoOrdenacaoPred">
+								<Text text="{i18n>textOperacaoPredec}"/></Column>
+							<Column id="columnOrdem">
+								<Text text="{i18n>textOrdem}"/></Column>
+							<Column id="columnDescricao" minScreenWidth="40em" demandPopin="true">
+								<Text text="{i18n>textDescricao}"/></Column>
+							<Column id="columnDuracao">
+								<Text text="{i18n>Duracao}"/></Column>
+							<Column id="columnUnidade">
+								<Text text="{i18n>textUnidade}"/></Column>
+							<Column id="columnEdit" width="60px">
+								<Text text=""/></Column>
+						</columns>
+						<items>
+							<ColumnListItem>
+								<cells>
+									<Text text="{jModelOrderMaintenanceCreated>Operacao}"/>
+									<Text text="{jModelOrderMaintenanceCreated>TipoOrdenacao}"/>
+									<Text text="{jModelOrderMaintenanceCreated>OperacaoPredecessora}"/>
+									<Text text="{jModelOrderMaintenanceCreated>OrdemPredecessora}"/>
+									<Text text="{jModelOrderMaintenanceCreated>Descricao}"/>
+									<Text text="{jModelOrderMaintenanceCreated>Duracao}"/>
+									<Text text="{jModelOrderMaintenanceCreated>Unidade}"/>
+									<Button icon="sap-icon://edit" press="onEditOrdinationsButtonPressed"/>
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+				</form:content>
+			</form:SimpleForm>
+			<form:SimpleForm title="{i18n>titleMeiosAuxProd}" minWidth="1024" editable="false" layout="ResponsiveGridLayout">
+				<form:content>
+					<Table class="sapUiSmallMarginBottom" showSeparators="All" items="{jModelOrderMaintenanceCreated>/OrdemManutencaoToOrdemMap}" id="mapTable"
+						growing="true" alternateRowColors="true" growingThreshold="10" growingScrollToLoad="false">
+						<columns>
+							<Column id="columnOperacaoMeioAuxProd">
+								<Text text="{i18n>textOperacao}"/></Column>
+							<!--<Column id="columnDescriptionMeioAuxProd">-->
+							<!--	<Text text="Descrição"/></Column>-->
+							<Column id="columnMeioAuxProd">
+								<Text text="{i18n>textMeioAuxProd}"/></Column>
+							<Column id="columnMaterialMAP">
+								<Text text="Material"/></Column>
+							<Column id="columnEquipamentoMAP">
+								<Text text="{i18n>textEquipamento}"/></Column>
+							<Column id="columnQuantidade" width="100px" hAlign="Center">
+								<Text text="{i18n>textQuantidade}"/></Column>
+							<Column id="columnUnidadeMAP" width="70px" hAlign="Center">
+								<Text text="{i18n>textUnidade}"/></Column>
+							<Column id="columnChaveControleMAP">
+								<Text text="{i18n>labelChaveControle}"/></Column>
+						</columns>
+						<items>
+							<ColumnListItem vAlign="Top">
+								<cells>
+									<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+										<items>
+											<Text text="{jModelOrderMaintenanceCreated>Operacao}"/>
+											<Label class="Size1" text="Item:"/>
+											<Text text="{jModelOrderMaintenanceCreated>Item}"/>
+										</items>
+									</FlexBox>
+									<!--<Text text="{jModelOrderMaintenanceCreated>Descricao}"/>-->
+									<Text text="{jModelOrderMaintenanceCreated>MeioAuxiliar}"/>
+									<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+										<items>
+											<Text text="{jModelOrderMaintenanceCreated>Material}"/>
+											<Label class="Size1" text="{i18n>textCentro2pts}"/>
+											<Text text="{jModelOrderMaintenanceCreated>Centro}" wrapping="true" wrappingType="Hyphenated"/>
+										</items>
+									</FlexBox>
+									<Text text="{jModelOrderMaintenanceCreated>Equipamento}"/>
+									<Text text="{jModelOrderMaintenanceCreated>Quantidade}"/>
+									<Text text="{jModelOrderMaintenanceCreated>Unidade}"/>
+									<Text text="{jModelOrderMaintenanceCreated>ChaveControle}"/>
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+				</form:content>
+			</form:SimpleForm>
+			<form:SimpleForm title="Componentes" minWidth="1024" editable="false" layout="ResponsiveGridLayout">
+				<form:content>
+					<Table class="sapUiSmallMarginBottom" showSeparators="All" items="{jModelOrderMaintenanceCreated>/OrdemManutencaoToOrdemComponente}"
+						id="componentsTable" growing="true" alternateRowColors="true" growingThreshold="10" growingScrollToLoad="false">
+						<columns>
+							<Column id="columnOperacaoComponents">
+								<Text text="{i18n>textOperacao}"/></Column>
+							<Column id="columnItemComponente">
+								<Text text="{i18n>textItemComponente}"/></Column>
+							<Column id="columnReserva">
+								<Text text="{i18n>textReserva}"/></Column>
+							<Column id="columnItemReserva">
+								<Text text="{i18n>textItemReserva}"/></Column>
+							<Column id="columnTipoReserva">
+								<Text text="{i18n>textTipoReserva}"/></Column>
+							<Column id="columnQuantidadeComponente">
+								<Text text="{i18n>textQuantidade}"/></Column>
+							<Column id="columnMaterial">
+								<Text text="Material"/></Column>
+							<Column id="columnPartNumber" minScreenWidth="40em">
+								<Text text="{i18n>textPartNumber}"/></Column>
+							<Column id="columnFornecedor" minScreenWidth="40em">
+								<Text text="{i18n>textFornecedor}"/></Column>
+							<Column id="columnDataNecessidade" minScreenWidth="40em">
+								<Text text="{i18n>textDataNeces}"/></Column>
+							<Column id="columnUnidadeComponente" minScreenWidth="40em">
+								<Text text="{i18n>textUnidade}"/></Column>
+							<Column id="columnValorTotal" minScreenWidth="40em">
+								<Text text="{i18n>textValorTotal}"/></Column>
+							<Column id="columnAnexo" minScreenWidth="40em">
+								<Text text=""/></Column>
+						</columns>
+						<items>
+							<ColumnListItem vAlign="Top">
+								<cells>
+									<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+										<items>
+											<Text text="{jModelOrderMaintenanceCreated>Operacao}"/>
+											<Label class="Size1" text="{i18n>textCentro}"/>
+											<Text text="{jModelOrderMaintenanceCreated>Centro}" wrapping="true" wrappingType="Hyphenated"/>
+											<Label class="Size1" text="{i18n>textContaRazao}" wrapping="true" wrappingType="Hyphenated"/>
+											<Text text="{jModelOrderMaintenanceCreated>ContaRazao}" wrapping="true" wrappingType="Hyphenated"/>
+										</items>
+									</FlexBox>
+									<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+										<items>
+											<Text text="{jModelOrderMaintenanceCreated>Item}"/>
+											<Label class="Size1" text="{i18n>textGrupoMerc2pts}" wrapping="true" wrappingType="Hyphenated"/>
+											<Text text="{jModelOrderMaintenanceCreated>GpMercadoria}" wrapping="true" wrappingType="Hyphenated"/>
+											<Label class="Size1" text="{i18n>textDeposito2pts}"/>
+											<Text text="{jModelOrderMaintenanceCreated>Deposito}" wrapping="true" wrappingType="Hyphenated"/>
+										</items>
+									</FlexBox>
+									<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+										<items>
+											<Text text="{jModelOrderMaintenanceCreated>Reserva}"/>
+											<Label class="Size1" text="{i18n>textGrupoCompradores2pts}" wrapping="true" wrappingType="Hyphenated"/>
+											<Text text="{jModelOrderMaintenanceCreated>GpCompradores}" wrapping="true" wrappingType="Hyphenated"/>
+											<Label class="Size1" text="{i18n>textLote2pts}"/>
+											<Text text="{jModelOrderMaintenanceCreated>Lote}" wrapping="true" wrappingType="Hyphenated"/>
+										</items>
+									</FlexBox>
+									<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+										<items>
+											<Text text="{jModelOrderMaintenanceCreated>ItemReserva}"/>
+											<Label class="Size1" text="{i18n>textLote2pts}" wrapping="true" wrappingType="Hyphenated"/>
+											<Text text="{jModelOrderMaintenanceCreated>OrgCompras}" wrapping="true" wrappingType="Hyphenated"/>
+											<Label class="Size1" text="{i18n>textRecebedor2pts}"/>
+											<Text text="{jModelOrderMaintenanceCreated>Recebedor}" wrapping="true" wrappingType="Hyphenated"/>
+										</items>
+									</FlexBox>
+									<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+										<items>
+											<Text text="{jModelOrderMaintenanceCreated>TipoReserva}"/>
+											<Label class="Size1" text="{i18n>textContrato2pts}"/>
+											<Text text="{jModelOrderMaintenanceCreated>Contrato}" wrapping="true" wrappingType="Hyphenated"/>
+											<Label class="Size1" text="{i18n>textPtoDescarga2pts}" wrapping="true" wrappingType="Hyphenated"/>
+											<Text text="{jModelOrderMaintenanceCreated>PontoDescarga}" wrapping="true" wrappingType="Hyphenated"/>
+										</items>
+									</FlexBox>
+									<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+										<items>
+											<Text text="{jModelOrderMaintenanceCreated>QtdNecessaria}"/>
+											<Label class="Size1" text="{i18n>textItemContrato2pts}"/>
+											<Text text="{jModelOrderMaintenanceCreated>ItemContrato}" wrapping="true" wrappingType="Hyphenated"/>
+											<Label class="Size1" text="{i18n>textCategoriaItem2pts}" wrapping="true" wrappingType="Hyphenated"/>
+											<Text text="{jModelOrderMaintenanceCreated>CategItem}" wrapping="true" wrappingType="Hyphenated"/>
+										</items>
+									</FlexBox>
+									<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+										<items>
+											<Text text="{jModelOrderMaintenanceCreated>Material}" wrapping="true" wrappingType="Hyphenated"/>
+											<Label class="Size1" text="{i18n>textDescricao2pts}"/>
+											<Text text="{jModelOrderMaintenanceCreated>Descricao}" wrapping="true" wrappingType="Hyphenated"/>
+										</items>
+									</FlexBox>
+									<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+										<items>
+											<Text text="{jModelOrderMaintenanceCreated>NumParceiro}"/>
+											<Label class="Size1" text="{i18n>textRelevCusto2pts}"/>
+											<Text text="{jModelOrderMaintenanceCreated>RelevCusto}" wrapping="true" wrappingType="Hyphenated"/>
+											<Label class="Size1" text="textPrazoEntraga2pts" wrapping="true" wrappingType="Hyphenated"/>
+											<Text text="{jModelOrderMaintenanceCreated>PrazoEntrega}" wrapping="true" wrappingType="Hyphenated"/>
+										</items>
+									</FlexBox>
+									<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+										<items>
+											<Text text="{jModelOrderMaintenanceCreated>Fornecedor}"/>
+											<Label class="Size1" text="{i18n>textRequisitante2pts}"/>
+											<Text text="{jModelOrderMaintenanceCreated>Requisitante}" wrapping="true" wrappingType="Hyphenated"/>
+										</items>
+									</FlexBox>
+									<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+										<items>
+											<Text text="{path: 'jModelOrderMaintenanceCreated>DataNecessidade', formatter: '.formatter.inputDateFormatter' }"/>
+											<Label class="Size1" text="{i18n>textRelevReserv}"/>
+											<Text text="{jModelOrderMaintenanceCreated>RelevanciaReserva}" wrapping="true" wrappingType="Hyphenated"/>
+										</items>
+									</FlexBox>
+									<Text text="{jModelOrderMaintenanceCreated>Unidade}"/>
+									<Text text="{jModelOrderMaintenanceCreated>Valor}"/>
+									<Button icon="sap-icon://attachment" enabled="false" press="onReviewAttachmentButtonPress"></Button>
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+				</form:content>
+			</form:SimpleForm>
+		</content>
+		<footer>
+			<Bar>
+				<contentRight>
+					<Button text="{i18n>textGravar}" type="Emphasized" press="handleWizardSubmit"/>
+					<Button text="{i18n>textCancelar}" press="handlePreviewCancel"/>
+				</contentRight>
+			</Bar>
+		</footer>
+	</Page>
+</core:FragmentDefinition>

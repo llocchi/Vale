@@ -1,0 +1,78 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:f="sap.ui.layout.form" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core">
+	<Dialog id="operationDialog" title="{i18n>titleAjusteMassa}">
+		<VBox class="sapUiSmallMargin">
+			<f:Form id="FormOperation" editable="true">
+				<f:layout>
+					<f:ColumnLayout columnsM="2" columnsL="2" columnsXL="2"/>
+				</f:layout>
+				<f:formContainers>
+					<f:FormContainer>
+						<f:formElements>
+							<f:FormElement label="{i18n>labelLocalInstalacao}">
+								<f:fields>
+									<Input id="LocalInstalacao" value="{oModelValueHelp>/operationBulkAdjustment/LocalInstalacao}" suggestionItemSelected="populateDescription" type="Text" showSuggestion="true" showValueHelp="true"
+										valueHelpRequest="handleValueHelp($event, 'LocationInstallationValueHelp')" suggestionItems="{oModelCockpitOM_BWHANA>/FiltroLocalInstalacaoSet}">
+										<suggestionItems>
+											<core:Item key="{oModelCockpitOM_BWHANA>LocalInstalacao}" text="{oModelCockpitOM_BWHANA>LocalInstalacao}"/>
+										</suggestionItems>
+									</Input>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>textChaveControle}">
+								<f:fields>
+									<Input id="ChaveControle" value="{oModelValueHelp>/operationBulkAdjustment/ChaveControle}" type="Text" showSuggestion="true" showValueHelp="true"
+										valueHelpRequest="handleValueHelp($event, 'ControlKeyValueHelp')" suggestionItems="{oModelCockpitOM>/FiltroChaveControleSet}">
+										<suggestionItems>
+											<core:Item key="{oModelCockpitOM>Chave}" text="{oModelCockpitOM>Chave}"/>
+										</suggestionItems>
+									</Input>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelEquipamento}">
+								<f:fields>
+									<Input id="Equipamento" value="{oModelValueHelp>/operationBulkAdjustment/Equipamento}" type="Text" showSuggestion="true" showValueHelp="true"
+										valueHelpRequest="handleValueHelp($event, 'EquipmentValueHelp')" suggestionItems="{oModelCockpitOM>/FiltroEquipamentoSet}">
+										<suggestionItems>
+											<core:Item key="{oModelCockpitOM>Equipamento}" text="{oModelCockpitOM>Equipamento}"/>
+										</suggestionItems>
+									</Input>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelCentroCtTrab}">
+								<f:fields>
+									<!--<Input id="CentroTrabalho" value="{oModelValueHelp>/operationBulkAdjustment/CentroTrabalho}" type="Text" showSuggestion="true" showValueHelp="true" valueState="{/operacaoInputCentroTrabalhoState}" valueStateText="{/operacaoInputCentroTrabalhoStateText}"-->
+									<!--	valueHelpRequest="handleValueHelp($event, 'WorkCenterValueHelp')" suggestionItems="{oModelCockpitOM_BWHANA>/FiltroCentroTrabalhoSet}">-->
+									<!--	<suggestionItems>-->
+									<!--		<core:ListItem key="{oModelCockpitOM_BWHANA>CentroTrb}" text="{oModelCockpitOM_BWHANA>CentroTrb}"-->
+									<!--			additionalText="{oModelCockpitOM_BWHANA>DescCentroTrb} - {oModelCockpitOM_BWHANA>Centro}"/>-->
+									<!--	</suggestionItems>-->
+									<!--</Input>-->
+									<Input id="Centro" value="{oModelValueHelp>/operationBulkAdjustment/Centro}" type="Text" showValueHelp="true" valueHelpOnly="false"
+										valueHelpRequest="handleValueHelp($event, 'WorkCenterPlantValueHelp')"/>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>textCentroTrab}">
+								<f:fields>
+									<!--<Input id="CentroTrabalho" value="{oModelValueHelp>/operationBulkAdjustment/CentroTrabalho}" type="Text" showSuggestion="true" showValueHelp="true" valueState="{/operacaoInputCentroTrabalhoState}" valueStateText="{/operacaoInputCentroTrabalhoStateText}"-->
+									<!--	valueHelpRequest="handleValueHelp($event, 'WorkCenterValueHelp')" suggestionItems="{oModelCockpitOM_BWHANA>/FiltroCentroTrabalhoSet}">-->
+									<!--	<suggestionItems>-->
+									<!--		<core:ListItem key="{oModelCockpitOM_BWHANA>CentroTrb}" text="{oModelCockpitOM_BWHANA>CentroTrb}"-->
+									<!--			additionalText="{oModelCockpitOM_BWHANA>DescCentroTrb} - {oModelCockpitOM_BWHANA>Centro}"/>-->
+									<!--	</suggestionItems>-->
+									<!--</Input>-->
+									<Input id="CentroTrabalho" value="{oModelValueHelp>/operationBulkAdjustment/CentroTrabalho}" type="Text" valueHelpOnly="false"
+										showValueHelp="true" valueState="{/operacaoInputCentroTrabalhoState}" valueStateText="{/operacaoInputCentroTrabalhoStateText}"
+										valueHelpRequest="handleValueHelpWorkCenter($event, 'WorkCenterValueHelp')"/>
+								</f:fields>
+							</f:FormElement>
+						</f:formElements>
+					</f:FormContainer>
+				</f:formContainers>
+			</f:Form>
+		</VBox>
+		<buttons>
+			<Button text="{i18n>textAlterar}" press=".bulkAdjustmentOperations"/>
+			<Button text="{i18n>textCancelar}" press=".closeDialog"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

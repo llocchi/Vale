@@ -1,0 +1,23 @@
+<core:FragmentDefinition xmlns="sap.ui.comp.valuehelpdialog" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<!--<ValueHelpDialog title="Número da ordem" ok=".onDialogOkPress" cancel=".onDialogCancelPress" key="CodOrdem"-->
+	<ValueHelpDialog title="{i18n>fragFilterNumeroOrdem}" ok=".onDialogOkPress" cancel=".onDialogCancelPress" key="CodOrdem"
+		descriptionKey="DescOrdem">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search="onFilterBarSearch">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="CodOrdem" label="{i18n>fragFilterNumOrdem}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="CodOrdem"/>
+							<!--<m:Input name="CodOrdem"/>-->
+						</fb:control>
+					</fb:FilterGroupItem>
+					<!--<fb:FilterGroupItem groupName="__$INTERNAL$" name="DescOrdemFiltro" label="{i18n>fragFilterDescricao}" visibleInFilterBar="true">-->
+					<!--	<fb:control>-->
+					<!--		<m:Input name="DescOrdemFiltro"/>-->
+					<!--	</fb:control>-->
+					<!--</fb:FilterGroupItem>-->
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

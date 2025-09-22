@@ -1,0 +1,346 @@
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:sap="http://www.sap.com/Protocols/SAPData"
+	xmlns:ux="http://www.sap.com/Protocols/OData4SAP/UX" xmlns:gp="http://www.sap.com/Protocols/SAPData/GenericPlayer" Version="1.0">
+	<edmx:DataServices xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" m:DataServiceVersion="2.0">
+		<Schema xmlns="http://schemas.microsoft.com/ado/2008/09/edm" Namespace="Z_GW_COCKPIT_OM_SRV" sap:schema-version="1" xml:lang="pt">
+			<EntityType Name="NotaManutencao" sap:content-version="1">
+				<Key><PropertyRef Name="CodNota"/></Key><Property Name="Centro" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:label="Centro"/><Property Name="CentroCentroTrabalho" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Centro p/CenTrb"/><Property Name="CentroCusto" Type="Edm.String" Nullable="true" MaxLength="10" sap:creatable="false" sap:updatable="false"
+					sap:label="Centro de custo"/><Property Name="CentroLocalizacao" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Centro de localização"/><Property Name="CentroTrabalho" Type="Edm.String" Nullable="true" MaxLength="8" sap:creatable="false" sap:updatable="false"
+					sap:label="Centro de trabalho"/><Property Name="CodeAcao" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Código de ação"/><Property Name="CodeCausa" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Código da causa"/><Property Name="CodeCodificacao" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Codificação"/><Property Name="CodeParteObjeto" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Parte do objeto"/><Property Name="CodeSintomaDano" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Código do problema"/><Property Name="CodigoAbc" Type="Edm.String" Nullable="true" MaxLength="1" sap:creatable="false" sap:updatable="false"
+					sap:label="Código ABC"/><Property Name="CodLocalInstalacao" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Local de instalação"/><Property Name="CodNota" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Código da nota"/><Property Name="CodOrdem" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:label="Código da Ordem de manutenção"/><Property Name="CodPrioridade" Type="Edm.String" Nullable="true" MaxLength="1" sap:creatable="false" sap:updatable="false"
+					sap:label="Código prioridade"/><Property Name="Conjunto" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:label="Conjunto"/><Property Name="DataConclusaoDesejado" Type="Edm.DateTime" Nullable="true" Precision="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Data desejada da conclusão"/><Property Name="DataInicioDesejado" Type="Edm.DateTime" Nullable="true" Precision="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Data desejada da criação"/><Property Name="DataNota" Type="Edm.DateTime" Nullable="true" Precision="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Data de criação"/><Property Name="DescAcao" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição da ação"/><Property Name="DescCausa" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição da causa"/><Property Name="DescCentroCusto" Type="Edm.String" Nullable="true" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição do centro de custo"/><Property Name="DescCodificacao" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição codificação"/><Property Name="DescDetalhadaNota" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Descrição detalhada da Nota"/><Property Name="DescGrpPlanejamento" Type="Edm.String" Nullable="true" MaxLength="18" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição do Grupo de planejamento"/><Property Name="DescNota" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Descrição"/><Property Name="DescParteObjeto" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição do objeto"/><Property Name="DescPrioridade" Type="Edm.String" Nullable="true" MaxLength="20" sap:creatable="false" sap:updatable="false"
+					sap:label="Prioridade"/><Property Name="DescSintomaDano" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição do problema"/><Property Name="DiaRestante" Type="Edm.String" Nullable="true" MaxLength="8" sap:creatable="false" sap:updatable="false"
+					sap:label="Dias restantes"/><Property Name="ElementoPep" Type="Edm.String" Nullable="true" MaxLength="8" sap:creatable="false" sap:updatable="false"
+					sap:label="Elemento PEP"/><Property Name="Equipamento" Type="Edm.String" Nullable="true" MaxLength="18" sap:creatable="false" sap:updatable="false"
+					sap:label="Equipamento"/><Property Name="GrpCodeAcao" Type="Edm.String" Nullable="true" MaxLength="8" sap:creatable="false" sap:updatable="false"
+					sap:label="Grupo de codes - ação"/><Property Name="GrpCodeCausa" Type="Edm.String" Nullable="true" MaxLength="8" sap:creatable="false" sap:updatable="false"
+					sap:label="Grupo de codes - causa"/><Property Name="GrpCodeCodificacao" Type="Edm.String" Nullable="true" MaxLength="8" sap:creatable="false" sap:updatable="false"
+					sap:label="Grupo de codes - codificação"/><Property Name="GrpCodeParteObjeto" Type="Edm.String" Nullable="true" MaxLength="8" sap:creatable="false" sap:updatable="false"
+					sap:label="Grupo de codes - partes de objetos"/><Property Name="GrpCodeSintomaDano" Type="Edm.String" Nullable="true" MaxLength="8" sap:creatable="false" sap:updatable="false"
+					sap:label="Grupo de códigos - problemas"/><Property Name="GrpPlanejamento" Type="Edm.String" Nullable="true" MaxLength="3" sap:creatable="false" sap:updatable="false"
+					sap:label="Grupo de planejamento"/><Property Name="LocalInstalacao" Type="Edm.String" Nullable="true" MaxLength="30" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição do Local de instalação"/><Property Name="Notificador" Type="Edm.String" Nullable="true" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:label="Notificador"/><Property Name="OrdemApropriacao" Type="Edm.String" Nullable="true" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:label="Ordem de apropriação"/><Property Name="Responsavel" Type="Edm.String" Nullable="true" MaxLength="30" sap:creatable="false" sap:updatable="false"
+					sap:label="Responsável"/><Property Name="Revisao" Type="Edm.String" Nullable="true" MaxLength="8" sap:creatable="false" sap:updatable="false" sap:label="Revisão"/><Property Name="StatusSistema" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Status do sistema"/><Property Name="StatusUsuario" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Status do usuário"/><Property Name="CentroTrabalhoFiltro" Type="Edm.String" Nullable="true" MaxLength="13" sap:creatable="false" sap:updatable="false"
+					sap:label="Filtro do centro de trabalho"/><Property Name="TipoNota" Type="Edm.String" Nullable="true" MaxLength="2" sap:creatable="false" sap:updatable="false"
+					sap:label="Tipo da nota"/></EntityType>
+			<EntityType Name="OrdemManutencao" sap:content-version="1">
+				<Key><PropertyRef Name="CodOrdem"/></Key><Property Name="CodOrdem" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Código da Ordem de manutenção"/><Property Name="TipoOrdem" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Tipo de ordem"/><Property Name="DescOrdem" Type="Edm.String" Nullable="true" MaxLength="20" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Descrição da ordem"/><Property Name="CodNota" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Código da nota"/><Property Name="Centro" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:label="Centro"/><Property Name="CentroTrabalho" Type="Edm.String" Nullable="true" MaxLength="8" sap:creatable="false" sap:updatable="false"
+					sap:label="Centro de trabalho"/><Property Name="CentroCentroTrabalho" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Centro /p Centro de Trabalho"/><Property Name="GrpPlanejamento" Type="Edm.String" Nullable="true" MaxLength="3" sap:creatable="false" sap:updatable="false"
+					sap:label="Grupo de planejamento"/><Property Name="DescGrpPlanejamento" Type="Edm.String" Nullable="true" MaxLength="18" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição do Grupo de planejamento"/><Property Name="CodLocalInstalacao" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Local de instalação"/><Property Name="LocalInstalacaoDesc" Type="Edm.String" Nullable="true" MaxLength="30" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição do Local de instalação"/><Property Name="StatusUsuario" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Status do usuário"/><Property Name="StatusSistema" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Status do sistema"/><Property Name="DataNota" Type="Edm.DateTime" Nullable="true" Precision="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Data de criação"/><Property Name="DataInicioBase" Type="Edm.DateTime" Nullable="true" Precision="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Data de início base"/><Property Name="DataConclusaoNota" Type="Edm.DateTime" Nullable="true" Precision="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Conclusão desejada da nota"/><Property Name="DataConclusaoBase" Type="Edm.DateTime" Nullable="true" Precision="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Data fim base"/><Property Name="Revisao" Type="Edm.String" Nullable="true" MaxLength="8" sap:creatable="false" sap:updatable="false" sap:label="Revisão"/><Property Name="Equipamento" Type="Edm.String" Nullable="true" MaxLength="18" sap:creatable="false" sap:updatable="false"
+					sap:label="Equipamento"/><Property Name="Conjunto" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:label="Conjunto"/><Property Name="CodPrioridade" Type="Edm.String" Nullable="true" MaxLength="1" sap:creatable="false" sap:updatable="false"
+					sap:label="Código prioridade"/><Property Name="DescPrioridade" Type="Edm.String" Nullable="true" MaxLength="20" sap:creatable="false" sap:updatable="false"
+					sap:label="Desc. Prioridade"/><Property Name="Responsavel" Type="Edm.String" Nullable="true" MaxLength="30" sap:creatable="false" sap:updatable="false"
+					sap:label="Responsável"/><Property Name="CodigoAbc" Type="Edm.String" Nullable="true" MaxLength="1" sap:creatable="false" sap:updatable="false"
+					sap:label="Código ABC"/><Property Name="CentroCusto" Type="Edm.String" Nullable="true" MaxLength="10" sap:creatable="false" sap:updatable="false"
+					sap:label="Centro de custo"/><Property Name="DescCentroCusto" Type="Edm.String" Nullable="true" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição do centro de custo"/><Property Name="ElementoPep" Type="Edm.String" Nullable="true" MaxLength="8" sap:creatable="false" sap:updatable="false"
+					sap:label="Elemento PEP"/><Property Name="OrdemApropriacao" Type="Edm.String" Nullable="true" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:label="Ordem de apropriação"/><Property Name="TipoAtividade" Type="Edm.String" Nullable="true" MaxLength="20" sap:creatable="false" sap:updatable="false"
+					sap:label="Tipo de atividade de manutenção"/><Property Name="DescTipoAtividade" Type="Edm.String" Nullable="true" MaxLength="25" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição do tipo de atividade"/><Property Name="DescCondicaoInstalacao" Type="Edm.String" Nullable="true" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição da Condição da Instalação"/><Property Name="DiaRestante" Type="Edm.String" Nullable="true" MaxLength="8" sap:creatable="false" sap:updatable="false"
+					sap:label="Dias Restantes"/><Property Name="CondicaoInstalacao" Type="Edm.String" Nullable="true" MaxLength="1" sap:creatable="false" sap:updatable="false"
+					sap:label="Condições da instalação"/><NavigationProperty Name="OrdemManutencaoToOrdemOperacao" Relationship="Z_GW_COCKPIT_OM_SRV.OrdemManutencaoToOrdemOperacao"
+					FromRole="FromRole_OrdemManutencaoToOrdemOperacao" ToRole="ToRole_OrdemManutencaoToOrdemOperacao"/><NavigationProperty Name="OrdemManutencaoToOrdemComponente" Relationship="Z_GW_COCKPIT_OM_SRV.OrdemManutencaoToOrdemComponente"
+					FromRole="FromRole_OrdemManutencaoToOrdemComponente" ToRole="ToRole_OrdemManutencaoToOrdemComponente"/><NavigationProperty Name="OrdemManutencaoToOrdemOrdenacao" Relationship="Z_GW_COCKPIT_OM_SRV.OrdemManutencaoToOrdemOrdenacao"
+					FromRole="FromRole_OrdemManutencaoToOrdemOrdenacao" ToRole="ToRole_OrdemManutencaoToOrdemOrdenacao"/><NavigationProperty Name="OrdemManutencaoToOrdemMap" Relationship="Z_GW_COCKPIT_OM_SRV.OrdemManutencaoToOrdemMap"
+					FromRole="FromRole_OrdemManutencaoToOrdemMap" ToRole="ToRole_OrdemManutencaoToOrdemMap"/></EntityType>
+			<EntityType Name="Reserva" sap:content-version="1">
+				<Key><PropertyRef Name="CodReserva"/><PropertyRef Name="Item"/></Key><Property Name="CodReserva" Type="Edm.Decimal" Nullable="false" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Código da reserva"/><Property Name="CodOrdem" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:label="Código da ordem"/><Property Name="Requisitante" Type="Edm.String" Nullable="true" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:label="Nome do responsável"/><Property Name="Material" Type="Edm.String" Nullable="true" MaxLength="18" sap:creatable="false" sap:updatable="false"
+					sap:label="Número do material"/><Property Name="PontoDescarga" Type="Edm.String" Nullable="true" MaxLength="25" sap:creatable="false" sap:updatable="false"
+					sap:label="Ponto de descarga"/><Property Name="Tarefa" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Número da operação"/><Property Name="LocalInstalacao" Type="Edm.String" Nullable="true" MaxLength="30" sap:creatable="false" sap:updatable="false"
+					sap:label="Local de instalação"/><Property Name="GrpPlanejamento" Type="Edm.String" Nullable="true" MaxLength="3" sap:creatable="false" sap:updatable="false"
+					sap:label="Grupo de planejamento"/><Property Name="DescGrpPlanejamento" Type="Edm.String" Nullable="true" MaxLength="18" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição do Grupo de planejamento"/><Property Name="Centro" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:label="Centro"/><Property Name="Data" Type="Edm.DateTime" Nullable="true" Precision="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Data do sistema"/><Property Name="DataEntrega" Type="Edm.DateTime" Nullable="true" Precision="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Data da entrega"/><Property Name="DataNecessidade" Type="Edm.DateTime" Nullable="true" Precision="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Data necessidade"/><Property Name="DataReserva" Type="Edm.DateTime" Nullable="true" Precision="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Data da reserva"/><Property Name="Deposito" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:label="Depósito"/><Property Name="EstoqueAtual" Type="Edm.Decimal" Nullable="true" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Estoque de utilização"/><Property Name="DiaSemana" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Dia da semana"/><Property Name="Item" Type="Edm.Decimal" Nullable="false" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Número item da reserva"/><Property Name="QtdConfirmada" Type="Edm.Decimal" Nullable="true" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Quantidade confirmada"/><Property Name="QtdNecessaria" Type="Edm.Decimal" Nullable="true" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Quantidade necessária"/><Property Name="QtdRetirada" Type="Edm.Decimal" Nullable="true" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Quantidade retirada"/><Property Name="Recebedor" Type="Edm.String" Nullable="true" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:label="Recebedor da mercadoria"/></EntityType>
+			<EntityType Name="FiltroCentroLocalizacao" sap:content-version="1">
+				<Key><PropertyRef Name="Centro"/></Key><Property Name="Centro" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:label="Centro"/><Property Name="NomeCentro" Type="Edm.String" Nullable="false" MaxLength="30" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:label="Nome"/></EntityType>
+			<EntityType Name="FiltroCentroTrabalho" sap:content-version="1">
+				<Key><PropertyRef Name="IdCentroTrb"/></Key><Property Name="IdCentroTrb" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false"
+					sap:label="Id do Centro de trabalho"/><Property Name="Centro" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:label="Centro do Centro de Trabalho"/><Property Name="CentroTrb" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false"
+					sap:label="Centro de trabalho"/><Property Name="DescCentroTrb" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição do Centro de trabalho"/></EntityType>
+			<EntityType Name="FiltroGrpPlanejamento" sap:content-version="1">
+				<Key><PropertyRef Name="Centro"/><PropertyRef Name="GrpPlanejamento"/></Key><Property Name="Centro" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Centro de planejamento"/><Property Name="GrpPlanejamento" Type="Edm.String" Nullable="false" MaxLength="3" sap:creatable="false" sap:updatable="false"
+					sap:label="Grupo de planejamento"/><Property Name="DescGrpPlan" Type="Edm.String" Nullable="true" MaxLength="18" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição do Grupo de planejamento"/></EntityType>
+			<EntityType Name="FiltroRevisao" sap:content-version="1">
+				<Key><PropertyRef Name="Centro"/><PropertyRef Name="Revisao"/></Key><Property Name="Centro" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Centro de planejamento"/><Property Name="Revisao" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false"
+					sap:label="Revisão manutenção"/><Property Name="DescRevisao" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição da Revisão"/></EntityType>
+			<EntityType Name="FiltroLocalInstalacao" sap:content-version="1">
+				<Key><PropertyRef Name="LocalInstalacao"/></Key><Property Name="LocalInstalacao" Type="Edm.String" Nullable="false" MaxLength="30" sap:creatable="false" sap:updatable="false"
+					sap:label="Local de instalação"/><Property Name="DescLocalInstalacao" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:label="Descrição do local de instalação"/></EntityType>
+			<EntityType Name="FiltroMaterial" sap:content-version="1">
+				<Key><PropertyRef Name="CodMaterial"/></Key><Property Name="CodMaterial" Type="Edm.String" Nullable="false" MaxLength="18" sap:creatable="false" sap:updatable="false"
+					sap:label="Nº do material"/><Property Name="DescMaterial" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição do Material"/></EntityType>
+			<EntityType Name="FiltroOrdemManutencao" sap:content-version="1">
+				<Key><PropertyRef Name="Ordem"/></Key><Property Name="Ordem" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false" sap:label="Nº ordem"/><Property Name="DescOrdem" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Descriçãio da Ordem"/></EntityType>
+			<EntityType Name="FiltroPontoDescarga" sap:content-version="1">
+				<Key><PropertyRef Name="Centro"/></Key><Property Name="Centro" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Centro"/><Property Name="PontoDescarga" Type="Edm.String" Nullable="true" MaxLength="25" sap:creatable="false" sap:updatable="false"
+					sap:label="Ponto de descarga"/></EntityType>
+			<EntityType Name="FiltroRecebedor" sap:content-version="1">
+				<Key><PropertyRef Name="CodReserva"/><PropertyRef Name="CodRequisicao"/></Key><Property Name="CodReserva" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:filterable="false"
+					sap:label="Nº reserva"/><Property Name="CodRequisicao" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Nº requisição"/><Property Name="Recebedor" Type="Edm.String" Nullable="true" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:label="Recebedor da mercadoria"/></EntityType>
+			<EntityType Name="FiltroRequisitante" sap:content-version="1">
+				<Key><PropertyRef Name="CodReserva"/><PropertyRef Name="CodRequisitante"/></Key><Property Name="CodReserva" Type="Edm.Decimal" Nullable="false" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Nº reserva"/><Property Name="CodRequisitante" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Nº requisição"/><Property Name="NomeRequisitante" Type="Edm.String" Nullable="true" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:label="Nome do requisitante"/><Property Name="Responsavel" Type="Edm.String" Nullable="true" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:label="Nome do responsável"/></EntityType>
+			<EntityType Name="FiltroReserva" sap:content-version="1">
+				<Key><PropertyRef Name="CodReserva"/></Key><Property Name="CodReserva" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Nº reserva"/></EntityType>
+			<EntityType Name="FiltroStatus" sap:content-version="1">
+				<Key><PropertyRef Name="Status"/></Key><Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:label="Status"/><Property Name="Descrição" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:label="Descrição do Status"/></EntityType>
+			<EntityType Name="FiltroStatusQtd" sap:content-version="1">
+				<Key><PropertyRef Name="CodReserva"/></Key><Property Name="CodReserva" Type="Edm.Decimal" Nullable="false" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Nº reserva"/><Property Name="Estoque" Type="Edm.Decimal" Nullable="true" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Estoque"/><Property Name="QtdNecessaria" Type="Edm.Decimal" Nullable="true" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Quantidade necessária"/></EntityType>
+			<EntityType Name="FiltroRequisicaoCompra" sap:content-version="1">
+				<Key><PropertyRef Name="CodRequisicao"/></Key><Property Name="CodRequisicao" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Nº requisição"/></EntityType>
+			<EntityType Name="FiltroPedidoCompra" sap:content-version="1">
+				<Key><PropertyRef Name="CodRequisicao"/></Key><Property Name="CodRequisicao" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Nº requisição"/><Property Name="Pedido" Type="Edm.String" Nullable="true" MaxLength="10" sap:creatable="false" sap:updatable="false" sap:label="Nº pedido"/></EntityType>
+			<EntityType Name="FiltroCentro" sap:content-version="1">
+				<Key><PropertyRef Name="Centro"/></Key><Property Name="Centro" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:label="Centro"/><Property Name="NomeCentro" Type="Edm.String" Nullable="false" MaxLength="30" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:label="Nome"/></EntityType>
+			<EntityType Name="FiltroPartNumber" sap:content-version="1">
+				<Key><PropertyRef Name="CodRequisicao"/></Key><Property Name="CodRequisicao" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Nº requisição"/><Property Name="NumParceiro" Type="Edm.String" Nullable="false" MaxLength="35" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:label="Número do parceiro"/></EntityType>
+			<EntityType Name="FiltroFornecedor" sap:content-version="1">
+				<Key><PropertyRef Name="CodFornecedor"/></Key><Property Name="CodFornecedor" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Código do Fornecedor"/><Property Name="Nome" Type="Edm.String" Nullable="true" MaxLength="10" sap:creatable="false" sap:updatable="false" sap:label="Nome"/></EntityType>
+			<EntityType Name="FiltroContrato" sap:content-version="1">
+				<Key><PropertyRef Name="Contrato"/></Key><Property Name="Contrato" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false"
+					sap:label="Nº do documento de compras"/></EntityType>
+			<EntityType Name="Requisicao" sap:content-version="1">
+				<Key><PropertyRef Name="CodRequisicao"/></Key><Property Name="CodRequisicao" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Nº requisição de compra"/><Property Name="CodOrdem" Type="Edm.String" Nullable="true" MaxLength="12" sap:creatable="false" sap:updatable="false" sap:label="Nº ordem"/><Property Name="Tarefa" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Número da operação"/><Property Name="Material" Type="Edm.String" Nullable="true" MaxLength="18" sap:creatable="false" sap:updatable="false"
+					sap:label="Número do material"/><Property Name="DescMaterial" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição do material"/><Property Name="Pedido" Type="Edm.String" Nullable="true" MaxLength="10" sap:creatable="false" sap:updatable="false" sap:label="Nº pedido"/><Property Name="Centro" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:label="Centro"/><Property Name="CentroCentroTrab" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Centro do Centro de Trabalho"/><Property Name="CentroTrb" Type="Edm.Decimal" Nullable="true" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+					sap:label="ID do centro trabalho"/><Property Name="Recebedor" Type="Edm.String" Nullable="true" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:label="Recebedor da mercadoria"/><Property Name="PontoDescarga" Type="Edm.String" Nullable="true" MaxLength="25" sap:creatable="false" sap:updatable="false"
+					sap:label="Ponto de descarga"/><Property Name="Fornecedor" Type="Edm.String" Nullable="true" MaxLength="10" sap:creatable="false" sap:updatable="false"
+					sap:label="Fornecedor fixo"/><Property Name="DescForncedor" Type="Edm.String" Nullable="true" MaxLength="35" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição do fornecedor"/><Property Name="LocalInstalacao" Type="Edm.String" Nullable="true" MaxLength="30" sap:creatable="false" sap:updatable="false"
+					sap:label="Local de instalação"/><Property Name="DataRemessa" Type="Edm.DateTime" Nullable="true" Precision="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Data da remessa"/><Property Name="Requisitante" Type="Edm.String" Nullable="true" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:label="Requisitante"/><Property Name="GrpPlanejamento" Type="Edm.String" Nullable="true" MaxLength="3" sap:creatable="false" sap:updatable="false"
+					sap:label="Grupo de planejamento"/><Property Name="DescGrpPlanejamento" Type="Edm.String" Nullable="true" MaxLength="18" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição do Grupo de Planejamento"/><Property Name="NumParceiro" Type="Edm.String" Nullable="true" MaxLength="35" sap:creatable="false" sap:updatable="false"
+					sap:label="Número do parceiro"/><Property Name="Deposito" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:label="Depósito"/><Property Name="CodigoNcm" Type="Edm.String" Nullable="true" MaxLength="16" sap:creatable="false" sap:updatable="false"
+					sap:label="Código NCM"/><Property Name="Contrato" Type="Edm.String" Nullable="true" MaxLength="10" sap:creatable="false" sap:updatable="false" sap:label="Contrato"/><Property Name="LinhaContrato" Type="Edm.Decimal" Nullable="true" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Linha do contrato"/><Property Name="QntSolicitada" Type="Edm.String" Nullable="true" MaxLength="13" sap:creatable="false" sap:updatable="false"
+					sap:label="Quantidade solicitada"/><Property Name="ItemRequisicao" Type="Edm.Decimal" Nullable="true" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Item da requisição"/><Property Name="CodEliminacao" Type="Edm.String" Nullable="true" MaxLength="1" sap:creatable="false" sap:updatable="false"
+					sap:label="Código de eliminação"/><Property Name="Valor" Type="Edm.Single" Nullable="true" sap:creatable="false" sap:updatable="false" sap:label="Valor"/><Property Name="Moeda" Type="Edm.String" Nullable="true" MaxLength="5" sap:creatable="false" sap:updatable="false" sap:label="Moeda"/><Property Name="UnidadePreco" Type="Edm.String" Nullable="true" MaxLength="5" sap:creatable="false" sap:updatable="false"
+					sap:label="Unidade de preço"/><Property Name="TextoItem" Type="Edm.String" Nullable="true" MaxLength="50" sap:creatable="false" sap:updatable="false"
+					sap:label="Texto do item"/><Property Name="MaterialInspecionavel" Type="Edm.String" Nullable="true" MaxLength="1" sap:creatable="false" sap:updatable="false"
+					sap:label="Material Inspecionável"/><Property Name="DataSolicitacao" Type="Edm.DateTime" Nullable="true" Precision="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Data da solicitação"/><Property Name="CentroTrabalhoFiltro" Type="Edm.String" Nullable="true" MaxLength="13" sap:creatable="false" sap:updatable="false"
+					sap:label="Filtro do centro de trabalho"/></EntityType>
+			<EntityType Name="OrdemOperacao" sap:content-version="1">
+				<Key><PropertyRef Name="CodOrdem"/><PropertyRef Name="Operacao"/></Key><Property Name="CodOrdem" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Código da Ordem de manutenção"/><Property Name="Operacao" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Número operação"/><Property Name="SubOperacao" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Suboperação"/><Property Name="ChaveControle" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Chave de controle"/><Property Name="CentroTrabalho" Type="Edm.String" Nullable="true" MaxLength="8" sap:creatable="false" sap:updatable="false"
+					sap:label="Centro de trabalho"/><Property Name="Centro" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:label="Centro"/><Property Name="Descricao" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Descricao"/><Property Name="Trabalho" Type="Edm.Decimal" Nullable="true" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Trabalho"/><Property Name="Unidade" Type="Edm.String" Nullable="true" MaxLength="3" sap:creatable="false" sap:updatable="false" sap:label="Unidade"/><Property Name="NumCapacidade" Type="Edm.Decimal" Nullable="true" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Capacidade necessária"/><Property Name="Duracao" Type="Edm.Decimal" Nullable="true" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Duração normal"/><Property Name="UnidDuracao" Type="Edm.String" Nullable="true" MaxLength="3" sap:creatable="false" sap:updatable="false"
+					sap:label="Unidade da duração normal"/><Property Name="RestricaoInicio" Type="Edm.String" Nullable="true" MaxLength="1" sap:creatable="false" sap:updatable="false"
+					sap:label="Restrição início"/><Property Name="DataHoraRestricaoInicio" Type="Edm.DateTime" Nullable="true" Precision="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Data restrição início"/><Property Name="DataHoraRestricaoFim" Type="Edm.DateTime" Nullable="true" Precision="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Hora restrição fim"/><Property Name="TipoAtividade" Type="Edm.String" Nullable="true" MaxLength="6" sap:creatable="false" sap:updatable="false"
+					sap:label="Tipo de atividade"/><Property Name="CondicaoSistema" Type="Edm.String" Nullable="true" MaxLength="1" sap:creatable="false" sap:updatable="false"
+					sap:label="Condição do sistema"/><Property Name="LocalInstalacao" Type="Edm.String" Nullable="true" MaxLength="30" sap:creatable="false" sap:updatable="false"
+					sap:label="Local de instalação"/><Property Name="Equipamento" Type="Edm.String" Nullable="true" MaxLength="18" sap:creatable="false" sap:updatable="false"
+					sap:label="Equipamento"/><Property Name="RelevanciaReserva" Type="Edm.String" Nullable="true" MaxLength="1" sap:creatable="false" sap:updatable="false"
+					sap:label="Relevância de reserva/"/></EntityType>
+			<EntityType Name="OrdemOrdenacao" sap:content-version="1">
+				<Key><PropertyRef Name="CodOrdem"/></Key><Property Name="CodOrdem" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Código da Ordem de manutenção"/><Property Name="Operacao" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Número operação"/><Property Name="Duracao" Type="Edm.Decimal" Nullable="true" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Duração norma"/><Property Name="Unidade" Type="Edm.String" Nullable="true" MaxLength="3" sap:creatable="false" sap:updatable="false" sap:label="Unidade"/><Property Name="Descricao" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição"/><Property Name="CodOrdemSucessor" Type="Edm.String" Nullable="true" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:label="Código da Ordem"/></EntityType>
+			<EntityType Name="OrdemMap" sap:content-version="1">
+				<Key><PropertyRef Name="CodOrdem"/></Key><Property Name="CodOrdem" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Código da Ordem de manutenção"/><Property Name="Operacao" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Número operação"/><Property Name="MeioAuxiliar" Type="Edm.String" Nullable="true" MaxLength="33" sap:creatable="false" sap:updatable="false"
+					sap:label="Meio auxiliar"/><Property Name="Quantidade" Type="Edm.Decimal" Nullable="true" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Quantidade"/><Property Name="Unidade" Type="Edm.String" Nullable="true" MaxLength="3" sap:creatable="false" sap:updatable="false" sap:label="Unidade"/></EntityType>
+			<EntityType Name="OrdemCompontente" sap:content-version="1">
+				<Key><PropertyRef Name="CodOrdem"/></Key><Property Name="CodOrdem" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false"
+					sap:filterable="false" sap:label="Código da Ordem de manutenção"/><Property Name="Operacao" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Número operação"/><Property Name="Item" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Item do componente"/><Property Name="Material" Type="Edm.String" Nullable="true" MaxLength="18" sap:creatable="false" sap:updatable="false" sap:label="Material"/><Property Name="Descricao" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Descricao"/><Property Name="NumParceiro" Type="Edm.String" Nullable="true" MaxLength="35" sap:creatable="false" sap:updatable="false"
+					sap:label="Número do parceiro"/><Property Name="Fornecedor" Type="Edm.String" Nullable="true" MaxLength="10" sap:creatable="false" sap:updatable="false"
+					sap:label="Fornecedor"/><Property Name="DescFornecedor" Type="Edm.String" Nullable="true" MaxLength="35" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição do fornecedor"/><Property Name="DataNecessidade" Type="Edm.DateTime" Nullable="true" Precision="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Data necessidade"/><Property Name="QtdNecessaria" Type="Edm.Decimal" Nullable="true" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+					sap:label="Quantidade necessária"/><Property Name="Unidade" Type="Edm.String" Nullable="true" MaxLength="3" sap:creatable="false" sap:updatable="false" sap:label="Unidade"/><Property Name="Valor" Type="Edm.Decimal" Nullable="true" Precision="13" Scale="2" sap:creatable="false" sap:updatable="false"
+					sap:label="Valor"/></EntityType>
+			<EntityType Name="FiltroStatusUsuario" sap:content-version="1">
+				<Key><PropertyRef Name="StatusUsuario"/></Key><Property Name="StatusUsuario" Type="Edm.String" Nullable="false" MaxLength="5" sap:creatable="false" sap:updatable="false"
+					sap:label="Status do Usuário"/><Property Name="TxtStatusUsuario" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Status do Usuário"/><Property Name="DescStatusUsuario" Type="Edm.String" Nullable="false" MaxLength="30" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:label="Descrição do Status do Usuário"/></EntityType>
+			<EntityType Name="FiltroStatusSistema" sap:content-version="1">
+				<Key><PropertyRef Name="StatusSistema"/></Key><Property Name="StatusSistema" Type="Edm.Single" Nullable="false" sap:creatable="false" sap:updatable="false" sap:label="Status do Sistema"/><Property Name="TxtStatusSistema" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Status do Sistema"/><Property Name="DescStatusSistema" Type="Edm.String" Nullable="false" MaxLength="30" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:label="Descrição do Status"/></EntityType>
+			<EntityType Name="FiltroTipoOrdem" sap:content-version="1">
+				<Key><PropertyRef Name="TipoOrdem"/></Key><Property Name="TipoOrdem" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:label="Tipo de Ordem"/><Property Name="Denominacao" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false"/></EntityType>
+			<EntityType Name="FiltroTipoAtividade" sap:content-version="1">
+				<Key><PropertyRef Name="TipoAtividade"/></Key><Property Name="TipoAtividade" Type="Edm.String" Nullable="false" MaxLength="3" sap:creatable="false" sap:updatable="false"
+					sap:label="Tipo de atividade de manutenção"/><Property Name="Denominação" Type="Edm.String" Nullable="false" MaxLength="30" sap:creatable="false" sap:updatable="false"
+					sap:label="Denominação do tipo de atividade de manutenção"/></EntityType>
+			<EntityType Name="FiltroGrupoListaTarefas" sap:content-version="1">
+				<Key><PropertyRef Name="PLNNR"/></Key><Property Name="PLNNR" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false"
+					sap:label="Chave do grupo de listas de tarefas"/><Property Name="WERKS" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:label="Centro"/><Property Name="PLNAL" Type="Edm.String" Nullable="true" MaxLength="2" sap:creatable="false" sap:updatable="false"
+					sap:label="Numerador de grupos"/><Property Name="KTEXT" Type="Edm.String" Nullable="true" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:label="Descrição"/></EntityType>
+			<EntityType Name="FiltroTipoRoteiro" sap:content-version="1">
+				<Key><PropertyRef Name="TipoRoteiro"/></Key><Property Name="Descricao" Type="Edm.String" Nullable="false" MaxLength="30" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição"/><Property Name="TipoRoteiro" Type="Edm.String" Nullable="false" MaxLength="1" sap:creatable="false" sap:updatable="false"
+					sap:label="Tipo de Roteiro"/></EntityType>
+			<EntityType Name="Tarefa" sap:content-version="1">
+				<Key><PropertyRef Name="ListaTarefas"/></Key><Property Name="ListaTarefas" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false"
+					sap:label="Lista de Tarefas"/><Property Name="NumeroGrupo" Type="Edm.String" Nullable="false" MaxLength="2" sap:creatable="false" sap:updatable="false"
+					sap:label="Numerador Grupo"/><Property Name="Descricao" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false"
+					sap:label="Descrição"/></EntityType>
+			<Association Name="OrdemManutencaoToOrdemOperacao" sap:content-version="1"><End Type="Z_GW_COCKPIT_OM_SRV.OrdemManutencao" Multiplicity="1" Role="FromRole_OrdemManutencaoToOrdemOperacao"/><End Type="Z_GW_COCKPIT_OM_SRV.OrdemOperacao" Multiplicity="*" Role="ToRole_OrdemManutencaoToOrdemOperacao"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_OrdemManutencaoToOrdemOperacao"><PropertyRef Name="CodOrdem"/></Principal>
+					<Dependent Role="ToRole_OrdemManutencaoToOrdemOperacao"><PropertyRef Name="CodOrdem"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="OrdemManutencaoToOrdemComponente" sap:content-version="1"><End Type="Z_GW_COCKPIT_OM_SRV.OrdemManutencao" Multiplicity="1" Role="FromRole_OrdemManutencaoToOrdemComponente"/><End Type="Z_GW_COCKPIT_OM_SRV.OrdemCompontente" Multiplicity="*" Role="ToRole_OrdemManutencaoToOrdemComponente"/></Association>
+			<Association Name="OrdemManutencaoToOrdemOrdenacao" sap:content-version="1"><End Type="Z_GW_COCKPIT_OM_SRV.OrdemManutencao" Multiplicity="1" Role="FromRole_OrdemManutencaoToOrdemOrdenacao"/><End Type="Z_GW_COCKPIT_OM_SRV.OrdemOrdenacao" Multiplicity="*" Role="ToRole_OrdemManutencaoToOrdemOrdenacao"/></Association>
+			<Association Name="OrdemManutencaoToOrdemMap" sap:content-version="1"><End Type="Z_GW_COCKPIT_OM_SRV.OrdemManutencao" Multiplicity="1" Role="FromRole_OrdemManutencaoToOrdemMap"/><End Type="Z_GW_COCKPIT_OM_SRV.OrdemMap" Multiplicity="*" Role="ToRole_OrdemManutencaoToOrdemMap"/></Association>
+			<EntityContainer Name="Z_GW_COCKPIT_OM_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx"><EntitySet Name="NotaManutencaoSet" EntityType="Z_GW_COCKPIT_OM_SRV.NotaManutencao" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false"/><EntitySet Name="OrdemManutencaoSet" EntityType="Z_GW_COCKPIT_OM_SRV.OrdemManutencao" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="ReservaSet" EntityType="Z_GW_COCKPIT_OM_SRV.Reserva" sap:content-version="1" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroCentroLocalizacaoSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroCentroLocalizacao" sap:content-version="1"
+				sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroCentroTrabalhoSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroCentroTrabalho" sap:content-version="1"
+				sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroGrpPlanejamentoSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroGrpPlanejamento" sap:content-version="1"
+				sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroRevisaoSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroRevisao" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroLocalInstalacaoSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroLocalInstalacao" sap:content-version="1"
+				sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroMaterialSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroMaterial" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroOrdemManutencaoSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroOrdemManutencao" sap:content-version="1"
+				sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroPontoDescargaSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroPontoDescarga" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroRecebedorSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroRecebedor" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroRequisitanteSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroRequisitante" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroReservaSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroReserva" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroStatusSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroStatus" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroStatusQtdSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroStatusQtd" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroRequsicaoCompraSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroRequisicaoCompra" sap:content-version="1"
+				sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroPedidoCompraSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroPedidoCompra" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroCentroSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroCentro" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroPartNumberSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroPartNumber" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroFornecedorSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroFornecedor" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroContratoSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroContrato" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="RequisicaoSet" EntityType="Z_GW_COCKPIT_OM_SRV.Requisicao" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="OrdemOperacaoSet" EntityType="Z_GW_COCKPIT_OM_SRV.OrdemOperacao" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="OrdemOrdenacaoSet" EntityType="Z_GW_COCKPIT_OM_SRV.OrdemOrdenacao" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="OrdemMapSet" EntityType="Z_GW_COCKPIT_OM_SRV.OrdemMap" sap:content-version="1" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="OrdemCompontenteSet" EntityType="Z_GW_COCKPIT_OM_SRV.OrdemCompontente" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroStatusUsuarioSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroStatusUsuario" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroStatusSistemaSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroStatusSistema" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroTipoOrdemSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroTipoOrdem" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroTipoAtividadeSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroTipoAtividade" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroGruipoListaTarefasSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroGrupoListaTarefas" sap:content-version="1"
+				sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="FiltroTipoRoteiroSet" EntityType="Z_GW_COCKPIT_OM_SRV.FiltroTipoRoteiro" sap:content-version="1" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false"/><EntitySet Name="TarefaSet" EntityType="Z_GW_COCKPIT_OM_SRV.Tarefa" sap:content-version="1" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false"/>
+				<AssociationSet Name="OrdemManutencaoToOrdemOperacao" Association="Z_GW_COCKPIT_OM_SRV.OrdemManutencaoToOrdemOperacao" deletable="false"
+					creatable="false" updatable="false"><End EntitySet="OrdemManutencaoSet" Role="FromRole_OrdemManutencaoToOrdemOperacao"/><End EntitySet="OrdemOperacaoSet" Role="ToRole_OrdemManutencaoToOrdemOperacao"/></AssociationSet>
+				<AssociationSet Name="OrdemManutencaoToOrdemComponente" Association="Z_GW_COCKPIT_OM_SRV.OrdemManutencaoToOrdemComponente" deletable="false"
+					creatable="false" updatable="false"><End EntitySet="OrdemManutencaoSet" Role="FromRole_OrdemManutencaoToOrdemComponente"/><End EntitySet="OrdemCompontenteSet" Role="ToRole_OrdemManutencaoToOrdemComponente"/></AssociationSet>
+				<AssociationSet Name="OrdemManutencaoToOrdemOrdenacao" Association="Z_GW_COCKPIT_OM_SRV.OrdemManutencaoToOrdemOrdenacao" deletable="false"
+					creatable="false" updatable="false"><End EntitySet="OrdemManutencaoSet" Role="FromRole_OrdemManutencaoToOrdemOrdenacao"/><End EntitySet="OrdemOrdenacaoSet" Role="ToRole_OrdemManutencaoToOrdemOrdenacao"/></AssociationSet>
+				<AssociationSet Name="OrdemManutencaoToOrdemMap_AssocSet" Association="Z_GW_COCKPIT_OM_SRV.OrdemManutencaoToOrdemMap" deletable="false"
+					creatable="false" updatable="false"><End EntitySet="OrdemManutencaoSet" Role="FromRole_OrdemManutencaoToOrdemMap"/><End EntitySet="OrdemMapSet" Role="ToRole_OrdemManutencaoToOrdemMap"/></AssociationSet>
+				<FunctionImport Name="AceitarNota" ReturnType="Collection(Z_GW_COCKPIT_OM_SRV.NotaManutencao)" EntitySet="NotaManutencaoSet"
+					m:HttpMethod="POST"><Parameter Name="CodNota" Type="Edm.String" Mode="In" MaxLength="12"/><Parameter Name="DescDetalhadaNota" Type="Edm.String" Mode="In" MaxLength="40"/></FunctionImport>
+				<FunctionImport Name="RejeitarNota" ReturnType="Collection(Z_GW_COCKPIT_OM_SRV.NotaManutencao)" EntitySet="NotaManutencaoSet"
+					m:HttpMethod="POST"><Parameter Name="CodNota" Type="Edm.String" Mode="In" MaxLength="12"/><Parameter Name="DescDetalhadaNota" Type="Edm.String" Mode="In" MaxLength="40"/></FunctionImport>
+			</EntityContainer><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="self"
+				href="https://gwaas-k5b2bdeef.ca1.hana.ondemand.com:443/odata/SAP/Z_GW_COCKPIT_OM_SRV/$metadata"/><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="latest-version"
+				href="https://gwaas-k5b2bdeef.ca1.hana.ondemand.com:443/odata/SAP/Z_GW_COCKPIT_OM_SRV/$metadata"/></Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

@@ -1,0 +1,168 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:form="sap.ui.layout.form">
+	<ResponsivePopover showHeader="true" contentWidth="700px" placement="Left" title="{i18n>titleReqCamposAdicionais}"
+		ariaLabelledBy="master-title">
+		<!--	<footer>
+			<OverflowToolbar>
+				<ToolbarSpacer/>
+				<Button
+					id="ok"
+					text="Confirmar"
+					press="handleConfirmPress" />
+			</OverflowToolbar>
+		</footer>-->
+		<IconTabBar showOverflowSelectList="true" expanded="true" id="idIconTabBar" class="sapUiResponsiveContentPadding">
+			<items>
+				<IconTabFilter text="{i18n>iconTabTextDadosOrdens}" key="1">
+					<HBox wrap="Wrap">
+						
+						<!--Início - Gabriel Aquino - C0621885 - 19/04/2023 - Marcar Todos em campos adicionais.-->
+						<CheckBox class="configCheckField" wrapping="true" name="MarcarTudo" tooltip="{18n>tooltipMarcarTudo}" text="{i18n>textMarcarTudo}" 
+							select="onSelectAll"/>
+						<!--Fim - Gabriel Aquino - C0621885 - 19/04/2023 - Marcar Todos em campos adicionais.-->
+						
+						<CheckBox class="configCheckField" wrapping="true" name="CentroPlanejamento" tooltip="{i18n>lblCentroPlanejamento}"
+							text="{i18n>lblCentroPlanejamento}" selected="{oColModel>/ReqVisibleColumns/VisibleCentroPlanejamento}"/>
+						<CheckBox class="configCheckField" wrapping="true" name="CentroTrb" tooltip="{i18n>lblCentroTrb}" text="{i18n>lblCentroTrb}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleCentroTrb}"/>
+						<CheckBox class="configCheckField" wrapping="true" name="CentroCentroTrab" text="{i18n>lblCentroCentroTrab}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleCentroCentroTrab}"/>
+						<CheckBox class="configCheckField" wrapping="true" name="CodLocalInstalacao" tooltip="{i18n>lblCodLocalInstalacao}"
+							text="{i18n>lblCodLocalInstalacao}" selected="{oColModel>/ReqVisibleColumns/VisibleCodLocalInstalacao}"/>
+						<CheckBox class="configCheckField" wrapping="true" name="LocalInstalacao" tooltip="{i18n>lblLocalInstalacao}"
+							text="{i18n>lblLocalInstalacao}" selected="{oColModel>/ReqVisibleColumns/VisibleLocalInstalacao}"/>
+						<CheckBox class="configCheckField" wrapping="true" name="TipoOrdem" tooltip="{i18n>lblTipoOrdem}" text="{i18n>lblTipoOrdem}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleTipoOrdem}"/>
+						<CheckBox class="configCheckField" wrapping="true" name="CentroCusto" tooltip="{i18n>lblCentroCusto}" text="{i18n>lblCentroCusto}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleCentroCusto}"/>
+						<!--Início - Gabriel Aquino - C0621885 - 31/01/2023 - Inclusão do campo Descr. Centro Custo-->
+						<CheckBox class="configCheckField" wrapping="true" name="DescricaoCentroCusto" tooltip="{i18n>lblDescCentroCusto}"
+							text="{i18n>lblDescCentroCusto}" selected="{oColModel>/ReqVisibleColumns/VisibleDescCentroCusto}"/>
+						<!--Fim - Gabriel Aquino - C0621885 - 31/01/2023 - Inclusão do campo Descr. Centro Custo-->
+						<CheckBox class="configCheckField" wrapping="true" name="ContaRazao" tooltip="{i18n>lblContaRazao}" text="{i18n>lblContaRazao}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleContaRazao}"/>
+						<!--Início - Gabriel Aquino - C0621885 - 31/01/2023 - Inclusão do campo Descr. Conta Razão-->
+						<CheckBox class="configCheckField" wrapping="true" name="TextoDasContasDoRazao" tooltip="{i18n>TextoDasContasDoRazao}"
+							text="{i18n>TextoDasContasDoRazao}" selected="{oColModel>/ReqVisibleColumns/VisibleDescContaRazao}"/>
+						<!--Fim - Gabriel Aquino - C0621885 - 31/01/2023 - Inclusão do campo Descr. Conta Razão-->
+						<CheckBox class="configCheckField" name="CodEqpto" tooltip="{i18n>lblCodEqpto}" text="{i18n>lblCodEqpto}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleCodEqpto}"/>
+						<CheckBox class="configCheckField" wrapping="true" name="AtivoCritico" tooltip="{i18n>lblAtivoCritico}" text="{i18n>lblAtivoCritico}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleAtivoCritico}"/>
+						<CheckBox class="configCheckField" wrapping="true" name="Equipamento" tooltip="{i18n>lblEquipamento}" text="{i18n>lblEquipamento}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleEquipamento}"/>
+						<CheckBox class="configCheckField" wrapping="true" name="AvaliacaoCMA" tooltip="{i18n>lblAvaliacaoCMA}" text="{i18n>lblAvaliacaoCMA}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleAvaliacaoCMA}"/>
+						<CheckBox class="configCheckField" wrapping="true" name="GrpPlanejamento" tooltip="{i18n>lblGrpPlanejamento}"
+							text="{i18n>lblGrpPlanejamento}" selected="{oColModel>/ReqVisibleColumns/VisibleGrpPlanejamento}"/>
+						<CheckBox class="configCheckField" wrapping="true" name="DescGrpPlanejamento" tooltip="{i18n>lblDescGrpPlanejamento}"
+							text="{i18n>lblDescGrpPlanejamento}" selected="{oColModel>/ReqVisibleColumns/VisibleDescGrpPlanejamento}"/>
+						<CheckBox class="configCheckField" name="DIRECT_EXEC_PM_0001"  tooltip="{i18n>lblDiretoriaExecutiva}" text="{i18n>lblDiretoriaExecutiva}" selected="{oColModel>/ReqVisibleColumns/VisibleDirectExecPM001}"/>
+						<CheckBox class="configCheckField" name="DIRECTORIA_PM_0001"  tooltip="{i18n>lblDiretoria}" text="{i18n>lblDiretoria}" selected="{oColModel>/ReqVisibleColumns/VisibleDirectPM001}"/>
+						<CheckBox class="configCheckField" name="GRCIA_AREA_PM_0001"  tooltip="{i18n>lblGerenciaArea}" text="{i18n>lblGerenciaArea}" selected="{oColModel>/ReqVisibleColumns/VisibleGerenciaAreaPM001}"/>	
+						<CheckBox class="configCheckField" name="SUPERV_RESPONSAVEL_PM_0001"  tooltip="{i18n>lblSupervisao}" text="{i18n>lblSupervisao}" selected="{oColModel>/ReqVisibleColumns/VisibleSupervResponsavelPM001}"/>
+						<CheckBox class="configCheckField" name="GRCIA_GRAL_PM_0001"  tooltip="{i18n>lblGerenciaGeral}" text="{i18n>lblGerenciaGeral}" selected="{oColModel>/ReqVisibleColumns/VisibleGerenciaGeralPM001}"/>
+											
+						<!--Início - Gabriel Aquino - C0621885 - 20/05/2022 - Inclusão do campo Revisão.-->
+						<CheckBox class="configCheckField" name="Revisao" tooltip="{i18n>lblRevisao}" text="{i18n>lblRevisao}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleRevisao}"/>
+						<!--Fim - Gabriel Aquino - C0621885 - 20/05/2022 - Inclusão do campo Revisão.-->
+						
+						<!--Início - Gabriel Aquino - C0621885 - 01/12/2022 - Disponibilizando Status da Ordem na lista.-->
+						<CheckBox class="configCheckField" name="StatusUsuario"  tooltip="{i18n>lblStatusUsuario}" text="{i18n>lblStatusUsuario}" selected="{oColModel>/VisibleColumns/VisibleStatusUsuario}"/>
+						<CheckBox class="configCheckField" name="StatusUsuario"  tooltip="{i18n>lblStatusSistema}" text="{i18n>lblStatusSistema}" selected="{oColModel>/VisibleColumns/VisibleStatusSistema}"/>
+						<!--Fim - Gabriel Aquino - C0621885 - 01/12/2022 - Disponibilizando Status da Ordem na lista.-->
+					
+						<!--Início - Gabriel Aquino - C0621885 - 12/04/2023 -  Adicionando campo NFeGRC.-->
+						<CheckBox class="configCheckField" name="NFeGRC"  tooltip="{i18n>lblNfe}" text="{i18n>lblNfe}" selected="{oColModel>/ReqVisibleColumns/VisibleNFeGRCReq}"/>
+						<!--Fim - Gabriel Aquino - C0621885 - 12/04/2023 -  Adicionando campo NFeGRC.-->
+					</HBox>
+				</IconTabFilter>
+				
+				<IconTabFilter text="{i18n>iconTabTextDadosMaterial}" key="2">
+					<HBox wrap="Wrap">
+						
+						<!--Início - Gabriel Aquino - C0621885 - 19/04/2023 - Marcar Todos em campos adicionais.-->
+						<CheckBox class="configCheckField" wrapping="true" name="MarcarTudo" tooltip="{18n>tooltipMarcarTudo}" text="{i18n>textMarcarTudo}" 
+							select="onSelectAll"/>
+						<!--Fim - Gabriel Aquino - C0621885 - 19/04/2023 - Marcar Todos em campos adicionais.-->
+						
+						<CheckBox class="configCheckField" name="Centro" tooltip="{i18n>lblCentro}" text="{i18n>lblCentro}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleCentro}"/>
+						<CheckBox class="configCheckField" name="Deposito" tooltip="{i18n>lblDeposito}" text="{i18n>lblDeposito}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleDeposito}"/>
+						<CheckBox class="configCheckField" name="Recebedor" tooltip="{i18n>lblRecebedor}" text="{i18n>lblRecebedor}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleRecebedor}"/>
+						<CheckBox class="configCheckField" name="PontoDescarga" tooltip="{i18n>lblPontoDescarga}" text="{i18n>lblPontoDescarga}"
+							selected="{oColModel>/ReqVisibleColumns/VisiblePontoDescarga}"/>
+						<CheckBox class="configCheckField" name="Relevancia" tooltip="{i18n>lblRelevancia}" text="{i18n>lblRelevancia}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleRelevancia}"/>
+						<CheckBox class="configCheckField" name="Requisitante" tooltip="{i18n>lblRequisitante}" text="{i18n>lblRequisitante}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleRequisitante}"/>
+						<CheckBox class="configCheckField" name="CodigoNcm" tooltip="{i18n>lblCodigoNcm}" text="{i18n>lblCodigoNcm}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleCodNcm}"/>
+						<CheckBox class="configCheckField" name="PrazoEntregaDias" tooltip="{i18n>lblPrazoEntregaDias}" text="{i18n>lblPrazoEntregaDias}"
+							selected="{oColModel>/ReqVisibleColumns/VisiblePrazoEntregaDias}"/>
+						<CheckBox class="configCheckField" name="ContratoLinha" tooltip="{i18n>lblContratoLinha}" text="{i18n>lblContratoLinha}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleContratoLinha}"/>
+						<CheckBox class="configCheckField" name="PercDistribuicao" tooltip="{i18n>lblPercDistrib}" text="{i18n>lblPercDistrib}"
+							selected="{oColModel>/ReqVisibleColumns/VisiblePercDistribuicao}"/>
+						<CheckBox class="configCheckField" name="DiasIntervaloRemessa" tooltip="{i18n>lblDiasIntervaloRemessa}"
+							text="{i18n>lblDiasIntervaloRemessa}" selected="{oColModel>/ReqVisibleColumns/VisibleDiasIntervalo}"/>
+						<CheckBox class="configCheckField" name="ChegadaMatAposVenc" tooltip="{i18n>lblChegadaMatAposVenc}" text="{i18n>lblChegadaMatAposVenc}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleChegadaMatAposVenc}"/>
+						<!--<CheckBox class="configCheckField" name="FollowUPcomFornecedor" tooltip="{i18n>lblFollowUpForn}" text="{i18n>lblFollowUpForn}" selected="{oColModel>/ReqVisibleColumns/VisibleFollowUPcomFornecedor}"/>-->
+						<CheckBox class="configCheckField" name="ComRegistroFinal" tooltip="{i18n>lblComRegistroFinal}" text="{i18n>lblComRegistroFinal}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleComRegistroFinal}"/>
+						<CheckBox class="configCheckField" name="NumASN" tooltip="{i18n>lblAsn}" text="{i18n>lblAsn}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleNumASN}"/>
+						<CheckBox class="configCheckField" name="NumCTe" tooltip="{i18n>lblCteConhecTranspEletr}" text="{i18n>lblCteConhecTranspEletr}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleNumCTe}"/>
+						<CheckBox class="configCheckField" name="Passaporte" tooltip="{i18n>lblPassaporte}" text="{i18n>lblPassaporte}"
+							selected="{oColModel>/ReqVisibleColumns/VisiblePassaporte}"/>
+						<CheckBox class="configCheckField" name="DataUltModifReq" tooltip="{i18n>lblDataUltModifReq}" text="{i18n>lblDataUltModifReq}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleDataUltModifReq}"/>
+						<CheckBox class="configCheckField" name="DataCriacaoASN" tooltip="{i18n>lblDataCriacaoAsn}" text="{i18n>lblDataCriacaoAsn}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleDataCriacaoASN}"/>
+						<CheckBox class="configCheckField" name="DataAceiteASN" tooltip="{i18n>lblDataAceiteASN}" text="{i18n>lblDataAceiteASN}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleDataAceiteASN}"/>
+						<CheckBox class="configCheckField" name="DataRejeicaoASN" tooltip="{i18n>lblDataRejeicaoASN}" text="{i18n>lblDataRejeicaoASN}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleDataRejeicaoASN}"/>
+						<CheckBox class="configCheckField" name="DataCancASN" tooltip="{i18n>lblDataCancASN}" text="{i18n>lblDataCancASN}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleDataCancASN}"/>
+						<CheckBox class="configCheckField" name="DataCriacaoPassaporte" tooltip="{i18n>lblDataCriacaoPassaporte}"
+							text="{i18n>lblDataCriacaoPassaporte}" selected="{oColModel>/ReqVisibleColumns/VisibleDataCriacaoPassaporte}"/>
+						<CheckBox class="configCheckField" name="DataLibPostoAvanc" tooltip="{i18n>lblDataLibPostoAvanc}" text="{i18n>lblDataLibPostoAvanc}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleDataLibPostoAvanc}"/>
+						<CheckBox class="configCheckField" name="DataRejeicaoReq" tooltip="{i18n>lblDataRejeicaoReq}" text="{i18n>lblDataRejeicaoReq}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleDataRejeicaoReq}"/>
+						<CheckBox class="configCheckField" name="CodRejeicaoReq" tooltip="{i18n>lblCodRejeicaoReq}" text="{i18n>lblCodRejeicaoReq}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleCodRejeicaoReq}"/>
+						<CheckBox class="configCheckField" name="MotivoRejeicaoReq" tooltip="{i18n>lblMotivoRejeicaoReq}" text="{i18n>lblMotivoRejeicaoReq}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleMotivoRejeicaoReq}"/>
+						<!--Início - Gabriel Aquino - C0621885 - 31/03/2022 - Backlog 532184-->
+						<CheckBox class="configCheckField" name="TextoItemLinha1" tooltip="{i18n>lblTextoItemLinha1}" text="{i18n>lblTextoItemLinha1}"
+							selected="{oColModel>/ReqVisibleColumns/VisibleTextoItemLinha1}"/>
+						<!--Fim - Gabriel Aquino - C0621885 - 31/03/2022 - Backlog 532184-->
+						
+						<!--Início - Gabriel Aquino - C0621885 - 05/10/2023 - Adicionando PartNumber em campos adicionais.-->
+						<CheckBox class="configCheckField" name="PartNumber" tooltip="{i18n>lblPartNumber}" text="{i18n>lblPartNumber}"
+							selected="{oColModel>/ReqVisibleColumns/VisiblePartNumber}"/>
+						<!--Fim - Gabriel Aquino - C0621885 - 05/10/2023 - Adicionando PartNumber em campos adicionais.-->	
+						
+						<!--<CheckBox class="configCheckField" name="CategoriaItem"  tooltip="{i18n>lblCategoriaItem}" text="{i18n>lblCategoriaItem}" selected="{oColModel>/ReqVisibleColumns/VisibleCategoriaItem}"/>
+						<CheckBox class="configCheckField" name="CtgAvaliacao"  tooltip="{i18n>lblCtgAvaliacao}" text="{i18n>lblCtgAvaliacao}" selected="{oColModel>/ReqVisibleColumns/VisibleCtgAvaliacao}"/>
+						<CheckBox class="configCheckField" name="StatusMaterial" tooltip="{i18n>lblStatusMaterial}" text="{i18n>lblStatusMaterial}" selected="{oColModel>/ReqVisibleColumns/VisibleStatusMaterial}"/>
+						<CheckBox class="configCheckField" name="CodigoABC"  tooltip="{i18n>lblCodigoABC}" text="{i18n>lblCodigoABC}" selected="{oColModel>/ReqVisibleColumns/VisibleCodigoABC}"/>
+						<CheckBox class="configCheckField" name="TipoMRP"   tooltip="{i18n>lblTipoMRP}" text="{i18n>lblTipoMRP}" selected="{oColModel>/ReqVisibleColumns/VisibleTipoMRP}"/>
+						<CheckBox class="configCheckField" name="PontoReabastec" tooltip="{i18n>lblPontoReabastec}" text="{i18n>lblPontoReabastec}" selected="{oColModel>/ReqVisibleColumns/VisiblePontoReabastec}"/>
+						<CheckBox class="configCheckField" name="EstoqueSegur" tooltip="{i18n>lblEstoqueSegur}" text="{i18n>lblEstoqueSegur}" selected="{oColModel>/ReqVisibleColumns/VisibleEstoqueSegur}"/>
+						<CheckBox class="configCheckField" name="EstoqueMaximo"  tooltip="{i18n>lblEstoqueMaximo}" text="{i18n>lblEstoqueMaximo}" selected="{oColModel>/ReqVisibleColumns/VisibleEstoqueMaximo}"/>
+						<CheckBox class="configCheckField" name="PrazoEntregaPrev"  tooltip="{i18n>lblPrazoEntregaPrev}" text="{i18n>lblPrazoEntregaPrev}" selected="{oColModel>/ReqVisibleColumns/VisiblePrazoEntregaPrev}"/>
+						<CheckBox class="configCheckField" name="PedidoAutomatico" tooltip="{i18n>lblPedidoAutomatico}" text="{i18n>lblPedidoAutomatico}" selected="{oColModel>/ReqVisibleColumns/VisiblePedidoAutomatico}"/>
+					-->
+					</HBox>
+				</IconTabFilter>
+			</items>
+		</IconTabBar>
+	</ResponsivePopover>
+</core:FragmentDefinition>

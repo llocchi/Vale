@@ -1,0 +1,78 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:f="sap.ui.layout.form" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core">
+	<Dialog id="ordinationDialog" title="{i18n>titleInserirOrdenacao}">
+		<VBox class="sapUiSmallMargin">
+			<f:Form id="FormOrdination" editable="true">
+				<f:layout>
+					<f:ColumnLayout columnsM="1" columnsL="1" columnsXL="1"/>
+				</f:layout>
+				<f:formContainers>
+					<f:FormContainer>
+						<f:formElements>
+							<f:FormElement label="{i18n>labelOperacao}">
+								<f:fields>
+									<Select
+										id="Operacao"
+										forceSelection="false"
+										change="onChangeOperacaoMap"
+										selectedKey="{oModelValueHelp>/ordination/Operacao}"
+										items="{
+											path: 'jModelOrderMaintenanceCreated>/OrdemManutencaoToOrdemOperacao', filters : [{ path : 'SubOperacao', operator : 'EQ', value1 : '' }]
+										}">
+										<core:Item key="{jModelOrderMaintenanceCreated>Operacao}" text="{jModelOrderMaintenanceCreated>Operacao} - {jModelOrderMaintenanceCreated>Descricao}" />
+									</Select>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelTipoOrdenacao}">
+								<f:fields>
+									<Select
+										id="TipoOrdenacao"
+										forceSelection="true"
+										selectedKey="{oModelValueHelp>/ordination/TipoOrdenacao}"
+										items="{
+											path: 'oModelCockpitOM>/FiltroTipoOrdenacaoSet'
+										}">
+										<core:Item key="{oModelCockpitOM>TipoOrdenacao}" text="{oModelCockpitOM>TipoOrdenacao} - {oModelCockpitOM>Descricao}" />
+									</Select>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelOperacaoPredec}">
+								<f:fields>
+									<Input id="OperacaoPredecessora" value="{oModelValueHelp>/ordination/OperacaoPredecessora}" change="populateOperationDescriptionOrdination" valueState="{/operacaoInputOperacaoState}" type="Text"/>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelOrdem}">
+								<f:fields>
+									<Input id="OrdemPredecessora" change="populateOperationDescriptionOrdination" value="{oModelValueHelp>/ordination/OrdemPredecessora}" type="Text" showSuggestion="false" showValueHelp="true"
+										valueHelpRequest="handleValueHelp($event, 'OrderMaintenanceValueHelp')" />
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelDescricao}">
+								<f:fields>
+									<Input id="Descricao" value="{oModelValueHelp>/ordination/Descricao}"/>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelDuracao}">
+								<f:fields>
+									<Input type="Number" id="Duracao" value="{oModelValueHelp>/ordination/Duracao}" placeholder="Duração"/>
+									<Select id="UnidDuracao" selectedKey="{oModelValueHelp>/ordination/Unidade}">
+										<items>
+											<core:Item text="" key=""/>
+											<core:Item text="{i18n>textHoras}" key="H"/>
+											<core:Item text="{i18n>textMinutos}" key="M"/>
+											<core:Item text="{i18n>textSegundo}" key="S"/>
+										</items>
+									</Select>
+								</f:fields>
+							</f:FormElement>
+						</f:formElements>
+					</f:FormContainer>
+				</f:formContainers>
+			</f:Form>
+		</VBox>
+		<buttons>
+			<Button text="{i18n>textInserirContinuar}" press=".insertContinueOrdination"/>
+			<Button text="{i18n>textInserir}" press=".insertOrdination"/>
+			<Button text="{i18n>textCancelar}" press=".closeDialog"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

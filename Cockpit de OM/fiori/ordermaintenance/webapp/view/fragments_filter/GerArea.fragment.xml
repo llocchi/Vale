@@ -1,0 +1,16 @@
+<core:FragmentDefinition xmlns="sap.ui.comp.valuehelpdialog" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<ValueHelpDialog title="{i18n>ttlGerArea}"  supportRanges="false" ok=".onDialogOkPress" cancel=".onDialogCancelPress" key="GerArea"
+		descriptionKey="GerArea">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search="onFilterBarSearch">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="GerArea" label="{i18n>ttlGerArea}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="GerAreaFiltro"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

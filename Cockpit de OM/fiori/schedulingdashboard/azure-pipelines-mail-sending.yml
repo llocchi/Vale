@@ -1,0 +1,20 @@
+trigger:
+  - main
+
+pool: APPS_SOX
+
+variables:
+- group: mail-variables
+
+resources:
+ repositories:
+   - repository: templates
+     type: git
+     name: Templates/Templates
+     ref: refs/tags/v2.1
+
+jobs:
+  - template: /others/templates-mailsending.yml@templates
+    parameters:
+      createTag: false
+      mailRecipients: $(mailRecipients)

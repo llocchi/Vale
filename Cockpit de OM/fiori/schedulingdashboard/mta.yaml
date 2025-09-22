@@ -1,0 +1,14 @@
+ID: schedulingdashboard
+version: 1.0.46
+_schema-version: '3.1'
+parameters:
+  hcp-deployer-version: 1.1.0
+modules:
+- name: schedulingdashboard
+  type: com.sap.hcp.html5
+  path: dist
+  build-parameters:
+    builder: zip
+  parameters:
+    name: schedulingdashboard
+    version: 1.0.46

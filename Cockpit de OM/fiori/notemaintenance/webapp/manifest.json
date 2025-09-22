@@ -1,0 +1,324 @@
+{
+	"_version": "1.12.0",
+	"sap.app": {
+		"id": "NoteMaintenance.OM-Cockpit-NoteMaintenance",
+		"type": "application",
+		"i18n": "i18n/i18n.properties",
+		"applicationVersion": {
+			"version": "1.0.0"
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"sourceTemplate": {
+			"id": "servicecatalog.connectivityComponentForManifest",
+			"version": "0.0.0"
+		},
+		"dataSources": {
+			"fieldMap": {
+				"uri": "model/filterFieldMap.json",
+				"type": "JSON"
+			},
+			"columnsModel": {
+				"uri": "model/columnsModel.json",
+				"type": "JSON"
+			},
+			"checklistModel": {
+				"uri": "model/checklist.json",
+				"type": "JSON"
+			},
+			"COCKPITOM_SCPHANA": {
+				"uri": "/COCKPITOM_SCPHANA/vaees/cockpitOM/services/cockpitOM.xsodata/",
+				"type": "OData",
+				"settings": {
+					"localUri": "localService/COCKPITOM_SCPHANA/metadata.xml",
+					"annotations": []
+				}
+			},
+			"COCKPITOM_BWHANA": {
+				"uri": "/HIW_PRD/E/COCKPITOM/XS_APP/ZBPODATAPMCOCKPITOM.xsodata/",
+				"type": "OData",
+				"settings": {
+					"localUri": "localService/COCKPITOM_BWHANA/metadata.xml"
+				}
+			},
+			"Z_GW_COCKPIT_OM_SRV": {
+				"uri": "/SAP_Gateway/odata/SAP/Z_GW_COCKPIT_OM_SRV/",
+				"type": "OData",
+				"settings": {
+					"localUri": "localService/Z_GW_COCKPIT_OM_SRV/metadata.xml"
+				}
+			}
+		},
+		"crossNavigation": {
+			"inbounds": {
+				"intent1": {
+					"signature": {
+						"parameters": {},
+						"additionalParameters": "allowed"
+					},
+					"semanticObject": "NoteList",
+					"action": "Display"
+				}
+			}
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"icons": {
+			"icon": "",
+			"favIcon": "",
+			"phone": "",
+			"phone@2": "",
+			"tablet": "",
+			"tablet@2": ""
+		},
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"flexEnabled": false,
+		"services": {
+			"ShellUIService": {
+				"factoryName": "sap.ushell.ui5service.ShellUIService"
+			}
+		},
+		"rootView": {
+			"viewName": "NoteMaintenance.OM-Cockpit-NoteMaintenance.view.App",
+			"type": "XML",
+			"async": true,
+			"id": "App"
+		},
+		"dependencies": {
+			"minUI5Version": "1.56.9",
+			"libs": {
+				"sap.f": {},
+				"sap.m": {},
+				"sap.ui.core": {},
+				"sap.ui.layout": {},
+				"sap.ushell": {},
+				"sap.uxap": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "NoteMaintenance.OM-Cockpit-NoteMaintenance.i18n.i18n"
+				}
+			},
+			"oColModel": {
+				"type": "sap.ui.model.json.JSONModel",
+				"dataSource": "columnsModel"
+			},
+			"checklistModel": {
+				"type": "sap.ui.model.json.JSONModel",
+				"dataSource": "checklistModel"
+			},
+			"oFieldMapModel": {
+				"type": "sap.ui.model.json.JSONModel",
+				"dataSource": "fieldMap"
+			},
+			"jModelNoteMaintenanceOfCreating": {
+				"type": "sap.ui.model.json.JSONModel"
+			},
+			"jModelOrderMaintenanceCreated": {
+				"type": "sap.ui.model.json.JSONModel"
+			},
+			"oModelCockpitOM_SCPHANA": {
+				"dataSource": "COCKPITOM_SCPHANA",
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"preload": true,
+				"settings": {
+					"defaultBindingMode": "TwoWay",
+					"defaultCountMode": "Inline",
+					"refreshAfterChange": false,
+					"useBatch": false
+				}
+			},
+			"oModelCockpitOM_BWHANA": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"settings": {
+					"defaultOperationMode": "Server",
+					"defaultBindingMode": "OneWay",
+					"defaultCountMode": "None",
+					"useBatch": false
+				},
+				"dataSource": "COCKPITOM_BWHANA",
+				"preload": false
+			},
+			"oModelCockpitOM": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"settings": {
+					"defaultOperationMode": "Server",
+					"defaultBindingMode": "OneWay",
+					"defaultCountMode": "None",
+					"useBatch": false
+				},
+				"dataSource": "Z_GW_COCKPIT_OM_SRV",
+				"preload": true
+			}
+		},
+		"resources": {
+			"css": [
+				{
+					"uri": "css/style.css"
+				}
+			]
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.f.routing.Router",
+				"viewType": "XML",
+				"viewPath": "NoteMaintenance.OM-Cockpit-NoteMaintenance.view",
+				"controlId": "flexibleColumnLayout",
+				"transition": "slide",
+				"async": true
+			},
+			"routes": [
+				{
+					"pattern": ":layout:",
+					"name": "RouteListNoteMaintenance",
+					"target": [
+						"TargetListNoteMaintenance",
+						"TargetDetailNoteMaintenance"
+					]
+				},
+				{
+					"pattern": "RouteDetailNoteMaintenance/{noteMaintenance}/{layout}",
+					"name": "RouteDetailNoteMaintenance",
+					"target": [
+						"TargetListNoteMaintenance",
+						"TargetDetailNoteMaintenance"
+					]
+				},
+				{
+					"pattern": "RouteDetailNoteMaintenanceFillOrderDetail/{noteMaintenance}/{layout}",
+					"name": "RouteDetailNoteMaintenanceFillOrderDetail",
+					"target": [
+						"TargetListNoteMaintenance",
+						"TargetDetailNoteMaintenance"
+					]
+				},
+				{
+					"pattern": "RouteTeste/{noteMaintenance}/{layout}",
+					"name": "RouteTeste",
+					"target": [
+						"TargetListNoteMaintenance",
+						"TargetDetailNoteMaintenance",
+						"TargetFillOrderDetail"
+					]
+				},
+				{
+					"pattern": "RouteOrderList/{noteMaintenance}/{layout}",
+					"name": "RouteOrderList",
+					"target": [
+						"TargetListNoteMaintenance",
+						"TargetDetailNoteMaintenance",
+						"TargetOrderList"
+					]
+				},
+				{
+					"pattern": "RouteOrderDetail/{orderMaintenance}/{noteMaintenance}/{layout}",
+					"name": "RouteOrderDetail",
+					"target": [
+						"TargetOrderList",
+						"TargetOrderDetail"
+					]
+				},
+				{
+					"pattern": "RouteOrderDetailDetailView/{orderMaintenance}/{noteMaintenance}/{layout}",
+					"name": "RouteOrderDetailDetailView",
+					"target": [
+						"TargetListNoteMaintenance",
+						"TargetDetailNoteMaintenance",
+						"TargetOrderDetail"
+					]
+				},
+				{
+					"pattern": "RouteCreateOrder/{note}/{layout}",
+					"name": "RouteCreateOrder",
+					"target": [
+						"TargetListNoteMaintenance",
+						"TargetDetailNoteMaintenance",
+						"TargetCreateOrder"
+					]
+				},
+				{
+					"pattern": "RouteFillOrderDetail/{newOrder}/{order}/{task}/{expand}/{layout}",
+					"name": "RouteFillOrderDetail",
+					"target": [
+						"TargetListNoteMaintenance",
+						"TargetDetailNoteMaintenance",
+						"TargetCreateOrder",
+						"TargetFillOrderDetail"
+					]
+				},
+				{
+					"pattern": "RouteFillOrderDetailDetailView/{order}/{layout}",
+					"name": "RouteFillOrderDetailDetailView",
+					"target": [
+						"TargetListNoteMaintenance",
+						"TargetDetailNoteMaintenance",
+						"TargetFillOrderDetail"
+					]
+				},
+				{
+					"pattern": "RouteFillOrderDetailOrderDetailView/{order}/{layout}",
+					"name": "RouteFillOrderDetailOrderDetailView",
+					"target": [
+						"TargetListNoteMaintenance",
+						"TargetDetailNoteMaintenance",
+						"TargetFillOrderDetail"
+					]
+				},
+				{
+					"pattern": "RouteFillOrderDetailVaees/{paramsVaees}/{layout}",
+					"name": "RouteFillOrderDetailVaees",
+					"target": [
+						"TargetListNoteMaintenance",
+						"TargetDetailNoteMaintenance",
+						"TargetCreateOrder",
+						"TargetFillOrderDetail"
+					]
+				}
+			],
+			"targets": {
+				"TargetListNoteMaintenance": {
+					"viewName": "List",
+					"controlAggregation": "beginColumnPages"
+				},
+				"TargetDetailNoteMaintenance": {
+					"viewName": "Detail",
+					"controlAggregation": "midColumnPages"
+				},
+				"TargetOrderList": {
+					"viewName": "OrderList",
+					"controlAggregation": "endColumnPages"
+				},
+				"TargetOrderDetail": {
+					"viewName": "OrderDetail",
+					"controlAggregation": "endColumnPages"
+				},
+				"TargetFillOrderDetail": {
+					"viewName": "FillOrderDetail",
+					"controlAggregation": "endColumnPages"
+				},
+				"TargetCreateOrder": {
+					"viewName": "CreateOrder",
+					"controlAggregation": "endColumnPages"
+				}
+			}
+		}
+	},
+	"sap.platform.hcp": {
+		"uri": "webapp",
+		"_version": "1.1.0"
+	}
+}

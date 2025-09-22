@@ -1,0 +1,17 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog
+		title="{i18n>titleRevisao}"
+		class="sapUiPopupWithPadding"
+		items="{oModelCockpitOM_BWHANA>/FiltroRevisaoSet}"
+		growingThreshold="20"
+		search="_handleValueHelpSearchReview($event, 'RevisaoFiltro', 'DescRevisaoFiltro')"
+		confirm="_handleValueHelpSelectedReview"
+		cancel="_handleValueHelpClose">
+		<StandardListItem
+			title="{oModelCockpitOM_BWHANA>Revisao}"
+			description="{oModelCockpitOM_BWHANA>DescRevisao}"
+			info="{oModelCockpitOM_BWHANA>Centro}"/>
+	</SelectDialog>
+</core:FragmentDefinition>

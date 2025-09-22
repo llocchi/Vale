@@ -1,0 +1,138 @@
+trigger:
+  - main
+  - release/*
+
+schedules:
+  - cron: '0 11 1-7,15-21 * 1'
+    displayName: 'Scheduled sonar analysis'
+    branches:
+      include:
+        - main
+
+resources:
+  repositories:
+    - repository: templates
+      type: git
+      name: Templates/Templates
+      ref: refs/tags/v3.4
+
+parameters:
+  - name: withdraw
+    displayName: Withdraw changes (reset variable group)
+    type: boolean
+    default: false
+
+  - name: changeType
+    displayName: Service Now PROD Change Template (None = No Deploy To PROD)
+    type: string
+    default: None
+    values:
+      - None
+      - Corretiva
+      - Evolutiva
+      - Emergencial
+      - Transicional
+
+  - name: statusReset
+    displayName: Environment Status Reset Required
+    type: string
+    default: None
+    values:
+      - None
+      - QA
+      - PreProd
+
+pool:
+  vmImage: windows-2022
+
+stages:
+  - ${{ if not(parameters.withdraw) }}:
+      - stage: build
+        displayName: Build
+
+        jobs:
+          - template: /builds/templates-sonar.yml@templates
+            parameters:
+              sonarServiceConnection: 'Sonar'
+              sonarProjectKey: 'cockpit-om-schedulingdashboard'
+              sonarProjectName: 'Cockpit OM - Scheduling Dashboard'
+              sonarExtraProperties: |
+                sonar.sources=webapp/
+                sonar.tests=webapp/test
+                sonar.exclusions=webapp/test/**/*
+                sonar.tests.inclusions=webapp/test/**/*
+                sonar.cpd.exclusions=webapp/test/**/*
+                sonar.javascript.lcov.reportPaths=coverage/lcov.info
+                sonar.qualitygate.wait=true
+              preBuildSteps:
+                - task: NodeTool@0
+                  displayName: Use node 20.x
+                  inputs:
+                    versionSource: 'spec'
+                    versionSpec: '20.x'
+                - task: Npm@1
+                  displayName: Npm install
+                  inputs:
+                    command: 'install'
+                - task: Npm@1
+                  displayName: Npm run test
+                  continueOnError: true
+                  inputs:
+                    command: 'custom'
+                    customCommand: 'run test'
+                - task: PublishCodeCoverageResults@2
+                  displayName: 'Publish code coverage report'
+                  inputs:
+                    summaryFileLocation: 'coverage/lcov.info'
+
+          - job: build
+            displayName: Build
+            dependsOn: sonarAnalysis
+
+            steps:
+              - task: NodeTool@0
+                displayName: Use node 20.x
+                inputs:
+                  versionSource: 'spec'
+                  versionSpec: '20.x'
+
+              - task: Npm@1
+                displayName: Npm install
+                inputs:
+                  command: 'install'
+
+              - task: Npm@1
+                displayName: Npm run build
+                inputs:
+                  command: 'custom'
+                  customCommand: 'run build'
+
+              - task: Npm@1
+                displayName: Npm run buildDevOps
+                inputs:
+                  command: 'custom'
+                  customCommand: 'run buildDevOps'
+
+              - ${{ if ne(variables['Build.Reason'], 'PullRequest') }}:
+                  - publish: mta_archives
+                    artifact: drop
+                    displayName: 'Publish artifact: "drop"'
+
+                  - publish: dist
+                    artifact: dist
+                    displayName: 'Publish artifact: "dist"'
+
+  - template: /deploys/templates-btp.yml@templates
+    parameters:
+      withdraw: ${{ parameters.withdraw }}
+      changeType: ${{ parameters.changeType }}
+      statusReset: ${{ parameters.statusReset }}
+      variableGroupId: '1575'
+      variableGroupName: 'schedulingdashboard-rfc'
+      sapEnvironment: 'neo'
+      funcUser: '5698'
+      cdType: CA_106_2
+      changeInfo:
+        ciName: 'SAP SCP WO Cockpit PROD'
+        changeApprover: 'Alessandra Souza'
+        supportGroup: 'App SAP SCP Maintenance -GL'

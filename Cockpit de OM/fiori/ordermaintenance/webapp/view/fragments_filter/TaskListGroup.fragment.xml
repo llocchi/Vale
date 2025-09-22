@@ -1,0 +1,31 @@
+<core:FragmentDefinition xmlns="sap.ui.comp.valuehelpdialog" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<ValueHelpDialog title="{i18n>ttlGrpLisTar}" ok=".onDialogOkPress" cancel=".onDialogCancelPress" key="PLNNR" keys="WERKS"
+		descriptionKey="KTEXT">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search="onFilterBarSearch">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="PLNNR" label="{i18n>lblChave}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="PLNNR"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="WERKS" label="{i18n>lblCentro}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="WERKS"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="PLNAL" label="{i18n>lblNumGrp}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="PLNAL"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="KTEXTFiltro" label="{i18n>lblDescr}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="KTEXTFiltro"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

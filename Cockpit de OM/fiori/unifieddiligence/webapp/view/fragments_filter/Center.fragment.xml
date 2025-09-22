@@ -1,0 +1,20 @@
+<core:FragmentDefinition xmlns="sap.ui.comp.valuehelpdialog" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<ValueHelpDialog title="Centro" ok=".onDialogOkPress" cancel=".onDialogCancelPress" key="Centro" descriptionKey="NomeCentro">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search="onFilterBarSearch">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="Centro" label="{18n>lblFragFilterTipo}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="{i18n>lblFragFilterCenter}"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="NomeCentroFiltro" label="{i18n>lblFragFilterNome}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="NomeCentroFiltro"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

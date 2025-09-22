@@ -1,0 +1,16 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog
+		title="{i18n>titleChavControl}"
+		class="sapUiPopupWithPadding"
+		items="{oModelCockpitOM>/FiltroChaveControleMAPSet}"
+		growingThreshold="20"
+		search="_handleValueHelpSearch($event, 'ChaveControle', 'Descricao')"
+		confirm="_handleValueHelpSelected"
+		cancel="_handleValueHelpClose">
+		<StandardListItem
+			title="{oModelCockpitOM>ChaveControle}"
+			description="{oModelCockpitOM>Descricao}" />
+	</SelectDialog>
+</core:FragmentDefinition>

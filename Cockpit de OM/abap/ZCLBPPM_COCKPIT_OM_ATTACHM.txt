@@ -1,0 +1,250 @@
+class ZCLBPPM_COCKPIT_OM_ATTACHM definition
+  public
+  final
+  create public .
+
+public section.
+
+  methods SAVE_ATTACH
+    importing
+      !IV_FILE_XSTRING type XSTRING
+      !IV_SLUG type STRING
+      !IV_MIME_TYPE type STRING
+    returning
+      value(EV_ERROR) type STRING .
+PROTECTED SECTION.
+PRIVATE SECTION.
+ENDCLASS.
+
+
+
+CLASS ZCLBPPM_COCKPIT_OM_ATTACHM IMPLEMENTATION.
+
+
+METHOD save_attach.
+************************************************************************
+* 5/7/24   smartShift project
+
+************************************************************************
+
+
+    DATA: gt_pdf            TYPE TABLE OF tline,
+          gt_binary_tab     TYPE STANDARD TABLE OF solix,
+          gt_non_binary_tab TYPE STANDARD TABLE OF soli,
+          gs_roleb          TYPE borident,
+          gs_rolea          TYPE borident,
+          gs_folder_id      TYPE soodk,
+          gs_obj_id         TYPE soodk,
+          gs_hd_dat         TYPE sood2,
+          gs_owner_dat      TYPE soud3,
+          gs_fm_dat         TYPE sofm2.
+
+    DATA: ls_obj_data      TYPE sood1,
+          ls_fm_dat        TYPE sofm1,
+          lv_owner         TYPE so_usr_nam,
+          lv_len           TYPE n LENGTH 12,
+
+          lv_document_key  TYPE string,
+          lv_objtyp        TYPE swo_objtyp,
+
+          lv_object_type   TYPE so_obj_tp,
+          lv_file_format   TYPE fileformat VALUE 'BIN',
+          lv_filename      TYPE string,
+          lv_ext           TYPE string,
+          lv_output_length TYPE i,
+
+          lo_objhead       TYPE REF TO cl_bcs_objhead,
+
+          lt_objhead       TYPE STANDARD TABLE OF soli,
+          lt_objpara       TYPE STANDARD TABLE OF selc,
+          lt_objparb       TYPE STANDARD TABLE OF soop1.
+
+    DATA: ls_bc_object TYPE sibflporb,
+          ls_non_bin   TYPE soli.
+
+    FIELD-SYMBOLS: <fs_bin>  TYPE solix.
+
+    TYPES: BEGIN OF ty_mime,
+             mime TYPE c LENGTH 80,
+             ext  TYPE c LENGTH 4,
+           END OF ty_mime,
+           ty_t_mime TYPE TABLE OF ty_mime WITH DEFAULT KEY.
+
+
+    IF iv_slug IS INITIAL.
+      ev_error = 'SLUG não informado: {objetoanexo}_{chavedocumento}_{nomedoarquivocomextensão}'.
+      EXIT.
+    ENDIF.
+    SPLIT iv_slug AT '_' INTO lv_objtyp lv_document_key lv_filename.
+    SPLIT lv_filename AT '.' INTO lv_filename lv_ext.
+
+* Converter OTF para XTRING antes
+
+    CALL FUNCTION 'SCMS_XSTRING_TO_BINARY'
+      EXPORTING
+        buffer        = iv_file_xstring
+      IMPORTING
+        output_length = lv_output_length
+      TABLES
+        binary_tab    = gt_binary_tab[].
+
+    IF gt_binary_tab[] IS INITIAL.
+      ev_error = 'Arquivo com formato inválido'.
+      RETURN.
+    ENDIF.
+
+    IF iv_mime_type = 'text/plain'.
+      lv_file_format = 'ASC'.
+
+      CALL FUNCTION 'SCMS_BINARY_TO_TEXT'
+        EXPORTING
+          input_length = lv_output_length
+*         mimetype     = iv_mime_type
+*        IMPORTING
+*         output_length = lv_output_length
+        TABLES
+          binary_tab   = gt_binary_tab
+          text_tab     = gt_non_binary_tab
+        EXCEPTIONS
+          failed       = 1
+          OTHERS       = 2.
+
+      IF sy-subrc <> 0.
+        ev_error = 'Arquivo com formato inválido'.
+        RETURN.
+      ENDIF.
+
+    ELSE.
+
+      lv_file_format = 'BIN'.
+
+* Converte SOLIX para SOLI
+      CLEAR gt_non_binary_tab[].                                                                 "$smart: #157
+      LOOP AT gt_binary_tab INTO DATA(ls_bin).
+        CLEAR ls_non_bin.
+        ASSIGN ls_non_bin TO <fs_bin> CASTING.
+        <fs_bin> = ls_bin.                                                                       "$smart: #300
+        APPEND ls_non_bin TO gt_non_binary_tab.
+      ENDLOOP.
+
+    ENDIF.
+
+
+* Recuperando o diretório
+    CALL FUNCTION 'SO_FOLDER_ROOT_ID_GET'
+      EXPORTING
+        region                = 'B'
+      IMPORTING
+        folder_id             = gs_folder_id
+      EXCEPTIONS
+        communication_failure = 1
+        owner_not_exist       = 2
+        system_failure        = 3
+        x_error               = 4
+        OTHERS                = 5.
+
+    IF sy-subrc = 0.
+
+
+* Inserindo o arquivo
+*    ls_obj_data-objsns = 'O'.
+*    ls_obj_data-extct = 'K'.
+*    ls_obj_data-objla = sy-langu.
+      ls_obj_data-objdes = lv_filename.
+      ls_obj_data-file_ext = lv_ext.
+      ls_obj_data-objpri = 5.
+
+      lv_len = lines( gt_non_binary_tab ) * 255.
+      ls_obj_data-objlen = lv_len.
+
+      lv_object_type = 'EXT'.
+      lv_owner = sy-uname.
+
+      DATA(lv_filenamefull) = |{ lv_filename }.{ lv_ext }|.
+
+      lo_objhead = cl_bcs_objhead=>create( lt_objhead[] ).
+      lo_objhead->set_filename( lv_filenamefull ).
+      lo_objhead->set_format( lv_file_format ).
+      lo_objhead->set_vsi_profile( cl_bcs_vsi_profile=>get_profile( ) ).
+      lt_objhead[] = lo_objhead->mt_objhead.
+
+      CALL FUNCTION 'SO_OBJECT_INSERT'
+        EXPORTING
+          folder_id                  = gs_folder_id
+          object_type                = lv_object_type
+          object_hd_change           = ls_obj_data
+          object_fl_change           = ls_fm_dat
+          owner                      = lv_owner
+        IMPORTING
+          object_id                  = gs_obj_id
+          object_hd_display          = gs_hd_dat
+          object_fl_display          = gs_fm_dat
+        TABLES
+          objcont                    = gt_non_binary_tab
+          objhead                    = lt_objhead
+          objpara                    = lt_objpara
+          objparb                    = lt_objparb
+        EXCEPTIONS
+          active_user_not_exist      = 35
+          communication_failure      = 71
+          component_not_available    = 1
+          dl_name_exist              = 3
+          folder_no_authorization    = 5
+          folder_not_exist           = 6
+          object_type_not_exist      = 17
+          operation_no_authorization = 21
+          owner_not_exist            = 22
+          parameter_error            = 23
+          substitute_not_active      = 31
+          substitute_not_defined     = 32
+          system_failure             = 72
+          x_error                    = 1000.
+
+      IF sy-subrc = 0.
+* Anexando ao documento
+
+        gs_rolea-objkey  = lv_document_key.
+        gs_rolea-objtype = lv_objtyp.
+
+        gs_roleb-objtype = 'MESSAGE'.
+        CONCATENATE gs_folder_id gs_obj_id INTO gs_roleb-objkey.
+
+        CALL FUNCTION 'BINARY_RELATION_CREATE_COMMIT'
+          EXPORTING
+            obj_rolea    = gs_rolea
+            obj_roleb    = gs_roleb
+            relationtype = 'ATTA'
+          EXCEPTIONS
+            OTHERS       = 1.
+
+        IF sy-subrc = 0.
+
+          ls_bc_object-instid = gs_rolea-objkey.
+          ls_bc_object-typeid = gs_rolea-objtype.
+          ls_bc_object-catid = 'BO'.
+
+          CALL FUNCTION 'SGOS_OBJECT_ADD_TO_HISTORY'
+            EXPORTING
+              object    = gs_rolea
+              bc_object = ls_bc_object.
+
+          CLEAR ev_error.
+
+        ELSE.
+          ev_error = 'Erro ao salvar arquivo no diretório'.
+          EXIT.
+
+        ENDIF.
+
+      ELSE.
+        ev_error = 'Erro ao inserir arquivo'.
+        EXIT.
+      ENDIF.
+
+    ELSE.
+      ev_error = 'Erro ao abrir diretório'.
+      EXIT.
+    ENDIF.
+
+  ENDMETHOD.
+ENDCLASS.

@@ -1,0 +1,127 @@
+/* Enter your custom styles here */
+
+.sapSuiteUiCommonsChartContainerToolBarArea {
+	height: 0px;
+}
+
+
+.orderMaintenanceCardWithoutMaterialProgressIndicator .sapMPIBarPositive {
+    background: #00cc00 !important;
+}
+
+.orderMaintenanceCardWithoutMaterialProgressIndicator .sapMPIBarCritical {
+    background: #fee83f !important;
+}
+
+.orderMaintenanceCardWithoutMaterialProgressIndicator .sapMPIBarInformation {
+    background: #ff8500 !important;
+}
+
+.orderMaintenanceCardWithoutMaterialProgressIndicator .sapMPIBarNegative {
+    background: #cc0000 !important;
+} 
+
+.orderMaintenanceCardWithoutMaterialProgressIndicator .sapMPIBarNeutral {
+    background: #000 !important;
+}
+
+
+
+
+.sapFCardHeader.materialTile{
+	background: #00cc00 !important;
+	box-shadow: 0 0 0.25rem 0 rgba(0,0,0,0.15), inset 0 -0.0625rem 0 0 #008800 !important;
+}
+
+.materialTile .sapMLIBContent {
+	background: #00cc00 !important;
+}
+
+.materialTile .sapUiIcon.sapUiIconMirrorInRTL {
+	color: #dad9ff !important;
+}
+
+.materialTile .sapMTextMaxLine.sapMTextLineClamp {
+	color: #FFF !important;
+}
+
+.materialTile .sapMLabel.sapUiSelectable.sapMLabelMaxWidth {
+	color: #DDD !important;
+}
+
+.materialTile .sapMGTHdrTxt>.sapMText {
+	color: #FFF !important;
+}
+
+.materialTile .sapMGTSubHdrTxt>.sapMText,.sapMGTSubHdrTxt {
+	color: #ebebeb !important;
+}
+
+.materialTile .sapMTitle {
+	color: #FFF !important;
+	text-shadow: 0 0 0.125rem #AAA !important;
+}
+
+.materialTile .sapMTileCntFooterTextColorNeutral {
+    color: #ebebeb !important;
+}
+
+/* Raphael Barros - Inicio 20.08.2020 */
+
+.firstDashColumn {
+	min-width: 303px;
+	
+}
+.secondDashColumn {
+	min-width: 303px;
+	margin-right: 10px;	
+
+}
+
+.thirdDashColumn {
+	min-width: 303px;
+	margin-right: 10px;
+}
+
+.fourthDashColumn {
+	min-width: 303px;
+
+}
+
+.largeCard{
+	
+	width: 303px !important;
+	margin-bottom: 10px;
+	margin-right: 10px;	
+}
+
+.smallCard {
+	width: 303px !important;
+	margin-bottom: 10px;
+	margin-right: 10px;	
+}
+
+.secondCardH {
+	margin-left: 10px;
+}
+
+.firstCardH {
+	margin-right: 10px;
+}
+
+.dashboardGrid{
+	width: 99%;
+}
+
+.firstHarveyBallChart{
+	margin-bottom: 10px;
+}
+
+.harveyBallChartLabel{
+	margin-top: 15px !important;
+}
+
+.harveyBallContainer .sapSuiteHBMCSegment{
+	stroke: none !important;
+}
+/* Raphael Barros - Fim 20.08.2020 */

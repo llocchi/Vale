@@ -1,0 +1,14 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<ViewSettingsDialog
+		confirm="handleSortDialogConfirm">
+		<sortItems>
+			<ViewSettingsItem text="{i18n>txtCodigo}" key="CodOrdem" selected="true" />
+			<ViewSettingsItem text="{i18n>txtEntMat}" key="Percentual" />
+			<ViewSettingsItem text="{i18n>txtPrior}" key="AvaliacaoCMA" />
+			<ViewSettingsItem text="{i18n>txtDatIni}" key="DataInicioBase" />
+			<ViewSettingsItem text="{i18n>DatConc}" key="DataConclusaoBase" />
+		</sortItems>
+	</ViewSettingsDialog>
+</core:FragmentDefinition>

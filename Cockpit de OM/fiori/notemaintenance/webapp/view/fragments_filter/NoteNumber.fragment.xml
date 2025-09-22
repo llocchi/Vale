@@ -1,0 +1,21 @@
+<core:FragmentDefinition xmlns="sap.ui.comp.valuehelpdialog" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<ValueHelpDialog title="{i18n>fragFilterNumeroNota}" ok=".onDialogOkPress" cancel=".onDialogCancelPress" key="CodNota"
+		descriptionKey="DescNota" supportRanges="true">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search="onFilterBarSearch">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="CodNota" label="{i18n>fragFilterNota}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="CodNota"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<!--<fb:FilterGroupItem groupName="__$INTERNAL$" name="DescNotaFiltro" label="Descrição" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="DescNotaFiltro"/>
+						</fb:control>
+					</fb:FilterGroupItem>-->
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

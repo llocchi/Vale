@@ -1,0 +1,18 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog
+		title="Requisição"
+		class="sapUiPopupWithPadding"
+		items="{oModelCockpitOM>/FiltroRequisicaoCompraSet}"
+		search="handleValueHelp"
+		confirm="handleValueHelpClose"
+		cancel="handleValueHelp">
+		<StandardListItem
+			icon=""
+			iconDensityAware="false"
+			iconInset="false"
+			title=""
+			description="{oModelCockpitOM>CodRequisicao}" />
+	</SelectDialog>
+</core:FragmentDefinition>

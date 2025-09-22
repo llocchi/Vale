@@ -1,0 +1,43 @@
+{
+	"statusQtd": [{
+		"key": "0",
+		"text": "Estoque zerado"
+	}, {
+		"key": "1",
+		"text": "Estoque Suficiente"
+	}, {
+		"key": "2",
+		"text": "Estoque Insuficiente"
+	}],
+	"statusEtapa": [{
+		"key": "STO",
+		"text": "Armazém"
+	}, {
+		"key": "LOA",
+		"text": "Carregado"
+	}, {
+		"key": "DEL",
+		"text": "Entregue"
+	}, {
+		"key": "RET",
+		"text": "Devolvido"
+	}, {
+		"key": "VEN",
+		"text": "Fornecedor"
+	}, {
+		"key": "CAN",
+		"text": "Cancelado"
+	}, {
+		"key": "SEP",
+		"text": "Separado"
+	}, {
+		"key": "KIT_DEL",
+		"text": "KIT Delivery"
+	}, {
+		"key": "DIS_DEL",
+		"text": "Entrega desassistida"
+	}, {
+		"key": "DIVER",
+		"text": "Divergente"
+	}]
+}

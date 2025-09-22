@@ -1,0 +1,200 @@
+class ZCLBPPM_PROGRAMACAO_DOWNLOAD definition
+  public
+  final
+  create public .
+
+public section.
+
+  types:
+    BEGIN OF ty_payload.
+        INCLUDE TYPE zcl_z_gw_cockpit_om_mpc=>ts_downloadprogoperacao.
+        TYPES: to_ordens TYPE TABLE OF zcl_z_gw_cockpit_om_mpc=>ts_ordens WITH DEFAULT KEY,
+      END OF ty_payload .
+  types:
+    BEGIN OF ty_dados_excel,
+        aufnr TYPE string,
+        steus TYPE string,
+        vornr TYPE string,
+        ltxa1 TYPE string,
+        arbpl TYPE string,
+        anzzl TYPE string,
+        dauno TYPE string,
+        arbei TYPE string,
+        ntanf type string,
+        ntend type string,
+        ntanz type string,
+        ntenz type string,
+      END OF ty_dados_excel .
+  types:
+    t_ty_dados_excel TYPE TABLE OF ty_dados_excel WITH DEFAULT KEY .
+
+  methods DOWNLOAD_CSV_BASE64
+    returning
+      value(R_WA_PAYLOAD) type TY_PAYLOAD .
+  methods CONSTRUCTOR
+    importing
+      !IO_DATA_PROVIDER type ref to /IWBEP/IF_MGW_ENTRY_PROVIDER .
+protected section.
+private section.
+
+  data WA_PAYLOAD type TY_PAYLOAD .
+
+  methods GET_DATA
+    returning
+      value(R_T_DATA) type T_TY_DADOS_EXCEL .
+ENDCLASS.
+
+
+
+CLASS ZCLBPPM_PROGRAMACAO_DOWNLOAD IMPLEMENTATION.
+
+
+  METHOD constructor.
+    IF io_data_provider IS BOUND.
+      TRY.
+          io_data_provider->read_entry_data( IMPORTING es_data = me->wa_payload ).
+        CATCH /iwbep/cx_mgw_tech_exception.
+          RETURN.
+      ENDTRY.
+    ENDIF.
+  ENDMETHOD.
+
+
+  METHOD download_csv_base64.
+    DATA: lt_lines TYPE TABLE OF string,
+          lt_data  TYPE REF TO data,
+          l_string TYPE string,
+          l_row    TYPE string,
+          lo_conv  TYPE REF TO cl_abap_conv_in_ce.
+
+
+    IF me->wa_payload IS NOT INITIAL.
+      CALL FUNCTION 'SCMS_BASE64_DECODE_STR'
+        EXPORTING
+          input  = me->wa_payload-arquivo
+        IMPORTING
+          output = me->wa_payload-arquivonovo
+        EXCEPTIONS
+          failed = 1
+          OTHERS = 2.
+
+      IF sy-subrc = 0.
+        cl_abap_conv_in_ce=>create(
+          EXPORTING
+            encoding    = 'UTF-8'
+            input       = me->wa_payload-arquivonovo
+          RECEIVING
+            conv        = lo_conv
+        ).
+
+        IF lo_conv IS BOUND.
+          lo_conv->read( IMPORTING data = l_string ).
+
+          DATA(lt_data_csv) = me->get_data( ).
+
+          IF lt_data_csv IS INITIAL.
+            "adicionando o BOM
+            me->wa_payload-arquivonovo = cl_abap_char_utilities=>byte_order_mark_utf8 && me->wa_payload-arquivonovo.
+
+
+            r_wa_payload = VALUE #( arquivonovo = me->wa_payload-arquivonovo
+                                    to_ordens   = me->wa_payload-to_ordens ).
+
+            RETURN.
+          ENDIF.
+
+          l_string = l_string && cl_abap_char_utilities=>newline.
+
+          LOOP AT lt_data_csv ASSIGNING FIELD-SYMBOL(<lfs_data_csv>).
+            " Formatar datas: dd/mm/yyyy
+            IF <lfs_data_csv>-ntanf <> '00000000'.
+              DATA(l_data_inicio) = |{ <lfs_data_csv>-ntanf+6(2) }/{ <lfs_data_csv>-ntanf+4(2) }/{ <lfs_data_csv>-ntanf+0(4) }|.
+            ENDIF.
+
+            IF <lfs_data_csv>-ntend <> '00000000'.
+              DATA(l_data_fim) = |{ <lfs_data_csv>-ntend+6(2) }/{ <lfs_data_csv>-ntend+4(2) }/{ <lfs_data_csv>-ntend+0(4) }|.
+            ENDIF.
+
+            " Formatar horas: hh:mm:ss
+            IF <lfs_data_csv>-ntanz <> '000000'.
+              DATA(l_hora_inicio) = |{ <lfs_data_csv>-ntanz+0(2) }:{ <lfs_data_csv>-ntanz+2(2) }:{ <lfs_data_csv>-ntanz+4(2) }|.
+            ENDIF.
+
+            IF <lfs_data_csv>-ntenz <> '000000' .
+              DATA(l_hora_fim) = |{ <lfs_data_csv>-ntenz+0(2) }:{ <lfs_data_csv>-ntenz+2(2) }:{ <lfs_data_csv>-ntenz+4(2) }|.
+            ENDIF.
+
+
+            l_row = |'{ <lfs_data_csv>-aufnr };{ <lfs_data_csv>-steus };{ <lfs_data_csv>-vornr };{ <lfs_data_csv>-ltxa1 };{ <lfs_data_csv>-arbpl };{ <lfs_data_csv>-anzzl };{ <lfs_data_csv>-dauno };{ <lfs_data_csv>-arbei };{ l_data_inicio };{ l_data_fim
+};{ l_hora_inicio };{ l_hora_fim }|.
+
+
+            l_string = l_string && l_row && cl_abap_char_utilities=>newline.
+
+            CLEAR: l_data_fim, l_hora_fim, l_data_inicio, l_hora_inicio.
+          ENDLOOP.
+
+          CLEAR me->wa_payload-arquivonovo.
+          CALL FUNCTION 'SCMS_STRING_TO_XSTRING'
+            EXPORTING
+              text   = l_string
+            IMPORTING
+              buffer = me->wa_payload-arquivonovo.
+
+          "adicionando BOM
+          me->wa_payload-arquivonovo = cl_abap_char_utilities=>byte_order_mark_utf8 && me->wa_payload-arquivonovo.
+
+          r_wa_payload = VALUE #( arquivonovo = me->wa_payload-arquivonovo
+                                  to_ordens   = me->wa_payload-to_ordens ).
+
+        ENDIF.
+
+      ENDIF.
+    ENDIF.
+
+  ENDMETHOD.
+
+
+  METHOD get_data.
+    TYPES: ty_ordens TYPE RANGE OF aufnr.
+
+    DATA(lr_range_aufnr) = VALUE ty_ordens(
+      FOR lwa_ordem IN me->wa_payload-to_ordens
+        ( sign = 'I' option = 'EQ' low = lwa_ordem-ordem ) ).
+
+    IF lr_range_aufnr IS INITIAL.
+      RETURN.
+    ENDIF.
+
+    SELECT afko~aufnr,
+           afvc~steus,
+           afvc~vornr,
+           afvc~ltxa1,
+           crhd~arbpl,
+           afvc~anzzl,
+           CAST( afvv~dauno AS DEC( 3,1 ) ) AS dauno,
+           CAST( afvv~arbei AS DEC( 4,1 ) ) AS arbei,
+           afvv~ntanf AS ntanf,
+           afvv~ntend AS ntend,
+           afvv~ntanz AS ntanz,
+           afvv~ntenz AS ntenz
+    FROM afvc
+    INNER JOIN afko
+    ON afvc~aufpl = afko~aufpl
+    LEFT OUTER JOIN afvv
+    ON afvc~aufpl = afvv~aufpl AND
+       afvc~aplzl = afvv~aplzl
+    LEFT OUTER JOIN crhd
+    ON crhd~objty = 'A' AND
+       afvc~arbid = crhd~objid
+    INTO TABLE @DATA(lt_data)
+    WHERE afvc~steus = 'PM01' AND
+          afko~aufnr IN @lr_range_aufnr
+    ORDER BY afko~aufnr,
+             afvc~vornr.
+
+    IF sy-subrc = 0.
+      r_t_data = CORRESPONDING #( lt_data ).
+    ENDIF.
+  ENDMETHOD.
+ENDCLASS.

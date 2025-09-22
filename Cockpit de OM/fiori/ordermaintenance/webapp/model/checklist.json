@@ -1,0 +1,205 @@
+{
+	"Equipments": [{
+		"text": "CAMINHÃO ALTA PRESSÃO (JT)"
+	}, {
+		"text": "CAMINHÃO ALTA PRESSÃO (TP)"
+	}, {
+		"text": "CAMINHÃO BROOK"
+	}, {
+		"text": "CAMINHÃO CAÇAMBA"
+	}, {
+		"text": "BASCULANTE"
+	}, {
+		"text": "CAMINHÃO COMBOIO"
+	}, {
+		"text": "CAMINHÃO HIPERVÁCUO"
+	}, {
+		"text": "CAMINHÃO MUNCK"
+	}, {
+		"text": "CAMINHÃO PIPA"
+	}, {
+		"text": "CAMINHÃO PLATAFORMA"
+	}, {
+		"text": "CAMINHÃO SIDER"
+	}, {
+		"text": "CAMINHÃO TOCO CARROCERIA"
+	}, {
+		"text": "CAMINHÃO TRUCK CARROCERIA"
+	}, {
+		"text": "CAMINHÃO ULTRAVÁCUO"
+	}, {
+		"text": "CAMINHÃO VÁCUO"
+	}, {
+		"text": "CARRETA PRANCHA"
+	}, {
+		"text": "COMPRESSOR 350PCM"
+	}, {
+		"text": "COMPRESSOR 700PCM"
+	}, {
+		"text": "EMPILHADEIRA 1.7T"
+	}, {
+		"text": "EMPILHADEIRA 10T"
+	}, {
+		"text": "EMPILHADEIRA 12T"
+	}, {
+		"text": "EMPILHADEIRA 16T"
+	}, {
+		"text": "EMPILHADEIRA 18T"
+	}, {
+		"text": "EMPILHADEIRA 2,5T"
+	}, {
+		"text": "EMPILHADEIRA 2T"
+	}, {
+		"text": "EMPILHADEIRA 4T"
+	}, {
+		"text": "EMPILHADEIRA 7T"
+	}, {
+		"text": "EMPILHADEIRA 2,5T"
+	}, {
+		"text": "ESCAVADEIRA HIDRAÚLICA"
+	}, {
+		"text": "GUINDASTE 100T"
+	}, {
+		"text": "GUINDASTE 130T"
+	}, {
+		"text": "GUINDASTE 160T"
+	}, {
+		"text": "GUINDASTE 220 SANY"
+	}, {
+		"text": "GUINDASTE 240T"
+	}, {
+		"text": "GUINDASTE 25T"
+	}, {
+		"text": "GUINDASTE 30T - PORTO"
+	}, {
+		"text": "GUINDASTE 30T"
+	}, {
+		"text": "GUINDASTE 350T"
+	}, {
+		"text": "GUINDASTE 550 TON"
+	}, {
+		"text": "GUINDASTE 60T"
+	}, {
+		"text": "GUINDASTE 70T"
+	}, {
+		"text": "GUINDASTE 70T - RT"
+	}, {
+		"text": "GUINDASTE 70T"
+	}, {
+		"text": "GUINDASTE ORMIG (10T)"
+	}, {
+		"text": "GD-20T-26"
+	}, {
+		"text": "LOCAR_CAMINHÃO MUNCK_1"
+	}, {
+		"text": "MINI CARREGADEIRA"
+	}, {
+		"text": "MOTONIVELADORA"
+	}, {
+		"text": "PÁ CARREGADEIRA"
+	}, {
+		"text": "PENEIRA MÓVEL"
+	}, {
+		"text": "RETROESCAVADEIRA"
+	}, {
+		"text": "TRATOR ESTEIRA"
+	}],
+	"Scaffolding": [{
+		"key": "N",
+		"text": "NÃO"
+	}, {
+		"key": "S",
+		"text": "SIM"
+	}],
+	"Resources": [{
+		"text": "ÁGUA"
+	}, {
+		"text": "ANDAIME"
+	}, {
+		"text": "BANHEIRO"
+	}, {
+		"text": "CAÇAMBA DE SUCATA"
+	}, {
+		"text": "CAFÉ"
+	}, {
+		"text": "COMPRESSOR"
+	}, {
+		"text": "ENERGIA ELÉTRICA"
+	}, {
+		"text": "GERADOR"
+	}, {
+		"text": "ILUMINAÇÃO"
+	}, {
+		"text": "LIMPEZA"
+	}, {
+		"text": "PLATAFORMA ELEVATÓRIA"
+	}, {
+		"text": "TALHAS E PONTES"
+	}],
+	"Service": [{
+		"text": "AUTOMAÇÃO"
+	}, {
+		"text": "ELÉTRICA"
+	}, {
+		"text": "EQUIPE DE OBRAS CIVIS"
+	}, {
+		"text": "EQUIPE DE POLIETILENO"
+	}, {
+		"text": "EQUIPE DE RASPADORES"
+	}, {
+		"text": "EQUIPE DE VULCANIZAÇÃO"
+	}, {
+		"text": "INSTRUMENTAÇÃO"
+	}, {
+		"text": "JUNTA DE EXPANSÃO"
+	}, {
+		"text": "LUBRIFICAÇÃO"
+	}, {
+		"text": "MECÂNICA"
+	}, {
+		"text": "OFICINA"
+	}, {
+		"text": "REFRIGERAÇÃO FORÇADA"
+	}, {
+		"text": "REVESTIMENTO TÉRMICO"
+	}, {
+		"text": "TOPOGRAFIA"
+	}, {
+		"text": "UTILIZAÇÃO DE JATO DE AREIA NA ÁREA"
+	}, {
+		"text": "UTILIZAÇÃO DE REFRATÁRIO"
+	}],
+	"Condition": [{
+		"text": "CONDIÇÃO ESPECIAL"
+	}, {
+		"text": "FUNCIONANDO"
+	}, {
+		"text": "QUALQUER CONDIÇÃO"
+	}, {
+		"text": "PARADA DESENERGIZADA"
+	}, {
+		"text": "PARADA ENERGIZADA"
+	}, {
+		"text": "LIMPO DESENERGIZADO"
+	}, {
+		"text": "LIMPO ENERGIZADO"
+	}, {
+		"text": "LIMPO"
+	}, {
+		"text": "COM PASSAGEM DE TREM"
+	}, {
+		"text": "SEM PASSAGEM DE TREM"
+	}, {
+		"text": "PARADA A FRIO"
+	}, {
+		"text": "PARADA A QUENTE"
+	}, {
+		"text": "LIMPO PARADO A FRIO"
+	}, {
+		"text": "LIMPO PARADO A QUENTE"
+	}, {
+		"text": "REBOQUE"
+	}, {
+		"text": "NOTURNO"
+	}]
+}

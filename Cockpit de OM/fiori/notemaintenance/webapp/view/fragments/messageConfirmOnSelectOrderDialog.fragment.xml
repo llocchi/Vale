@@ -1,0 +1,21 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Dialog title="{i18n>titleInformacao}">
+		<FlexBox direction="Column" class="sapUiSmallMargin">
+			<Text class="sapUiTinyMarginBottom" text="{i18n>textSelecionarOrdem} ({/selectedOrder})?"/>
+			<Text class="sapUiTinyMarginBottom sapUiMediumMarginTop" text="{i18n>textSelecionarEstruturas}"/>
+			
+			<HBox>
+				<CheckBox text="{i18n>textOperacoes}" selected="{/checkBoxOperacoes}"/>
+				<CheckBox text="{i18n>textMeioAuxProd}" selected="{/checkBoxMAP}" />
+				<CheckBox text="{i18n>textOrdenacoes}" selected="{/checkBoxOrdenacoes}"/>
+				<CheckBox text="{i18n>textComponentes}" selected="{/checkBoxComponentes}" enabled="false" />
+			</HBox>
+		</FlexBox>
+		<beginButton>
+			<Button text="{i18n>textAceitar}" press="onPressConfirmOrder" class="sapUiTinyMarginEnd"/>
+		</beginButton>
+		<endButton>
+			<Button text="{i18n>textCancelar}" press="onPressCancelOrder"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

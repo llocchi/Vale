@@ -1,0 +1,47 @@
+specVersion: "3.1"
+metadata:
+  name: plannerdashboard.om-cockpit-plannerdashboard
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: false
+        backend:
+          - path: /sap
+            url: ""
+            destination: ECC_SEIDOR
+          - path: /ECC_SEIDOR
+            destination: ECC_SEIDOR
+            url: ""
+            pathPrefix: /
+          - path: /COCKPITOM_BWHANA
+            destination: COCKPITOM_BWHANA
+            url: ""
+            pathPrefix: /
+          - path: /SAP_Gateway
+            destination: SAP_Gateway
+            url: ""
+            pathPrefix: /
+          - path: /HIW_PRD/E/COCKPITOM/XS_APP/ZBPODATAPMCOCKPITOM.xsodata
+            destination: COCKPITOM_BWHANA
+            url: ""
+            pathPrefix: /
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: file://C:/Users/luciano.locchi/Projetos/Vale/sapui5-sdk-1.140.0
+          version: 1.140.0
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        component: PlannerDashboard.OM-Cockpit-PlannerDashboard
+        ui5Theme: sap_fiori_3

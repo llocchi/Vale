@@ -1,0 +1,20 @@
+<core:FragmentDefinition xmlns="sap.ui.comp.valuehelpdialog" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<ValueHelpDialog title="{i18n>lblFragFilterFornecedores}" ok=".onDialogOkPress" cancel=".onDialogCancelPress" key="CodFornecedor" descriptionKey="Nome">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search="onFilterBarSearch">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="CodFornecedor" label="{i18n>lblFragFilterCodForn}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="CodFornecedor"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="NomeFiltro" label="{i18n>lblFragFilterNome}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="NomeFiltro"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

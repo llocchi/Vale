@@ -1,0 +1,16 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog
+		title="{i18n>titleResponsavel}"
+		class="sapUiPopupWithPadding"
+		items="{oModelCockpitOM_BWHANA>/FiltroResponsavelSet}"
+		growingThreshold="20"
+		search="_handleValueHelpSearchResponsible($event, 'Responsavel', 'NomeResponsavelFiltro')"
+		confirm="_handleValueHelpSelectedResponsible"
+		cancel="_handleValueHelpClose">
+		<StandardListItem
+			title="{oModelCockpitOM_BWHANA>Responsavel}"
+			description="{oModelCockpitOM_BWHANA>NomeResponsavel}"/>
+	</SelectDialog>
+</core:FragmentDefinition>

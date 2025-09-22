@@ -1,0 +1,23 @@
+<core:FragmentDefinition xmlns="sap.ui.comp.valuehelpdialog" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<ValueHelpDialog title="{i18n>fragFilterEquipamento}" supportRanges="true" ok=".onDialogOkPress" cancel=".onDialogCancelPress"
+		key="Equipamento" keys="Equipamento" descriptionKey="Descricao">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search="onFilterBarSearch">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="Equipamento" label="{i18n>fragFilterEquipamento}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="Equipamento"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="DescEquipmentFilter" label="{i18n>fragFilterDescricao}" visibleInFilterBar="true">
+						<fb:control>
+							<!--Inicio - Ricardo Magno (C0622403) - 03/03/2023 - Ajuste na Busca pelo Filtro equipamento-->
+							<m:Input name="DescricaoFiltro"/>
+							<!--Fim - Ricardo Magno (C0622403) - 03/03/2023 - Ajuste na Busca pelo Filtro equipamento-->
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

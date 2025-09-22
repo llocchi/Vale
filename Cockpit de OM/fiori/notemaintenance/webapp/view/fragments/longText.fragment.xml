@@ -1,0 +1,23 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<Popover
+		id="idLongTextFragment"
+		title="{i18n>textDescricao}"
+		class="sapUiContentPadding"
+		placement="Right"
+		busy="{/longTextBusy}"
+		initialFocus="action">
+		<footer>
+			<Toolbar>
+				<ToolbarSpacer/>
+				<Button
+					text="{i18n>buttonTextClose}"
+					press="handleCloseLongText" />
+			</Toolbar>
+		</footer>
+		<VBox>
+		<Text text="{/DescricaoLonga}" />
+		</VBox>
+	</Popover>
+</core:FragmentDefinition>

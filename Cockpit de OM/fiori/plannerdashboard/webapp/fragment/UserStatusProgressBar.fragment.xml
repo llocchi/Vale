@@ -1,0 +1,21 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog
+		title="{i18n>ttlUserStatus}"
+		class="sapUiPopupWithPadding"
+		items="{oModelCockpitOM>/FiltroStatusUsuarioSet}"
+		multiSelect="true"
+		growing="true"
+		growingThreshold="6"
+		search="filterClose"
+		confirm="filterClose"
+		cancel="filterClose">
+		<StandardListItem
+			icon=""
+			iconDensityAware="false"
+			iconInset="false"
+			title="{oModelCockpitOM>StatusUsuario}"
+			description="{oModelCockpitOM>DescStatusUsuario}" />
+	</SelectDialog>
+</core:FragmentDefinition>

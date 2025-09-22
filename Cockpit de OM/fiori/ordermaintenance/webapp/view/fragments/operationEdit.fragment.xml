@@ -1,0 +1,209 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:f="sap.ui.layout.form" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core">
+	<Dialog id="operationDialog" title="{i18n>titleAlterarOperacao}">
+		<VBox class="sapUiSmallMargin">
+			<f:Form id="FormOperation" editable="true">
+				<f:layout>
+					<f:ColumnLayout columnsM="2" columnsL="3" columnsXL="4"/>
+				</f:layout>
+				<f:formContainers>
+					<f:FormContainer>
+						<f:formElements>
+							<f:FormElement label="{i18n>labelOperacao}">
+								<f:fields>
+									<Input id="Operacao" required="true" value="{oModelValueHelp>/operation/Operacao}" valueState="{/operacaoInputOperacaoState}"
+										valueStateText="{/operacaoInputOperacaoStateText}" type="Text"/>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelDescricao}">
+								<f:fields>
+									<Input id="Descricao" required="true" value="{oModelValueHelp>/operation/Descricao}" valueState="{/operacaoInputDescricaoState}"
+										valueStateText="{/operacaoInputDescricaoStateText}"/>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelSubOperacao}">
+								<f:fields>
+									<Input id="SubOperacao" value="{oModelValueHelp>/operation/SubOperacao}" type="Text"/>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelChaveControle}">
+								<f:fields>
+									<Input id="ChaveControle" required="true" value="{oModelValueHelp>/operation/ChaveControle}" type="Text" showSuggestion="true"
+										showValueHelp="true" valueState="{/operacaoInputChaveControleState}" valueStateText="{/operacaoInputChaveControleStateText}"
+										valueHelpRequest="handleValueHelp($event, 'ControlKeyValueHelp')" suggestionItems="{oModelCockpitOM>/FiltroChaveControleSet}">
+										<suggestionItems>
+											<core:Item key="{oModelCockpitOM>Chave}" text="{oModelCockpitOM>Chave}" additionalText="{oModelCockpitOM>Nome}"/>
+										</suggestionItems>
+									</Input>
+								</f:fields>
+							</f:FormElement>
+							<!--<f:FormElement label="Tipo de Atividade">-->
+							<!--	<f:fields>-->
+									<!--<Input id="TipoAtividade" value="{oModelValueHelp>/operation/TipoAtividade}" type="Text" showSuggestion="true"-->
+									<!--	showValueHelp="true" valueHelpRequest="handleValueHelpTipoAtividade($event, 'TypeActivityValueHelp')"-->
+									<!--	suggestionItems="{oModelCockpitOM>/FiltroTipoAtividadeSet}">-->
+									<!--	<suggestionItems>-->
+									<!--		<core:Item key="{oModelCockpitOM>TipoAtividade}" text="{oModelCockpitOM>TipoAtividade}" additionalText="{oModelCockpitOM>Denominação}"/>-->
+									<!--	</suggestionItems>-->
+									<!--</Input>-->
+									<!--<Select id="TipoAtividade" modelContextChange="changeFilterOrderType" items="{path: 'oModelCockpitOM>/FiltroTipoAtividadeSet' }"-->
+									<!--	forceSelection="false" selectedKey="{oModelValueHelp>/operation/TipoAtividade}" width="100%">-->
+									<!--	<core:Item key="{oModelCockpitOM>TipoAtividade}" text="{oModelCockpitOM>TipoAtividade} - {oModelCockpitOM>Denominação}"/>-->
+									<!--</Select>-->
+							<!--	</f:fields>-->
+							<!--</f:FormElement>-->
+							<f:FormElement label="{i18n>labelLocalInstalacao}">
+								<f:fields>
+									<Input id="LocalInstalacao" value="{oModelValueHelp>/operation/LocalInstalacao}" type="Text" showSuggestion="true" showValueHelp="true"
+										valueHelpRequest="handleValueHelp($event, 'LocationInstallationValueHelp')"
+										suggestionItems="{oModelCockpitOM_BWHANA>/FiltroLocalInstalacaoSet}">
+										<suggestionItems>
+											<core:Item key="{oModelCockpitOM_BWHANA>LocalInstalacao}" text="{oModelCockpitOM_BWHANA>LocalInstalacao}"
+												additionalText="{oModelCockpitOM_BWHANA>DescLocalInstalacao}"/>
+										</suggestionItems>
+									</Input>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelEquipamento}">
+								<f:fields>
+									<Input id="Equipamento" value="{oModelValueHelp>/operation/Equipamento}" type="Text" showSuggestion="true" showValueHelp="true"
+										valueHelpRequest="handleValueHelp($event, 'EquipmentValueHelp')" suggestionItems="{oModelCockpitOM>/FiltroEquipamentoSet}">
+										<suggestionItems>
+											<core:Item key="{oModelCockpitOM>Equipamento}" text="{oModelCockpitOM>Equipamento}" additionalText="{oModelCockpitOM>Descricao}"/>
+										</suggestionItems>
+									</Input>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelCentro}">
+								<f:fields>
+									<Input id="Centro" required="true" value="{oModelValueHelp>/operation/Centro}" type="Text" showValueHelp="true" valueHelpOnly="false"
+										valueState="{/operacaoInputCentroState}" valueStateText="{/operacaoInputCentroStateText}"
+										valueHelpRequest="handleValueHelp($event, 'CenterValueHelp')"/>
+									<!--<Input id="Centro" required="true" value="{oModelValueHelp>/operation/Centro}" type="Text" showSuggestion="true" showValueHelp="true" valueState="{/operacaoInputCentroState}" valueStateText="{/operacaoInputCentroStateText}"-->
+									<!--	valueHelpRequest="handleValueHelp($event, 'CenterValueHelp')" suggestionItems="{oModelCockpitOM_BWHANA>/FiltroCentroSet}">-->
+									<!--	<suggestionItems>-->
+									<!--		<core:Item key="{oModelCockpitOM_BWHANA>Centro}" text="{oModelCockpitOM_BWHANA>Centro}" additionalText="{oModelCockpitOM_BWHANA>NomeCentro}"/>-->
+									<!--	</suggestionItems>-->
+									<!--</Input>-->
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelCentroTrabalho}">
+								<f:fields>
+									<Input id="CentroTrabalho" required="true" value="{oModelValueHelp>/operation/CentroTrabalho}" type="Text" valueHelpOnly="false"
+										showValueHelp="true" valueState="{/operacaoInputCentroTrabalhoState}" valueStateText="{/operacaoInputCentroTrabalhoStateText}"
+										valueHelpRequest="handleValueHelp($event, 'WorkCenterValueHelp')"/>
+									<!--<Input id="CentroTrabalho" required="true" value="{oModelValueHelp>/operation/CentroTrabalho}" type="Text" showSuggestion="true" showValueHelp="true" valueState="{/operacaoInputCentroTrabalhoState}" valueStateText="{/operacaoInputCentroTrabalhoStateText}"-->
+									<!--	valueHelpRequest="handleValueHelp($event, 'WorkCenterValueHelp')" suggestionItems="{oModelCockpitOM_BWHANA>/FiltroCentroTrabalhoSet}">-->
+									<!--	<suggestionItems>-->
+									<!--		<core:ListItem key="{oModelCockpitOM_BWHANA>CentroTrb}" text="{oModelCockpitOM_BWHANA>CentroTrb}"-->
+									<!--			additionalText="{oModelCockpitOM_BWHANA>DescCentroTrb} - {oModelCockpitOM_BWHANA>Centro}"/>-->
+									<!--	</suggestionItems>-->
+									<!--</Input>-->
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelRelevRserva}">
+								<f:fields>
+									<Select id="RelevanciaReserva" forceSelection="true" selectedKey="{oModelValueHelp>/operation/RelevanciaReserva}">
+										<items>
+											<core:Item text="{i18n>textApartirLiberacao}" key="2"/>
+											<core:Item text="{i18n>textNunca}" key="1"/>
+											<core:Item text="{i18n>textImediatamente}" key="3"/>
+										</items>
+									</Select>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelCondicaoInstalacao}">
+								<f:fields>
+									<Select id="CondicaoSistema" items="{oModelCockpitOM>/FiltroCondicaoInstalacaoSet}" forceSelection="false"
+										selectedKey="{oModelValueHelp>/operation/CondicaoSistema}">
+										<core:Item key="{oModelCockpitOM>CondInstal}" text="{oModelCockpitOM>CondInstal} - {oModelCockpitOM>Descricao}"/>
+									</Select>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelCondicaoInstalacao}">
+								<f:fields>
+									<Input id="NumCapacidade" type="Text" value="{oModelValueHelp>/operation/NumCapacidade}"/>
+									<!--<Select id="capacidadeNecessariaUnidadeInputOperacao" selectedKey="{oModelValueHelp>/operation/Unidade}">-->
+									<!--	<items>-->
+									<!--		<core:Item text="" key=""/>-->
+									<!--		<core:Item text="Hora(s)" key="H"/>-->
+									<!--		<core:Item text="Minuto(s)" key="MIN"/>-->
+									<!--		<core:Item text="Segundo(s)" key="MSE"/>-->
+									<!--	</items>-->
+									<!--</Select>-->
+									<!--<Input id="capacidadeNecessariaUnidadeInputOperacao" value="{oModelValueHelp>/operation/UnidadeDesc}" liveChange="updateSuggestionItems" showSuggestion="true" showValueHelp="true"-->
+									<!--	valueHelpRequest=".handleValueHelp($event, 'UnitValueHelp')" selectedKey="{oModelValueHelp>/operation/Unidade}">-->
+									<!--	<suggestionItems>-->
+									<!--		<core:Item key="{oModelCockpitOM>Unidade}" text="{oModelCockpitOM>Descricao} - {oModelCockpitOM>Descricao}"/>-->
+									<!--	</suggestionItems>-->
+									<!--</Input>-->
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelDuracao}">
+								<f:fields>
+									<Input type="Number" id="duracaoInputOperacao" value="{oModelValueHelp>/operation/Duracao}" placeholder="{i18n>placeholderHoraInic}"/>
+									<Select id="duracaoUnidadeInputOperacao" selectedKey="{oModelValueHelp>/operation/UnidDuracao}">
+										<items>
+											<core:Item text="" key=""/>
+											<core:Item text="{i18n>textHoras}" key="H"/>
+											<core:Item text="{i18n>textMinutos}" key="MIN"/>
+											<core:Item text="{i18n>textSegundos}" key="MSE"/>
+										</items>
+									</Select>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelTrabalho}">
+								<f:fields>
+									<Input type="Number" id="trabalhoInputOperacao" value="{oModelValueHelp>/operation/Trabalho}" placeholder="{i18n>placeholderTrabalho}"/>
+									<Select id="trabalhoUnidadeInputOperacao" selectedKey="{oModelValueHelp>/operation/Unidade}">
+										<items>
+											<core:Item text="" key=""/>
+											<core:Item text="{i18n>textHoras}" key="H"/>
+											<core:Item text="{i18n>textMinutos}" key="MIN"/>
+											<core:Item text="{i18n>textSegundos}" key="MSE"/>
+										</items>
+									</Select>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelDataRestrIniHoraIni}">
+								<f:fields>
+									<Select id="RestricaoInicio" forceSelection="false" 
+										selectedKey="{oModelValueHelp>/operation/RestricaoInicio}">
+										<items>
+											<core:Item text="" key=""/>
+											<core:Item text="{i18n>text1InicObrigEm}" key="1"/>
+											<core:Item text="{i18n>text2InicNaoAntDe}" key="2"/>
+											<core:Item text="{i18n>text3InicNaoDepDe}" key="3"/>
+											<core:Item text="{i18n>text5InicPlanRec}" key="5"/>
+										</items>
+									</Select>
+									<DateTimePicker id="DTP2" value="{oModelValueHelp>/operation/DataHoraRestricaoInicio}" valueFormat="dd/MM/yyyy HH:mm:ss"
+										displayFormat="short" class="sapUiSmallMarginBottom"/>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="{i18n>labelDataRestrTermHoraTerm}">
+								<f:fields>
+									<Select id="RestricaoFim" forceSelection="false" 
+										selectedKey="{oModelValueHelp>/operation/RestricaoFim}">
+										<items>
+											<core:Item text="" key=""/>
+											<core:Item text="{i18n>text1FimObgEm}" key="1"/>
+											<core:Item text="{i18n>textFimNaoAntesDe}" key="2"/>
+											<core:Item text="{i18n>textFimNaoDepoisDe}" key="3"/>
+											<core:Item text="{i18n>text4FimDefConf}" key="4"/>
+										</items>
+									</Select>
+									<DateTimePicker id="DTP3" value="{oModelValueHelp>/operation/DataHoraRestricaoFim}" valueFormat="dd/MM/yyyy HH:mm:ss" displayFormat="short"
+										class="sapUiSmallMarginBottom"/>
+								</f:fields>
+							</f:FormElement>
+						</f:formElements>
+					</f:FormContainer>
+				</f:formContainers>
+			</f:Form>
+		</VBox>
+		<buttons>
+			<Button text="{i18n>textAlterar}" press=".editOperation"/>
+			<Button text="{i18n>textCancelar}" press=".closeDialog"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,20 @@
+<core:FragmentDefinition xmlns="sap.ui.comp.valuehelpdialog" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<ValueHelpDialog title="{i18n>lblFragFilterLocationInstallation}"  supportRanges="true" ok=".onDialogOkPress" cancel=".onDialogCancelPress" key="LocalInstalacao" keys="CentroLocalizacao" descriptionKey="DescLocalInstalacao">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search="onFilterBarSearch">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="LocalInstalacao" label="{i18n>lblFragFilterLocationInstallation}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="LocalInstalacaoFiltro"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="DescLocalInstalacaoFiltro" label="{i18n>lblFragFilterDescricao}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="DescLocalInstalacaoFiltro"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

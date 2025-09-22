@@ -1,0 +1,60 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Dialog title="{i18n>criarOrdemManu}" afterOpen="onBeforeOpen">
+		<FlexBox direction="Column" class="sapUiSmallMargin">
+			<Text class="sapUiSmallMarginBottom" text="{i18n>criandoOrdemNotaManu} {/noteCode}"/>
+			<Label text="{i18n>tipoDeOrdem}" required="true"/>
+			<!--<MultiInput id="CreateOrderType" valueHelpOnly="true" showValueHelp="true" valueHelpRequest=".onTypePress($event, 'FiltroTipoOrdemSet')"-->
+			<!--	tokens="{ path: '/CreateOrderType'}" valueState="{/tipoOrdemState}" valueStateText="{/tipoOrdemText}">-->
+			<!--	<tokens>-->
+			<!--		<Token editable="false" text="{text}" key="{key}"/>-->
+			<!--	</tokens>-->
+			<!--</MultiInput>-->
+			
+			<Select id="CreateOrderType" 
+					items="{path: 'oModelCockpitOM>/FiltroTipoOrdemSet', filters: [{path: 'TipoOrdem', operator: 'StartsWith', value1: 'Y'}] }" 
+					forceSelection="false" 
+					selectedKey="{/CreateOrderType}"
+					valueState="{/tipoOrdemState}" 
+					valueStateText="{/tipoOrdemText}" 
+					change="enableTipoAtividade"
+					enabled="{/enableTypeOrder}"
+					width="100%">
+				<core:Item key="{oModelCockpitOM>TipoOrdem}" text="{oModelCockpitOM>TipoOrdem} / {oModelCockpitOM>Denominacao}" />
+			</Select>
+			
+			<Label text="{i18n>tipoDeAtividade}" required="true"/>
+			<!--<MultiInput id="CreateActivityType" valueHelpOnly="true" showValueHelp="true" valueHelpRequest=".onTypePress($event, 'FiltroTipoAtividadeSet')"-->
+			<!--	tokens="{ path: '/CreateActivityType'}" valueState="{/tipoAtividadeState}" valueStateText="{/tipoAtividadeText}">-->
+			<!--	<tokens>-->
+			<!--		<Token editable="false" text="{text}" key="{key}"/>-->
+			<!--	</tokens>-->
+			<!--</MultiInput>-->
+			
+			<Select id="CreateActivityType"  
+					forceSelection="false" 
+					selectedKey="{/CreateActivityType}" 
+					valueState="{/tipoAtividadeState}" 
+					valueStateText="{/tipoAtividadeText}"
+					change="changeValueStateTipoAtividade"
+					enabled="{/enableActivityType}"
+					width="100%">
+				<!--<core:Item key="{oModelCockpitOM>TipoAtividade}" text="{oModelCockpitOM>Denominação}" />-->
+			</Select>
+			
+			<Label text="{i18n>centroTrabalhoOperacao0010}" required="true"/>
+			<Input type="Text" 
+				value="{/CentroTrabalhoOparacao0010}" 
+				valueState="{/centroTrabalhoOperacao0010State}" 
+				valueStateText="{/centroTrabalhoOperacao0010Text}"
+				showValueHelp="true" 
+				valueHelpRequest="handleValueHelpWorkCenter($event, 'WorkCenter')">
+			</Input>
+		</FlexBox>
+		<beginButton>
+			<Button text="{i18n>textCriar}" press="createOrder" class="sapUiTinyMarginEnd"/>
+		</beginButton>
+		<endButton>
+			<Button text="{i18n>textCancelar}" press="onCancelCreation"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,20 @@
+<core:FragmentDefinition xmlns="sap.ui.comp.valuehelpdialog" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<ValueHelpDialog title="{i18n>titleTipoOrdem}" ok=".onDialogOkPress" cancel=".onDialogCancelPress" key="TipoOrdem" descriptionKey="Denominacao">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search="onFilterBarSearch">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="TipoOrdem" label="{i18n>labelTipo}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="TipoOrdem"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="DenominacaoFiltro" label="{i18n>labelDenominacao}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="Denominacao"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

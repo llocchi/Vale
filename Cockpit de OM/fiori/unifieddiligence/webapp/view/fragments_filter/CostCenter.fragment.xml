@@ -1,0 +1,23 @@
+<core:FragmentDefinition xmlns="sap.ui.comp.valuehelpdialog" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<ValueHelpDialog title="{i18n>lblCentroCusto}" ok=".onDialogOkPress" cancel=".onDialogCancelPress" 
+		key="AreaContabCusto" keys="CentroCusto" descriptionKey="Descricao" supportRanges="true">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search="onFilterBarSearch">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="CentroCusto" label="{i18n>lblCentroCusto}" 
+						visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="CentroCusto"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="Descricao" label="{i18n>lblFragFilterDescricao}" 
+						visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="Descricao"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

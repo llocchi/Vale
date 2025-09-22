@@ -1,0 +1,221 @@
+<mvc:View controllerName="NoteMaintenance.OM-Cockpit-NoteMaintenance.controller.OrderList" xmlns:l="sap.ui.layout" xmlns:f="sap.f"
+	xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:fb="sap.ui.comp.filterbar" xmlns:vm="sap.ui.comp.variants" xmlns:core="sap.ui.core">
+	<f:DynamicPage id="OrderdynamicPageListOrderMaintenance">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:heading>
+					<Title text="{i18n>textListOrdensMan}"/>
+				</f:heading>
+				<f:navigationActions>
+					<OverflowToolbarButton type="Transparent" icon="sap-icon://full-screen" press=".handleFullScreen" tooltip="{i18n>tooltipEntraTelaCheia}"
+						visible="{= ${/actionButtonsInfo/endColumn/fullScreen} !== null }"/>
+					<OverflowToolbarButton type="Transparent" icon="sap-icon://exit-full-screen" press=".handleExitFullScreen" tooltip="{i18n>tooltipSaiTelaCheia}"
+						visible="{= ${/actionButtonsInfo/endColumn/exitFullScreen} !== null }"/>
+					<OverflowToolbarButton type="Transparent" icon="sap-icon://decline" press=".handleClose" tooltip="{i18n>tooltipFechaColuna}"
+						visible="{= ${/actionButtonsInfo/endColumn/closeColumn} !== null }"/>
+				</f:navigationActions>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:header>
+			<f:DynamicPageHeader pinnable="true">
+				<vm:VariantManagement variantItems="{/VariantsOrder}" standardItemText="{i18n>standardItemTextPadrao}" select="onSelectVariant" save="onSaveAsVariant"
+					enabled="true" manage="onManageVariant" showExecuteOnSelection="false" showShare="false" id="variantManagementOrder" showSetAsDefault="false">
+					<vm:variantItems>
+						<vm:VariantItem text="{VariantName}" key="{VariantKey}"/>
+					</vm:variantItems>
+				</vm:VariantManagement>
+				<fb:FilterBar id="filterBar" search="onSearch" useToolbar="false" showGoOnFB="true" showFilterConfiguration="false"
+					clear="onPressClearFilterBar" showClearOnFB="true">
+					<fb:filterGroupItems>
+						<fb:FilterGroupItem name="CentroGrpPlanejamento" groupName="g1" visibleInFilterBar="true" label="{i18n>labelCtPlan}">
+							<fb:control>
+								<MultiInput id="OrderCenterPlanningGroup" valueHelpOnly="true" showValueHelp="true" required="true"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroCentroSet')" tokens="{filterOrder>/CenterPlanningGroup}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						
+						<fb:FilterGroupItem name="CentroCentroTrabalho" groupName="g1" visibleInFilterBar="true" label="{i18n>labelCtCtTrab}">
+							<fb:control>
+								<MultiInput type="Text" id="OrderCenterWorkCenter" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest="onFilterHelpPress($event, 'FiltroCentroSet')" tokens="{filterOrder>/CenterWorkCenter}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<fb:FilterGroupItem name="CentroTrabalho" groupName="g1" visibleInFilterBar="true" label="{i18n>labelCtTrab}">
+							<fb:control>
+								<MultiInput type="Text" id="OrderWorkCenter" enabled="{path:'filterOrder>/CenterWorkCenter', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpOnly="true" showValueHelp="true" valueHelpRequest=".onFilterWorkCenterHelpPress($event, 'FiltroCentroTrabalhoSet')"
+									tokens="{filterOrder>/WorkCenter}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						
+						<fb:FilterGroupItem name="GrupoPlanejamento" groupName="g1" visibleInFilterBar="true" label="{i18n>labelGrpPlan}">
+							<fb:control>
+								<MultiInput type="Text" id="OrderPlanningGroup"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" valueHelpOnly="true" showValueHelp="true"
+									valueHelpRequest=".onFilterPlanningGroupHelpPress($event, 'FiltroGrpPlanejamentoSet')" tokens="{filterOrder>/PlanningGroup}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<fb:FilterGroupItem name="Revisao" groupName="g1" visibleInFilterBar="true" label="{i18n>labelRevisao}">
+							<fb:control>
+								<MultiInput type="Text" id="OrderReview" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroRevisaoSet')" tokens="{filterOrder>/Review}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						
+						<fb:FilterGroupItem name="LocationCenter" groupName="g1" visibleInFilterBar="true" label="{i18n>labelCtLocal}">
+							<fb:control>
+								<MultiInput id="OrderLocationCenter" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroCentroLocalizacaoSet')" tokens="{ path: 'filterOrder>/LocationCenter'}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<fb:FilterGroupItem name="LocalInstalacao" groupName="g1" visibleInFilterBar="true" label="{i18n>labelLocalInstal}">
+							<fb:control>
+								<MultiInput type="Text" id="OrderLocationInstallation" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterOrder>/LocationCenter', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest="onFilterLocationInstallationHelpPress($event, 'FiltroLocalInstalacaoSet')" tokens="{filterOrder>/LocationInstallation}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<fb:FilterGroupItem name="UserStatus" groupName="g1" visibleInFilterBar="true" label="{i18n>labelStatUsu}">
+							<fb:control>
+								<MultiInput id="OrderUserStatus" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest=".onFilterUserStatusOrderHelpPress($event, 'FiltroStatusUsuarioOrdSet')" tokens="{filterOrder>/UserStatus}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<fb:FilterGroupItem name="SystemStatus" groupName="g1" visibleInFilterBar="true" label="{i18n>labelStatSistem}">
+							<fb:control>
+								<MultiInput id="OrderSystemStatus" valueHelpOnly="true" showValueHelp="true" required="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroStatusSistemaOrdSet')" tokens="{filterOrder>/SystemStatus}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!-- Início - Gabriel Aquino - C0621885 - 10/01/2022 - Backlog 413939 - Inclusão do campo Equipamento.-->
+						<fb:FilterGroupItem name="Equipment" groupName="g1" visibleInFilterBar="true" label="{i18n>labelEquipamento}">
+							<fb:control>
+								<MultiInput id="OrderEquipment" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroEquipamentoSet')" tokens="{filterOrder>/Equipment}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!-- Fim - Gabriel Aquino - C0621885 - 10/01/2022 - Backlog 413939 - Inclusão do campo Equipamento.-->
+						<fb:FilterGroupItem name="OrderNumber" groupName="g1" visibleInFilterBar="true" label="{i18n>labelNOrd}">
+							<fb:control>
+								<MultiInput id="OrderOrderNumber" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroOrdemManutencaoSet')" tokens="{ path: 'filterOrder>/OrderNumber'}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!--Início - Marcell Abreu (C0615452) - 03/08/2020 - Alteração formato do campo (Task 90692)-->
+						<!--<fb:FilterGroupItem name="OrderType" groupName="g1" visibleInFilterBar="true" label="Tipo">
+							<fb:control>
+								<MultiInput type="Text" id="OrderOrderType" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" 
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroTipoOrdemSet')" tokens="{filterOrder>/OrderType}">
+									<tokens>
+										<Token editable="false" text="{filterOrder>text}" key="{filterOrder>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>-->
+						<fb:FilterGroupItem name="OrderType" groupName="g1" visibleInFilterBar="true" label="{i18n>lblTipo}">
+							<fb:control>
+								<MultiComboBox showSecondaryValues="true" id="OrderOrderType" width="500px" items="{path: 'oModelCockpitOM_BWHANA>/FiltroTipoOrdemSet'}"
+									enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" selectedKeys="{filterOrder>/OrderType}">
+									<core:ListItem key="{oModelCockpitOM_BWHANA>TipoOrdem}" text="{oModelCockpitOM_BWHANA>TipoOrdem} - {oModelCockpitOM_BWHANA>Denominacao}"/>
+								</MultiComboBox>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!--Fim - Marcell Abreu (C0615452) - 03/08/2020 - Alteração formato do campo (Task 90692)-->
+						<!--Início - Marcell Abreu (C0615452) - 03/08/2020 - Inclusão do campo Ativo Crítico (Task 90684)-->
+						<fb:FilterGroupItem name="AtivoCritico" groupName="g1" visibleInFilterBar="true" label="{i18n>labelFlagAtvCrtc}">
+							<fb:control>
+								<ComboBox enabled="{path:'filterOrder>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									selectedKey="{filterOrder>/AtivoCritico}">
+									<core:Item key="" text="{i18n>textTodos}"/>
+									<core:Item key="S" text="{i18n>textSim}"/>
+									<core:Item key="N" text="{i18n>textNao}"/>
+								</ComboBox>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!-- Fim - Marcell Abreu (C0615452) - 03/08/2020 - Inclusão do campo Ativo Crítico (Task 90684)-->
+					</fb:filterGroupItems>
+				</fb:FilterBar>
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<Table id="orderMaintenanceTable" growing="true" growingThreshold="12">
+				<headerToolbar>
+					<OverflowToolbar>
+						<Title id="titleOrdemManutencaoTable" text="{i18n>textOrdMan} {filterOrder>/countListOrder}" busyIndicatorSize="Auto" level="H2"/>
+						<ToolbarSpacer/>
+						<Button tooltip="View Sort Settings" icon="sap-icon://sort" press="handleSortButtonPressed"/>
+					</OverflowToolbar>
+				</headerToolbar>
+				<columns>
+					<Column id="columnAssociate" width="50px"><Text text=""/></Column>
+					<Column id="columnCodigoOrder" width="150px"><Text text="{i18n>textCodigo}"/></Column>
+					<Column id="columnCentroLocalizacaoOrder"><Text text="{i18n>textDescr}"/></Column>
+				</columns>
+				<dependents>
+					<ColumnListItem type="Inactive" press=".onOrderLinkPress" id="columnListItemOrderMaintenance">
+						<cells>
+							<Button icon="sap-icon://attachment" press=".onOrderSelected(${oModelCockpitOM_BWHANA>CodOrdem})"/>
+							<!--<Button icon="sap-icon://attachment" press=".onOrderSelected(${oModelCockpitOM>Ordem})"/>-->
+							<Link text="{oModelCockpitOM_BWHANA>CodOrdem}" press=".onOrderLinkPress"/>
+							<Label text="{oModelCockpitOM_BWHANA>DescOrdem}"/>
+							<!--<Link text="{oModelCockpitOM>Ordem}" press=".onOrderLinkPress"/>-->
+							<!--<Label text="{oModelCockpitOM>DescOrdem}"/>-->
+						</cells>
+					</ColumnListItem>
+				</dependents>
+			</Table>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

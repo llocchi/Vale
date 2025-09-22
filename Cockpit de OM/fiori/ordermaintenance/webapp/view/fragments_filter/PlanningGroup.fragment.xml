@@ -1,0 +1,21 @@
+<core:FragmentDefinition xmlns="sap.ui.comp.valuehelpdialog" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<ValueHelpDialog title="{i18n>ttlGrpPlan}" ok=".onDialogOkPress" cancel=".onDialogCancelPress" key="GrpPlanejamento" keys="Centro"
+		descriptionKey="DescGrpPlan">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search="onFilterBarSearch">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="GrpPlanejamento" label="{i18n>lblPlanej}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="GrpPlanejamentoFiltro"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="DescGrpPlanFiltro" label="{i18n>lblDescr}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="DescGrpPlanFiltro"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

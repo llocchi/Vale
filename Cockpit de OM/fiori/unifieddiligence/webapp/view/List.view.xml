@@ -1,0 +1,2129 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:u="sap.uxap" xmlns:l="sap.ui.layout" xmlns:f="sap.f"
+	xmlns:fb="sap.ui.comp.filterbar" controllerName="UnifiedDiligence.OM-Cockpit-UnifiedDiligence.controller.List"
+	xmlns:html="http://www.w3.org/1999/xhtml" xmlns:tnt="sap.tnt" xmlns:vm="sap.ui.comp.variants" xmlns:form="sap.ui.layout.form"
+	xmlns:m="sap.m">
+	<f:DynamicPage id="dynamicPageUnifiedDiligence" xmlns:mc="sap.suite.ui.microchart" class="listContent">
+		<!-- DynamicPage Title -->
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:heading>
+					<Title text="{i18n>titleDiligenciamento}"/>
+				</f:heading>
+			</f:DynamicPageTitle>
+		</f:title>
+		<!-- DynamicPage Header -->
+		<f:header>
+			<f:DynamicPageHeader pinnable="true">
+				<l:VerticalLayout width="100%" class="gridWrapper">
+					<vm:VariantManagement variantItems="{/VariantsDiligence}" select="onSelectVariant" save="onSaveAsVariant" enabled="true"
+						manage="onManageVariant" showExecuteOnSelection="false" showShare="false" id="variantManagement" showSetAsDefault="false">
+						<vm:variantItems>
+							<vm:VariantItem text="{VariantName}" key="{VariantKey}"/>
+						</vm:variantItems>
+					</vm:VariantManagement>
+					<fb:FilterBar id="filterBar" useToolbar="false" search="onPressSearchAll" showGoOnFB="true" showFilterConfiguration="false"
+						clear="onPressClearFilterBar" showClearOnFB="true">
+						<fb:filterGroupItems>
+							<!-- Inicio - Marcell Abreu - 24/08/2020 -->
+							<fb:FilterGroupItem id="bSearchType" name="SearchType" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFiltroTipoPesquisa}">
+								<fb:control>
+									<MultiComboBox showSecondaryValues="true" width="500px" id="SearchType" required="true" selectedKeys="{filter>/selectedKeysSearchType}"
+										selectionFinish=".changeSearchTypes" enabled="true">
+										<core:ListItem key="1" text="{i18n>typeReserve}"/>
+										<core:ListItem key="2" text="{i18n>typeRequisition}"/>
+									</MultiComboBox>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!-- 
+						<fb:FilterGroupItem name="OrderNumber" groupName="g1" visibleInFilterBar="true" label="Nº da Ordem">
+							<fb:control>
+								<MultiInput id="OrderNumber" valueHelpOnly="true" showValueHelp="true"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroOrdemManutencaoSet')" tokens="{ path: 'filter>/OrderNumber'}">
+									<tokens>
+										<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>-->
+							<!-- Fim - Marcell Abreu - 24/08/2020 -->
+							<fb:FilterGroupItem name="CenterPlanningGroup" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFiltroCentroPlanejamento}">
+								<fb:control>
+									<MultiInput id="CenterPlanningGroup" valueHelpOnly="true" showValueHelp="true" required="true"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroCentroSet')" tokens="{ path: 'filter>/CenterPlanningGroup' }">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem name="CentroCentroTrabalho" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFiltroCentroCentroTrabalho}">
+								<fb:control>
+									<!--Ricardo Magno - (C0622403) - Inicio - 26/10/2021 - Tornar obrigatório o campo Centro de Planejamento.-->
+									<MultiInput type="Text" id="CenterWorkCenter" valueHelpOnly="true" showValueHelp="true" required="true"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest="onFilterHelpPress($event, 'FiltroCentroSet')" tokens="{filter>/CenterWorkCenter}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+									<!--Ricardo Magno - (C0622403) - Fim - 26/10/2021 - Tornar obrigatório o campo Centro de Planejamento.-->
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem name="CentroTrabalho" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFiltroCentroTrabalho}">
+								<fb:control>
+									<MultiInput type="Text" id="WorkCenter" enabled="{path:'filter>/CenterWorkCenter', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpOnly="true" showValueHelp="true" valueHelpRequest="onFilterWorkCenterHelpPress($event, 'FiltroCentroTrabalhoSet')"
+										tokens="{filter>/WorkCenter}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!--<fb:FilterGroupItem groupName="g1" name="DirExec" visibleInFilterBar="true" label="{i18n>lblFiltroDiretoriaExecutiva}">
+								<fb:control>
+									<MultiInput id="DirExec" valueHelpOnly="true" enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										showValueHelp="true" valueHelpRequest=".onFilterHelpPress($event, 'FiltroDirExecSet')" tokens="{filter>/DirExec}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem groupName="g1" name="Dir" visibleInFilterBar="true" label="{i18n>lblFiltroDiretoria}">
+								<fb:control>
+									<MultiInput id="Dir" valueHelpOnly="true" enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										showValueHelp="true" valueHelpRequest=".onFilterHelpPress($event, 'FiltroDirSet')" tokens="{filter>/Dir}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem groupName="g1" name="GerExec" visibleInFilterBar="true" label="{i18n>lblFiltroGerenciaExecutiva}">
+								<fb:control>
+									<MultiInput id="GerExec" valueHelpOnly="true" enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										showValueHelp="true" valueHelpRequest=".onFilterHelpPress($event, 'FiltroGerExecSet')" tokens="{filter>/GerExec}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem groupName="g1" name="GerArea" visibleInFilterBar="true" label="{i18n>lblFiltroGerenciaArea}">
+								<fb:control>
+									<MultiInput id="GerArea" valueHelpOnly="true" enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										showValueHelp="true" valueHelpRequest=".onFilterHelpPress($event, 'FiltroGerAreaSet')" tokens="{filter>/GerArea}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem groupName="g1" name="Superv" visibleInFilterBar="true" label="{i18n>lblFiltroSupervisao}">
+								<fb:control>
+									<MultiInput id="Superv" valueHelpOnly="true" enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										showValueHelp="true" valueHelpRequest=".onFilterHelpPress($event, 'FiltroSupervSet')" tokens="{filter>/Superv}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>-->
+							<fb:FilterGroupItem name="GrupoPlanejamento" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFiltroGrpPlanejamento}">
+								<fb:control>
+									<MultiInput type="Text" id="PlanningGroup" enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpOnly="true" showValueHelp="true" valueHelpRequest=".onFilterPlanningGroupHelpPress($event, 'FiltroGrpPlanejamentoSet')"
+										tokens="{filter>/PlanningGroup}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!-- Início - Gabriel Aquino - C0621885 - 12/05/2022 - Inclusão do campo Revisão.-->
+							<fb:FilterGroupItem name="Revisao" groupName="g1" visibleInFilterBar="true" label="{i18n>lblRevisao}">
+								<fb:control>
+									<MultiInput type="Text" id="Review" valueHelpOnly="true" showValueHelp="true"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroRevisaoSet')" tokens="{filter>/Review}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!-- Fim - Gabriel Aquino - C0621885 - 12/05/2022 - Inclusão do campo Revisão.-->
+							<fb:FilterGroupItem name="LocationCenter" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFiltroCentroLocalizacao}">
+								<fb:control>
+									<MultiInput id="LocationCenter" valueHelpOnly="true" showValueHelp="true"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroCentroLocalizacaoSet')" tokens="{ path: 'filter>/LocationCenter'}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem name="LocalInstalacao" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFiltroLocalInstalacao}">
+								<fb:control>
+									<MultiInput type="Text" id="LocationInstallation" valueHelpOnly="true" showValueHelp="true"
+										enabled="{path:'filter>/LocationCenter', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest="onFilterLocationInstallationHelpPress($event, 'FiltroLocalInstalacaoSet')" tokens="{filter>/LocationInstallation}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!-- Inicio - Marcell Abreu - 24/08/2020 -->
+							<fb:FilterGroupItem name="OrderNumber" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFiltroNumOrdem}">
+								<fb:control>
+									<MultiInput id="OrderNumber" valueHelpOnly="true" showValueHelp="true"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroOrdemManutencaoSet')" tokens="{ path: 'filter>/OrderNumber'}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!-- Fim - Marcell Abreu - 24/08/2020 -->
+							<fb:FilterGroupItem name="UserStatus" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFiltroStatusUsuario}">
+								<fb:control>
+									<MultiInput id="UserStatus" valueHelpOnly="true" showValueHelp="true"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest=".onFilterUserStatusHelpPress($event, 'FiltroStatusUsuarioOrdSet')" tokens="{filter>/UserStatus}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem name="SystemStatus" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFiltroStatusSistema}">
+								<fb:control>
+									<MultiInput id="SystemStatus" valueHelpOnly="true" showValueHelp="true" required="true"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroStatusSistemaOrdSet')" tokens="{filter>/SystemStatus}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!-- Inicio - Ricardo Ferreira - C0622403 - 15/03/2023 - Backlog 888724 - Inclusão do campo Equipamento na aplicação do Diligenciamento Unificado.-->
+							<fb:FilterGroupItem name="Equipment" groupName="g1" visibleInFilterBar="true" label="{i18n>labelEquipamento}">
+								<fb:control>
+									<MultiInput id="Equipment" valueHelpOnly="true" showValueHelp="true"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroEquipamentoSet')" tokens="{filter>/Equipment}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!-- Fim - Ricardo Ferreira - C0622403 - 15/03/2023 - Backlog 888724 - Inclusão do campo Equipamento na aplicação do Diligenciamento Unificado.-->
+							<fb:FilterGroupItem groupName="g1" visibleInFilterBar="true" name="Recebedor" label="{i18n>lblFiltroRecebedor}">
+								<fb:control>
+									<Input type="Text" id="Receiver" change="fetchingVariants" value="{filter>/Receiver}"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"/>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem groupName="g1" name="Material" visibleInFilterBar="true" label="{i18n>lblFiltroMaterial}">
+								<fb:control>
+									<MultiInput id="Material" valueHelpOnly="true" showValueHelp="true"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroMaterialSet')" tokens="{filter>/Material}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem groupName="g1" visibleInFilterBar="true" name="Requisitante" label="{i18n>lblFiltroRequisitante}">
+								<fb:control>
+									<Input type="Text" id="Requester" change="fetchingVariants" value="{filter>/Requester}"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"/>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem groupName="g1" name="PontoDescarga" visibleInFilterBar="true" label="{i18n>lblFiltroPontoDescarga}">
+								<fb:control>
+									<MultiInput id="DischargePoint" valueHelpOnly="true" showValueHelp="true"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroPontoDescargaSet')" tokens="{filter>/DischargePoint}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem id="bReserve" visible="false" groupName="g1" name="Reserva" visibleInFilterBar="true" label="{i18n>lblFiltroReserva}">
+								<fb:control>
+									<MultiInput id="Reserve" valueHelpOnly="true" showValueHelp="true"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest=".onFilterHelpPress($event, 'ReservaSet')" tokens="{filter>/Reserve}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem id="bstatusQuantidade" visible="false" groupName="g1" name="StatusQuantidade" visibleInFilterBar="true"
+								label="{i18n>lblFiltroStatusQuantidadeReserva}">
+								<fb:control>
+									<!--					<MultiComboBox showSecondaryValues="true" id="statusQuantidade"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" width="500px"
+										items="{FiltroStatusQtdeModel>/StatusQtde}" selectedKeys="{filter>/selectedKeysStatusQt}" selectionFinish=".fetchingVariants">
+										<core:ListItem key="{FiltroStatusQtdeModel>StatusQtdeKey}" text="{FiltroStatusQtdeModel>StatusQtde}"/>
+									</MultiComboBox>-->
+									<MultiComboBox showSecondaryValues="true" id="statusQuantidade"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" width="500px"
+										selectedKeys="{filter>/selectedKeysStatusQt}" selectionFinish=".fetchingVariants">
+										<core:ListItem key="0" text="{i18n>filtroStatusQtdeZerado}"/>
+										<core:ListItem key="1" text="{i18n>filtroStatusQtdeSuficiente}"/>
+										<core:ListItem key="2" text="{i18n>filtroStatusQtdeInsuficiente}"/>
+										<core:ListItem key="3" text="{i18n>filtroStatusQtdeZeradoCompleto}"/>
+									</MultiComboBox>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!-- Inicio - 16/20/2020 - Marcell Abreu (c0615452) - Adequação do filtro Status Etapa/Entrega-->
+							<!--	<fb:FilterGroupItem groupName="g1" name="StatusEtapa" visibleInFilterBar="true" label="Status Entrega">
+								<fb:control>
+									<MultiComboBox showSecondaryValues="true" id="status" width="500px" items="{path: 'oModelCockpitOM_BWHANA>/FiltroStatusEtapaReservaSet'}"
+										selectedKeys="{filter>/selectedKeysStatusStep}"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" selectionFinish="fetchingVariants">
+										<core:ListItem key="{oModelCockpitOM_BWHANA>StatusEtapa}" text="{oModelCockpitOM_BWHANA>DescStatus}"/>
+									</MultiComboBox>
+								</fb:control>
+							</fb:FilterGroupItem>-->
+							<fb:FilterGroupItem id="bstatusEtapa" visible="false" groupName="g1" name="StatusEtapa" visibleInFilterBar="true"
+								label="{i18n>lblFiltroStatusEtapa}">
+								<fb:control>
+									<MultiComboBox showSecondaryValues="true" id="statusEtapa" width="500px" selectedKeys="{filter>/selectedKeysStatusStep}"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" selectionFinish="fetchingVariants">
+										<core:ListItem key="{i18n>comboFiltroRequisicaoCriada}" text="{i18n>comboFiltroRequisicaoCriada}"/>
+										<core:ListItem key="{i18n>comboFiltroRequisicaoRejeitada}" text="{i18n>comboFiltroRequisicaoRejeitada}"/>
+										<core:ListItem key="{i18n>comboFiltroRequisicaoAprovada}" text="{i18n>comboFiltroRequisicaoAprovada}"/>
+										<core:ListItem key="{i18n>comboFiltroPedidoCriado}" text="{i18n>comboFiltroPedidoCriado}"/>
+										<core:ListItem key="{i18n>comboFiltroPedidoRejeitado}" text="{i18n>comboFiltroPedidoRejeitado}"/>
+										<core:ListItem key="{i18n>comboFiltroPedidoAprovado}" text="{i18n>comboFiltroPedidoAprovado}"/>
+										<core:ListItem key="{i18n>comboFiltroPedidoAceito}" text="{i18n>comboFiltroPedidoAceito}"/>
+										<core:ListItem key="{i18n>comboFiltroFornecimentoCriado}" text="{i18n>comboFiltroFornecimentoCriado}"/>
+										<core:ListItem key="{i18n>comboFiltroNfeGeradaFornecedor}" text="{i18n>comboFiltroNfeGeradaFornecedor}"/>
+										<core:ListItem key="{i18n>comboFiltroASNCriado}" text="{i18n>comboFiltroASNCriado}"/>
+										<core:ListItem key="{i18n>comboFiltroASNAceito}" text="{i18n>comboFiltroASNAceito}"/>
+										<core:ListItem key="{i18n>comboFiltroASNRejeitado}" text="{i18n>comboFiltroASNRejeitado}"/>
+										<core:ListItem key="{i18n>comboFiltroASNCancelado}" text="{i18n>comboFiltroASNCancelado}"/>
+										<core:ListItem key="{i18n>comboFiltroMaterialAColetar}" text="{i18n>comboFiltroMaterialAColetar}"/>
+										<core:ListItem key="{i18n>comboFilterCTERecebido}" text="{i18n>comboFilterCTERecebido}"/>
+										<core:ListItem key="{i18n>comboFilterMaterialColetado}" text="{i18n>comboFilterMaterialColetado}"/>
+										<core:ListItem key="{i18n>comboFilterMaterialPortaria}" text="{i18n>comboFilterMaterialPortaria}"/>
+										<core:ListItem key="{i18n>comboFilterPassaporteCriado}" text="{i18n>comboFilterPassaporteCriado}"/>
+										<core:ListItem key="{i18n>comboFilterLiberadoPostoAvançado}" text="{i18n>comboFilterLiberadoPostoAvançado}"/>
+										<core:ListItem key="{i18n>comboFilterDescarregamentoIniciado}" text="{i18n>comboFilterDescarregamentoIniciado}"/>
+										<core:ListItem key="{i18n>comboFilterMercadoriaRecebArmazem}" text="{i18n>comboFilterMercadoriaRecebArmazem}"/>
+										<core:ListItem key="{i18n>comboFilterMercadoriaEntregue}" text="{i18n>comboFilterMercadoriaEntregue}"/>
+									</MultiComboBox>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem groupName="g1" name="StatusEntrega" visibleInFilterBar="true" label="{i18n>lblFilterStatusEntrega}">
+								<fb:control>
+									<!-- <MultiComboBox showSecondaryValues="true" id="StatusEntrega" width="500px" items="{FiltroStatusEntregaModel>/StatusEntrega}"
+                                        selectedKeys="{filter>/selectedKeysStatusEntrega}"
+                                        enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" selectionFinish="fetchingVariants">
+                                        <core:ListItem key="{FiltroStatusEntregaModel>StatusEntrega}" text="{FiltroStatusEntregaModel>DescStatus}"/>
+                                    </MultiComboBox>-->
+									<MultiComboBox showSecondaryValues="true" id="StatusEntrega" width="500px" selectedKeys="{filter>/selectedKeysStatusEntrega}"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" selectionFinish="fetchingVariants">
+										<core:ListItem key="STO" text="{i18n>filtroStatusEntregaSTO}"/>
+										<core:ListItem key="LOA" text="{i18n>filtroStatusEntregaLOA}"/>
+										<core:ListItem key="DEL" text="{i18n>filtroStatusEntregaDEL}"/>
+										<core:ListItem key="RET" text="{i18n>filtroStatusEntregaRET}"/>
+										<core:ListItem key="VEN" text="{i18n>filtroStatusEntregaVEN}"/>
+										<core:ListItem key="CAN" text="{i18n>filtroStatusEntregaCAN}"/>
+										<core:ListItem key="SEP" text="{i18n>filtroStatusEntregaSEP}"/>
+										<core:ListItem key="KIT_DEL" text="{i18n>filtroStatusEntregaKITDEL}"/>
+										<core:ListItem key="DIS_DEL" text="{i18n>filtroStatusEntregaDISDEL}"/>
+										<core:ListItem key="DIVER" text="{i18n>filtroStatusEntregaDIVER}"/>
+										<core:ListItem key="DELIVER" text="{i18n>filtroStatusEntregaDELIVER}"/>
+										<core:ListItem key="ELIM" text="{i18n>filtroStatusEntregaELIM}"/>
+									</MultiComboBox>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!-- Fim - 16/20/2020 - Marcell Abreu (c0615452) - Adequação do filtro Status Etapa/Entrega -->
+							<fb:FilterGroupItem id="bRequest" visible="false" groupName="g1" name="Requisicao" visibleInFilterBar="true"
+								label="{i18n>lblFilterRequisicao}">
+								<fb:control>
+									<MultiInput id="Request" valueHelpOnly="true" showValueHelp="true"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroRequisicaoCompraSet')" tokens="{filter>/Request}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem groupName="g1" visible="false" id="bPedido" name="Pedido" visibleInFilterBar="true" label="{i18n>lblFilterPedido}">
+								<fb:control>
+									<MultiInput id="Demand" valueHelpOnly="true" showValueHelp="true"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroPedidoCompraSet')" tokens="{filter>/Demand}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem groupName="g1" visibleInFilterBar="true" name="NumeroParceiro" label="{i18n>lblFilterPartNumber}">
+								<fb:control>
+									<Input type="Text" id="PartNumber" change="fetchingVariants" value="{filter>/PartNumber}"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"/>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem groupName="g1" name="Fornecedor" visibleInFilterBar="true" label="{i18n>lblFilterFornecedor}">
+								<fb:control>
+									<MultiInput id="Provider" valueHelpOnly="true" enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										showValueHelp="true" valueHelpRequest=".onFilterHelpPress($event, 'FiltroFornecedorSet')" tokens="{filter>/Provider}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem id="bContract" visible="false" groupName="g1" name="Contrato" visibleInFilterBar="true"
+								label="{i18n>lblFilterContratoRequisicao}">
+								<fb:control>
+									<MultiInput id="Contract" valueHelpOnly="true" showValueHelp="true" valueHelpRequest=".onFilterHelpPress($event, 'FiltroContratoSet')"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" tokens="{filter>/Contract}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem groupName="g1" name="Relevancia" visibleInFilterBar="true" label="{i18n>lblFilterRelevancia}">
+								<fb:control>
+									<MultiComboBox showSecondaryValues="true" enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										id="Relevance" width="500px" items="{FiltroRelevanciaModel>/Relevancia}" selectedKeys="{filter>/selectedKeysRelevance}"
+										selectionFinish=".fetchingVariants">
+										<core:ListItem key="{FiltroRelevanciaModel>RelevanciaKey}" text="{FiltroRelevanciaModel>Relevancia}"/>
+									</MultiComboBox>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!-- Inicio - Marcell Abreu (C0615452) - 21/09/2020 - Desmembramento de datas (Task  )-->
+							<!--<fb:FilterGroupItem groupName="g1" name="DataRemessa" visibleInFilterBar="true" label="Data Necess./Data Remessa">
+							<fb:control>
+								<DateRangeSelection id="DRS4" displayFormat="dd/MM/yyyy" 
+								enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+								dateValue="{filter>/dateValueDataRemessa}" secondDateValue="{filter>/secondDateValueDataRemessa}" change="onChangeShippingDate"/>
+							</fb:control>
+						</fb:FilterGroupItem>-->
+							<fb:FilterGroupItem id="bDataNecessidade" groupName="g1" name="DataNecessidade" visibleInFilterBar="true"
+								label="{i18n>lblFilterDataNecessidade}">
+								<fb:control>
+									<DateRangeSelection id="DNS4" displayFormat="{i18n>displayFormatData}"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" dateValue="{filter>/dateValueDataNecessidade}"
+										secondDateValue="{filter>/secondDateValueDataNecessidade}" change="onChangeRequirementDate"/>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem id="bDataRemessa" groupName="g1" name="DataRemessa" visibleInFilterBar="true" label="{i18n>lblFilterDataRemessa}">
+								<fb:control>
+									<DateRangeSelection id="DRS4" displayFormat="{i18n>displayFormatData}"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" dateValue="{filter>/dateValueDataRemessa}"
+										secondDateValue="{filter>/secondDateValueDataRemessa}" change="onChangeShippingDate"/>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!-- Fim - Marcell Abreu (C0615452) - 21/09/2020 - Desmembramento de datas (Task  )-->
+							<!-- Início - Marcell Abreu (C0615452) - 10/09/2020 - Inclusão do campo Ativo Crítico (Task 109723 )-->
+							<fb:FilterGroupItem name="AtivoCritico" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFilterAtivoCritico}">
+								<fb:control>
+									<ComboBox selectedKey="{filter>/AtivoCritico}" enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}">
+										<core:Item key="" text="{i18n>comboFilterAtivoCritTodos}"/>
+										<core:Item key="S" text="{i18n>comboFilterAtivoCritSim}"/>
+										<core:Item key="N" text="{i18n>comboFilterAtivoCritNao}"/>
+									</ComboBox>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!-- Fim - Marcell Abreu (C0615452) - 10/09/2020 - Inclusão do campo Ativo Crítico (Task 109723 )-->
+							<!-- Inicio - Ricardo Magno (C0622403) - 04/02/2022 - Inclusão do campo Centro Custo-->
+							<fb:FilterGroupItem id="bCentroCusto" name="CentroCusto" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFiltroCenterCusto}">
+								<fb:control>
+									<MultiInput id="CostCenter" valueHelpOnly="true" showValueHelp="true"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroCentroCustoSet')" tokens="{filter>/CostCenter}">
+										<tokens>
+											<Token editable="false" text="{filter>text}" key="{filter>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!-- Fim - Ricardo Magno (C0622403) - 04/02/2022 - Inclusão do campo Centro Custo-->
+							<!--Início - Gabriel Aquino - C0621885 - 23/02/2024 - Adequação para "PedidoRejeitado".-->
+							<fb:FilterGroupItem groupName="g1" name="PedidoRejeitado" visibleInFilterBar="true" label="{i18n>lblFilterItemRejeitado}">
+								<fb:control>
+									<Switch id="PedRejeitadoStatusCode" enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										state="{= ${filter>/PedidoRejeitado} === '' ? false : ${filter>/PedidoRejeitado} }" customTextOn="{i18n>toogleItemRejeitadoSim}"
+										customTextOff="{i18n>toogleItemRejeitadoNao}" change="onPurchaseRejectedChange">
+										<layoutData>
+											<FlexItemData growFactor="1"/>
+										</layoutData>
+									</Switch>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!--Fim - Gabriel Aquino - C0621885 - 23/02/2024 - Adequação para "PedidoRejeitado".-->
+							<!--Início - Gabriel Aquino - C0621885 - 06/04/2023 - Adequação para "Item Eliminado".-->
+							<fb:FilterGroupItem groupName="g1" name="ItemRejeitado" visibleInFilterBar="true" label="{i18n>lblIncluirItemEliminado}">
+								<fb:control>
+									<Switch id="ItemEliminadoStatusCode" enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										state="{= ${filter>/Rejected} === '' ? false : ${filter>/Rejected} }" customTextOn="{i18n>toogleItemEliminadoSim}"
+										customTextOff="{i18n>toogleItemEliminadoNao}" change="onRejectedChange">
+										<layoutData>
+											<FlexItemData growFactor="1"/>
+										</layoutData>
+									</Switch>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!--Fim - Gabriel Aquino - C0621885 - 06/04/2023 - Adequação para "Item Eliminado".-->
+						</fb:filterGroupItems>
+					</fb:FilterBar>
+					<!-- Inicio - Marcell Abreu - 24/08/2020 -->
+					<!--<FlexBox id="flexBoxButtonSearch" direction="RowReverse" alignItems="Start">
+					<items>
+					
+						
+						
+						<Button text="Buscar Requisições" press="onPressSearchRequistion" type="Emphasized"/>
+						<Button text="Buscar Reservas" class="sapUiSmallMarginEnd" press="onPressSearchReserve" type="Emphasized"/>
+						<Button text="Buscar Todos" class="sapUiSmallMarginEnd" press="onPressSearchAll" type="Emphasized"/>
+						
+						<Button text="Buscar" class="sapUiSmallMarginEnd" press="onPressSearchAll" type="Emphasized"/>
+					</items>
+				</FlexBox>
+				-->
+					<!-- Fim - Marcell Abreu - 24/08/2020 -->
+					<form:Form id="formFiltros" visible="false" editable="false">
+						<form:title>
+							<core:Title text="{i18n>formTitleFiltros} ({filter>/cardTitle})"/>
+						</form:title>
+						<form:layout>
+							<form:ColumnLayout columnsM="2" columnsL="3" columnsXL="4"/>
+						</form:layout>
+						<form:formContainers>
+							<form:FormContainer formElements="{path: 'filter>/formFiltersDashboard/', templateShareable: true}">
+								<form:formElements >
+									<form:FormElement label="{filter>label}">
+										<form:fields>
+											<Text text="{filter>key}"/>
+										</form:fields>
+									</form:FormElement>
+								</form:formElements>
+							</form:FormContainer>
+						</form:formContainers>
+					</form:Form>
+					<FlexBox id="flexBoxButtonNewSearch" visible="false" direction="RowReverse" alignItems="Start">
+						<items>
+							<Button text="{i18n>btnNovaConsulta}" icon="sap-icon://search" press="onPressNovaConsulta" type="Emphasized"/>
+						</items>
+					</FlexBox>
+				</l:VerticalLayout>
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<VBox width="100%">
+				<IconTabBar id="idIconTabBarInlineMode" headerMode="Inline" expanded="true" class="sapUiResponsiveContentPadding">
+					<!-- icon= "sap-icon://order-status" icon= "sap-icon://my-sales-order"-->
+					<items>
+						<IconTabFilter visible="{/ReserveSectionVisible}" text="{i18n>tabTitleReservas}" key="reserve" count="{filter>/countReserve}">
+							<List id="reservesTable" inset="false" growing="true" growingThreshold="12" updateFinished="_onTableUpdateFinished">
+								<headerToolbar>
+									<OverflowToolbar>
+										<content>
+											<Title text="{i18n>titleTodosItens} {filter>/countReserve}" level="H2"/>
+											<!-- Inicio - Marcell Abreu - 25/08/2020 - Exportação da Lista -->
+											<ToolbarSpacer></ToolbarSpacer>
+											<Button icon="sap-icon://settings" text="{i18n>CamposAdicionais}" press="onConfigColumnsReserve"/>
+											<Button id="btnDownload" icon="sap-icon://excel-attachment" press="onExportPress"/>
+											<!-- Fim - Marcell Abreu - 25/08/2020 - Exportação da Lista -->
+											<!-- Início - Gabriel Aquino - C0621885 - 06/06/2023 - Pop-up de confirmação de exportação.-->
+											<Dialog id="exportDialog" title="{i18n>titleExportarPlanilha}" contentWidth="300px">
+												<content>
+													<Text text="{i18n>popUpConfirmExport}" textAlign="Center" wrapping="true"/>
+												</content>
+												<buttons>
+													<Button text="{i18n>textSIM}" press="onExportConfirmation"/>
+													<Button text="{i18n>textNAO}" press="onExportCancel"/>
+												</buttons>
+											</Dialog>
+											<!-- Fim - Gabriel Aquino - C0621885 - 06/06/2023 - Pop-up de confirmação de exportação.-->
+										</content>
+									</OverflowToolbar>
+								</headerToolbar>
+								<!--<columns >
+										<Column><Text text="Núm. da Ordem"/></Column>
+										<Column width="90px" hAlign="Center"><Text text="Operação"/></Column>
+										<Column hAlign="Center"><Text text="Reserva/Item"/></Column>
+										<Column hAlign="Center" width="180px"><Text text="Status Quantidade"/></Column>
+										<Column hAlign="Center" width="180px"><Text text="Status Entrega"/></Column>
+										<Column width="160px"><Text text="Material"/></Column>
+										<Column hAlign="Center" width="400px"><Text text="Desc. Material"/></Column>
+										<Column hAlign="Center"><Text text="Part Number"/></Column>
+										<Column hAlign="Center" width="300px"><Text text="Fornecedor"/></Column>
+										<Column width="60px" hAlign="Center"><Text text="Centro"/></Column>
+										<Column width="75px" hAlign="Center"><Text text="Deposito"/></Column>
+										<Column hAlign="Center"><Text text="Recebedor"/></Column>
+										<Column hAlign="Center" width="300px"><Text text="Ponto de Descarga"/></Column>
+										<Column hAlign="Center"><Text text="Dt. Reserva"/></Column>
+										<Column hAlign="Center"><Text text="Dt. Necessidade"/></Column>
+										<Column hAlign="Center"><Text text="Dt. Estimada"/></Column>
+										<Column hAlign="Center"><Text text="Dt. Entrega"/></Column>
+										<Column hAlign="Center"><Text text="Dt. Neces. - Dia Sem."/></Column>
+										<Column hAlign="Center"><Text text="Dias p/ Dt. Necessidade"/></Column>
+										<Column hAlign="Center"><Text text="Dt. Venc. da  Ordem"/></Column>
+										<Column hAlign="Center"><Text text="Unidade de medida"/></Column>
+										<Column hAlign="Center"><Text text="Qtd. Necessária"/></Column>
+										<Column hAlign="Center"><Text text="Qtd. Confirmada"/></Column>
+										<Column hAlign="Center"><Text text="Qtd. Retirada"/></Column>
+										<Column hAlign="Center"><Text text="Estoque atual"/></Column>
+										<Column hAlign="Center"><Text text="Relevância"/></Column>
+										<Column hAlign="Center"><Text text="Moeda / Valor"/></Column>
+										<Column hAlign="Center"><Text text="Requisitante"/></Column>
+										<Column><Text text="Risco"/></Column>
+										<Column hAlign="Center"><Text text="Priorização"/></Column>
+										<Column hAlign="Center" width="370px"><Text text="Local de Instalação"/></Column>
+										<Column hAlign="Center" width="520px"><Text text="Desc. Local de Instalação"/></Column>
+										<Column hAlign="Center"><Text text="Equipamento"/></Column>
+										<Column hAlign="Center" width="400px"><Text text="Desc. Equipamento"/></Column>
+										<Column hAlign="Center"><Text text="Centro de Planejamento"/></Column>
+										<Column hAlign="Center"><Text text="Grp. Planejamento"/></Column>
+										<Column hAlign="Center" width="300px"><Text text="Desc. Grp. Planejamento"/></Column>
+										<Column hAlign="Center"><Text text="Centro do Centro de Trabalho"/></Column>
+										<Column hAlign="Center"><Text text="Centro de Trabalho"/></Column>
+										<Column hAlign="Center"><Text text="Categoria do Item"/></Column>
+										<Column hAlign="Center"><Text text="Categoria Avaliação"/></Column>
+										<Column hAlign="Center"><Text text="Status do Material"/></Column>
+										<Column hAlign="Center"><Text text="Código ABC Material"/></Column>
+										<Column hAlign="Center"><Text text="Tipo MRP"/></Column>
+										<Column hAlign="Center"><Text text="Prazo entrega prev."/></Column>
+										<Column hAlign="Center"><Text text="Pedido automático"/></Column>
+										<Column hAlign="Center"><Text text="Ponto de reabast. (Qtd)"/></Column>
+										<Column hAlign="Center"><Text text="Estoque de segur. (Qtd)"/></Column>
+										<Column hAlign="Center"><Text text="Estoque máximo (Qtd)"/></Column>
+										<Column hAlign="Center"><Text text="Lote"/></Column>
+										<Column hAlign="Center"><Text text="Adm. Lote obrigat."/></Column>
+										<Column hAlign="Center"><Text text="Linha com registro final"/></Column>
+										<Column hAlign="Center" width="250px"><Text text="Cheg. Material após Dt. Venc. Ordem"/></Column>
+										<Column hAlign="Center" width="350px"><Text text="Follow-up com o armazém"/></Column>
+									</columns>-->
+								<!-- Dependents é utilizado quando necessário dar o bindItems através do backend, pois com ele é possível recurperar o template do ColumnLisItem -->
+								<dependents>
+									<!--	<CustomListItem id="columnListItemReserves"
+										highlight="{path: 'oModelCockpitOM_BWHANA>AvaliacaoCMA', formatter: '.formatter.riskHighlightFormatter'}">-->
+									<CustomListItem id="columnListItemReserves"
+										highlight="{path: 'oModelCockpitOM_BWHANA>RiscoCMA', formatter: '.formatter.riskHighlightFormatter'}">
+										<VBox width="100%">
+											<HBox wrap="Wrap" alignContent="SpaceAround" width="100%">
+												<!--	<Text text="{oModelCockpitOM_BWHANA>CodOrdem}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Tarefa}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CodReserva} / {oModelCockpitOM_BWHANA>Item}"/>
+												<ObjectStatus text="{oModelCockpitOM_BWHANA>StatusQtde}" state="{path: 'oModelCockpitOM_BWHANA>StatusQtdeKey', formatter: '.formatter.formatterStatusQtde'}" />
+												<Text text="{oModelCockpitOM_BWHANA>DescStatus}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Material}"/>
+												<Text text="{oModelCockpitOM_BWHANA>DescMaterial}"/>
+												<Text text="{oModelCockpitOM_BWHANA>NumMatFornecedor}"/>
+												<Text text="{oModelCockpitOM_BWHANA>NomeFornecedor}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Centro}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Deposito}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Recebedor}"/>
+												<Text text="{oModelCockpitOM_BWHANA>PontoDescarga}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataReserva', formatter: '.formatter.inputDateFormatter' }"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataNecessidade', formatter: '.formatter.inputDateFormatter' }"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataEstimada', formatter: '.formatter.inputDateFormatter' }"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataEntrega', formatter: '.formatter.inputDateFormatter' }"/>
+												<Text text="{oModelCockpitOM_BWHANA>DiaSemana}"/>
+												<Text text="{oModelCockpitOM_BWHANA>DiasIntervalo}"/>
+												<Text text="{oModelCockpitOM_BWHANA>DataVencimentoOM}"/>
+												<Text text="{oModelCockpitOM_BWHANA>UnidMedida}"/>
+												<Text text="{oModelCockpitOM_BWHANA>QtdNecessaria}"/>
+												<Text text="{oModelCockpitOM_BWHANA>QtdConfirmada}"/>
+												<Text text="{oModelCockpitOM_BWHANA>QtdRetirada}"/>
+												<ObjectStatus text="{oModelCockpitOM_BWHANA>EstoqueAtual}"  state="{path: 'oModelCockpitOM_BWHANA>StatusQtdeKey', formatter: '.formatter.formatterStatusQtde'}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Relevancia}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Moeda} / {oModelCockpitOM_BWHANA>Valor}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Requisitante}"/>
+												<tnt:InfoLabel class="infoLabelCrit" text="{ path: 'oModelCockpitOM_BWHANA>RiscoCMA'}" renderMode="Narrow"
+													colorScheme="{ path: 'oModelCockpitOM_BWHANA>AvaliacaoCMA', formatter: '.formatter.riskFormatter'}" displayOnly="true"/>
+												<Text text="{oModelCockpitOM_BWHANA>AvaliacaoCMA}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CodLocalInstalacao}"/>
+												<Text text="{oModelCockpitOM_BWHANA>LocalInstalacao}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CodEqpto}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Equipamento}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CentroPlanejamento}"/>
+												<Text text="{oModelCockpitOM_BWHANA>GrpPlanejamento}"/>
+												<Text text="{oModelCockpitOM_BWHANA>DescGrpPlanejamento}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CentroCentroTrab}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CentroTrb}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CategoriaItem}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CtgAvaliacao}"/>
+												<Text text="{oModelCockpitOM_BWHANA>StatusMaterial}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CodigoABC}"/>
+												<Text text="{oModelCockpitOM_BWHANA>TipoMRP}"/>
+												<Text text="{oModelCockpitOM_BWHANA>PrazoEntregaPrev}"/>
+												<Text text="{oModelCockpitOM_BWHANA>PedidoAutomatico}"/>
+												<Text text="{oModelCockpitOM_BWHANA>PontoReabastec}"/>
+												<Text text="{oModelCockpitOM_BWHANA>EstoqueSegur}"/>
+												<Text text="{oModelCockpitOM_BWHANA>EstoqueMaximo}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Lote}"/>
+												<Text text="{oModelCockpitOM_BWHANA>AdmLoteObrig}"/>
+												<Text text="{oModelCockpitOM_BWHANA>ComRegistroFinal}"/>
+												<Text text="{oModelCockpitOM_BWHANA>ChegadaMatAposVenc}"/>
+												<Text text="{oModelCockpitOM_BWHANA>FollowUPcomArmazem}"/>
+											-->
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleOrdemOper}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblOrdemOper}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>CodOrdem} / {oModelCockpitOM_BWHANA>Tarefa}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxLarge" visible="{oColModel>/VisibleColumns/VisibleDescOrdem}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDescOrdem}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>DescOrdem}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleTarefa}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblTarefa}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>Tarefa}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleCodReserva}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblReservaIt}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>Reserva} / {oModelCockpitOM_BWHANA>ItemReserva}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleStatusQtde}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblStatusQtde}:" wrapping="true"/>
+														<ObjectStatus text="{oModelCockpitOM_BWHANA>StatusQtde}"
+															state="{path: 'oModelCockpitOM_BWHANA>StatusQtdeKey', formatter: '.formatter.formatterStatusQtde'}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleDescStatus}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDescStatus}:" wrapping="true"/>
+														<ObjectStatus text="{oModelCockpitOM_BWHANA>DescStatus}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleMaterial}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblMaterial}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>Material}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxLarge" visible="{oColModel>/VisibleColumns/VisibleDescMaterial}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDescMaterial}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>DescMaterial}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleDiasIntervalo}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDiasIntervalo}:" wrapping="true"/>
+														<!--	<Text text="{oModelCockpitOM_BWHANA>DiasIntervalo}"/>-->
+														<ObjectStatus text="{path: 'oModelCockpitOM_BWHANA>DiasIntervalo'}"
+															state="{path: 'oModelCockpitOM_BWHANA>DiasIntervalo', formatter: '.formatter.formatterVencido'}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleRiscoCMA}">
+													<items>
+														<Label class="Size1" design="Bold" text="{i18n>lblRiscoCMA}:" wrapping="true"/>
+														<tnt:InfoLabel class="infoLabelCrit" text="{ path: 'oModelCockpitOM_BWHANA>RiscoCMA', formatter: '.formatter.riskFormatterText'}"
+															renderMode="Narrow" colorScheme="{ path: 'oModelCockpitOM_BWHANA>RiscoCMA', formatter: '.formatter.riskFormatter'}" displayOnly="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleAvaliacaoCMA}">
+													<items>
+														<Label class="Size1" design="Bold" text="{i18n>lblAvaliacaoCMA}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>AvaliacaoCMA}"/>
+														<!--	<tnt:InfoLabel class="infoLabelCrit" text="{ path: 'oModelCockpitOM_BWHANA>AvaliacaoCMA'}" renderMode="Narrow"
+													colorScheme="{ path: 'oModelCockpitOM_BWHANA>AvaliacaoCMA', formatter: '.formatter.riskFormatter'}" displayOnly="true"/>-->
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblUnidMedida}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>UnidMedida}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblQtdNecessaria}:" wrapping="true"/>
+														<!--<Text text="{oModelCockpitOM_BWHANA>QtdNecessaria}"/>-->
+														<!--Qtd. Necessaria-->
+														<ObjectNumber class="sapUiSmallMarginBottom" binding="{/ProductCollection/0}"
+															number="{ parts:[{path:'oModelCockpitOM_BWHANA>QtdNecessaria'},{path:'sap.ui.model.type.Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleQtdConfirmada}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblQtdConfirmada}:" wrapping="true"/>
+														<!--<Text text="{oModelCockpitOM_BWHANA>QtdConfirmada}"/>-->
+														<!--Qtd. Confirmada-->
+														<ObjectNumber class="sapUiSmallMarginBottom" binding="{/ProductCollection/0}"
+															number="{ parts:[{path:'oModelCockpitOM_BWHANA>QtdConfirmada'},{path:'sap.ui.model.type.Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblQtdRetirada}:" wrapping="true"/>
+														<!--<Text text="{oModelCockpitOM_BWHANA>QtdRetirada}"/>-->
+														<!--Qtd. Retirada-->
+														<ObjectNumber class="sapUiSmallMarginBottom" binding="{/ProductCollection/0}"
+															number="{ parts:[{path:'oModelCockpitOM_BWHANA>QtdRetirada'},{path:'sap.ui.model.type.Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblEstoqueAtual}:" wrapping="true"/>
+														<!--	<Text text="{oModelCockpitOM_BWHANA>EstoqueAtual}"/>-->
+														<!--<ObjectStatus text="{path: 'oModelCockpitOM_BWHANA>EstoqueAtual'}"
+															state="{path: 'oModelCockpitOM_BWHANA>EstoqueAtual', formatter: '.formatter.formatterEstoque'}"/>-->
+														<!--Estoque Atual-->
+														<ObjectNumber class="sapUiSmallMarginBottom" binding="{/ProductCollection/0}"
+															number="{ parts:[{path:'oModelCockpitOM_BWHANA>EstoqueAtual', formatter: '.formatter.formatterEstoque'},{path:'sap.ui.model.type.Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisiblePontoReabastec}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblPontoReabastec}:" wrapping="false"/>
+														<!--<Text text="{oModelCockpitOM_BWHANA>PontoReabastec}"/>-->
+														<!--Ponto de Reabastecimento-->
+														<ObjectNumber class="sapUiSmallMarginBottom" binding="{/ProductCollection/0}"
+															number="{ parts:[{path:'oModelCockpitOM_BWHANA>PontoReabastec'},{path:'sap.ui.model.type.Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleEstoqueSegur}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblEstoqueSegur}:" wrapping="true"/>
+														<!--<Text text="{oModelCockpitOM_BWHANA>EstoqueSegur}"/>-->
+														<!--Estoque de segur. (Qtd)-->
+														<ObjectNumber class="sapUiSmallMarginBottom" binding="{/ProductCollection/0}"
+															number="{ parts:[{path:'oModelCockpitOM_BWHANA>EstoqueSegur'},{path:'sap.ui.model.type.Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleEstoqueMaximo}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblEstoqueMaximo}:" wrapping="true"/>
+														<!--<Text text="{oModelCockpitOM_BWHANA>EstoqueMaximo}"/>-->
+														<!--Estoque Máximo-->
+														<ObjectNumber class="sapUiSmallMarginBottom" binding="{/ProductCollection/0}"
+															number="{ parts:[{path:'oModelCockpitOM_BWHANA>EstoqueMaximo'},{path:'sap.ui.model.type.Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleNumMatFornecedor}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblNumMatFornecedor}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>NumMatFornecedor}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxLarge" visible="{oColModel>/VisibleColumns/VisibleNomeFornecedor}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblNomeFornecedor}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>NomeFornecedor}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleCentro}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCentro}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>Centro}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleDeposito}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDeposito}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>Deposito}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleRecebedor}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblRecebedor}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>Recebedor}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleRequisitante}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblRequisitante}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>Requisitante}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxLarge" visible="{oColModel>/VisibleColumns/VisiblePontoDescarga}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblPontoDescarga}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>PontoDescarga}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleValor}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblMoedaValor}:" wrapping="true"/>
+														<!--<Text text="{oModelCockpitOM_BWHANA>Moeda} / {oModelCockpitOM_BWHANA>Valor}"/>-->
+														<!--Moeda/Valor Requisição-->
+														<ObjectNumber class="sapUiSmallMarginBottom customUnitFontSize" binding="{/ProductCollection/0}"
+															number="{ parts:[{path:'oModelCockpitOM_BWHANA>Valor'},{path:'sap.ui.model.type.Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
+															unit="{oModelCockpitOM_BWHANA>Moeda}" unitClass="customUnitFontSize"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleDataReserva}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>Reserva}:" wrapping="true"/>
+														<Text text="{path: 'oModelCockpitOM_BWHANA>DataReserva', formatter: '.formatter.inputDateFormatter'}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleDataNecessidade}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblFilterDataNecessidade}:" wrapping="true"/>
+														<!--	<Text text="{path: 'oModelCockpitOM_BWHANA>DataNecessidade', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy'}}"/>-->
+														<!--<ObjectStatus text="{path: 'oModelCockpitOM_BWHANA>DataNecessidade', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy'}}"-->
+														<ObjectStatus text="{path: 'oModelCockpitOM_BWHANA>DataNecessidade', formatter: '.formatter.inputDateFormatter'}"
+															state="{path: 'oModelCockpitOM_BWHANA>DataNecessidade', formatter: '.formatter.colorDateFormatter'}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleDataEstimada}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataEstimada}:" wrapping="true"/>
+														<Text text="{path: 'oModelCockpitOM_BWHANA>DataEstimada', formatter: '.formatter.inputDateFormatter'}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleDataEntrega}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataEntrega}:" wrapping="true"/>
+														<Text text="{path: 'oModelCockpitOM_BWHANA>DataEntrega', formatter: '.formatter.inputDateFormatter'}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleDiaSemana}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDiaSemana}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>DiaSemana}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxLarge" visible="{oColModel>/VisibleColumns/VisibleCodLocalInstalacao}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCodLocalInstalacao}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>CodLocalInstalacao}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxLarge" visible="{oColModel>/VisibleColumns/VisibleLocalInstalacao}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblLocalInstalacao}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>LocalInstalacao}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleCodEqpto}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCodEqpto}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>CodEqpto'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleEquipamento}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblEquipamento}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>Equipamento'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleCentroPlanejamento}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCentroPlanejamento}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>CentroPlanejamento'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleCentroTrb}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCentroTrb}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>CentroTrb}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleCentroCentroTrab}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCentroCentroTrab}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>CentroCentroTrab}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleGrpPlanejamento}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblGrpPlanejamento}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>GrpPlanejamento'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxLarge" visible="{oColModel>/VisibleColumns/VisibleDescGrpPlanejamento}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDescGrpPlanejamento}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>DescGrpPlanejamento}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleAtivoCritico}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblAtivoCritico}:" wrapping="true"/>
+														<!--	<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>AtivoCritico'}" wrapping="true"/>-->
+														<tnt:InfoLabel id="il2" class="infoLabelCrit" text="{path: 'oModelCockpitOM_BWHANA>AtivoCritico'}" renderMode="Narrow"
+															visible="{ path: 'oModelCockpitOM_BWHANA>AtivoCritico' , formatter: '.formatter.criticalFormatterVisible'}"
+															colorScheme="{ path: 'oModelCockpitOM_BWHANA>AtivoCritico' , formatter: '.formatter.criticalFormatter'}" displayOnly="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleDataVencimentoOM}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataVencimentoOM}" wrapping="true"/>
+														<!--<Text text="{path: 'oModelCockpitOM_BWHANA>DataVencimentoOM', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy'}}"/>-->
+														<ObjectStatus text="{path: 'oModelCockpitOM_BWHANA>DataVencimentoOM', formatter: '.formatter.inputDateFormatter'}"
+															state="{path: 'oModelCockpitOM_BWHANA>DataVencimentoOM', formatter: '.formatter.colorDateFormatter'}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleCategoriaItem}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCategoriaItem}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>CategoriaItem}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleCtgAvaliacao}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCtgAvaliacao}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>CtgAvaliacao}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleStatusMaterial}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblStatusMaterial}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>StatusMaterial}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleCodigoABC}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCodigoABC}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>CodigoABC}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleTipoMRP}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblTipoMRP}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>TipoMRP}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleRelevancia}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblRelevancia}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>Relevancia}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisiblePrazoEntregaPrev}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblPrazoEntregaPrev}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>PrazoEntregaPrev}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisiblePedidoAutomatico}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblPedidoAutomatico}:" wrapping="false"/>
+														<Text text="{oModelCockpitOM_BWHANA>PedidoAutomatico}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleChegadaMatAposVenc}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblChegadaMatAposVenc}:" wrapping="false"/>
+														<Text text="{oModelCockpitOM_BWHANA>ChegadaMatAposVenc}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleFollowUPcomArmazem}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblFollowUPcomArmazem}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>FollowUPcomArmazem}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleLote}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblLote}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>Lote}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleAdmLoteObrig}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblAdmLoteObrig}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>AdmLoteObrig}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleComRegistroFinal}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblComRegistroFinal}:" wrapping="true"/>
+														<Text text="{oModelCockpitOM_BWHANA>ComRegistroFinal}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleDatas}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblResumoDatas}:" wrapping="true"/>
+														<Button icon="sap-icon://date-time" type="Transparent" tooltip="{i18n>buttonTooltipDatas}" press="onDisplayDates"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxMedium" visible="{oColModel>/VisibleColumns/VisibleDirectExecPM001}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDiretoriaExecutiva}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>DirExec}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxMedium" visible="{oColModel>/VisibleColumns/VisibleDirectPM001}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDiretoria}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>Dir}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxMedium" visible="{oColModel>/VisibleColumns/VisibleGerenciaGeralPM001}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblGerenciaGeral}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>GerExec}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxMedium" visible="{oColModel>/VisibleColumns/VisibleGerenciaAreaPM001}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblGerenciaArea}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>GerArea}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxMedium" visible="{oColModel>/VisibleColumns/VisibleSupervResponsavelPM001}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblSupervisao}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>Superv}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--Início - Gabriel Aquino - C0621885 - 20/05/2022 - Inclusão do campo Revisão.-->
+												<!--Reservas-->
+												<VBox class="listBoxMedium" visible="{oColModel>/VisibleColumns/VisibleRevisao}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblRevisao}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>Revisao}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--Fim - Gabriel Aquino - C0621885 - 20/05/2022 - Inclusão do campo Revisão.-->
+												<!--Início - Gabriel Aquino - C0621885 - 01/12/2022 - Disponibilizando Status da Ordem na lista.-->
+												<!--Reservas-->
+												<VBox class="listBoxMedium" visible="{oColModel>/VisibleColumns/VisibleStatusUsuario}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblStatusUsuario}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>TxtStatusUsuario}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxMedium" visible="{oColModel>/VisibleColumns/VisibleStatusSistema}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblStatusSistema}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>TxtStatusSistema}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--Fim - Gabriel Aquino - C0621885 - 01/12/2022 - Disponibilizando Status da Ordem na lista.-->
+												<!--Início - Gabriel Aquino - C0621885 - 06/06/2023 - Disponibilizando campos na lista de Reservas.-->
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleCentroCusto}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCentroCusto}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>CentroCusto}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleDescCentroCusto}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDescCentroCusto}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>DescricaoCentroCusto}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleContaRazao}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblContaRazao}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>ContaRazao}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/VisibleColumns/VisibleDescContaRazao}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>TextoDasContasDoRazao}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>TextoDasContasDoRazao}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--Fim - Gabriel Aquino - C0621885 - 06/06/2023 - Disponibilizando campos na lista de Reservas.-->
+											</HBox>
+											<!-- INICIO - PAINEL COM ÍCONES -->
+											<!--		<IconTabBar	showOverflowSelectList="true" expanded="false" id="idIconTabBar"	class="sapUiResponsiveContentPadding iconTabClass">
+									<items>
+										<IconTabFilter
+											icon="sap-icon://customer-order-entry"
+											iconColor="Positive"
+											design="Horizontal"
+											count="{path: 'oModelCockpitOM_BWHANA>DataReserva', formatter: '.formatter.inputDateFormatter' }"
+											text="Data Reserva"
+											key="Ok" />
+										<IconTabSeparator icon="sap-icon://open-command-field" />
+										<IconTabFilter
+											icon="sap-icon://time-entry-request"
+											iconColor="Critical"
+											design="Horizontal"
+											count="{path: 'oModelCockpitOM_BWHANA>DataNecessidade', formatter: '.formatter.inputDateFormatter' }"
+											text="Data necessidade"
+											key="Heavy" />
+										<IconTabSeparator icon="sap-icon://open-command-field" />
+										<IconTabFilter
+											icon="sap-icon://date-time"
+											iconColor="Critical"
+											design="Horizontal"
+											count="{path: 'oModelCockpitOM_BWHANA>DataEstimada', formatter: '.formatter.inputDateFormatter' }"
+											text="Data estimada"
+											key="Heavy" />
+										<IconTabSeparator icon="sap-icon://open-command-field" />
+										<IconTabFilter
+											icon="sap-icon://shipping-status"
+											iconColor="Negative"
+											design="Horizontal"
+											count="{path: 'oModelCockpitOM_BWHANA>DataEntrega', formatter: '.formatter.inputDateFormatter' }"
+											text="Data de Entrega"
+											key="Overweight" />
+										<IconTabFilter
+											design="Horizontal"
+											count="Qtd. Necessária"
+											text="{oModelCockpitOM_BWHANA>QtdNecessaria}"
+											key="Overweight" />
+										<IconTabFilter
+											design="Horizontal"
+											count="Qtd. Confirmada"
+											text="{oModelCockpitOM_BWHANA>QtdConfirmada}"
+											key="Overweight" />
+										<IconTabFilter
+											design="Horizontal"
+											count="Qtd. Retirada"
+											text="{oModelCockpitOM_BWHANA>QtdRetirada}"
+											key="Overweight" />
+									</items>
+								</IconTabBar>	
+								-->
+											<!-- FIM - PAINEL COM ÍCONES -->
+										</VBox>
+									</CustomListItem>
+									<!--										<ColumnListItem id="columnListItemReserves"
+											highlight="{path: 'oModelCockpitOM_BWHANA>AvaliacaoCMA', formatter: '.formatter.riskHighlightFormatter'}">
+											<cells>
+												<Text text="{oModelCockpitOM_BWHANA>CodOrdem}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Tarefa}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CodReserva} / {oModelCockpitOM_BWHANA>Item}"/>
+												<ObjectStatus text="{oModelCockpitOM_BWHANA>StatusQtde}" state="{path: 'oModelCockpitOM_BWHANA>StatusQtdeKey', formatter: '.formatter.formatterStatusQtde'}" />
+												<Text text="{oModelCockpitOM_BWHANA>DescStatus}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Material}"/>
+												<Text text="{oModelCockpitOM_BWHANA>DescMaterial}"/>
+												<Text text="{oModelCockpitOM_BWHANA>NumMatFornecedor}"/>
+												<Text text="{oModelCockpitOM_BWHANA>NomeFornecedor}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Centro}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Deposito}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Recebedor}"/>
+												<Text text="{oModelCockpitOM_BWHANA>PontoDescarga}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataReserva', formatter: '.formatter.inputDateFormatter' }"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataNecessidade', formatter: '.formatter.inputDateFormatter' }"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataEstimada', formatter: '.formatter.inputDateFormatter' }"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataEntrega', formatter: '.formatter.inputDateFormatter' }"/>
+												<Text text="{oModelCockpitOM_BWHANA>DiaSemana}"/>
+												<Text text="{oModelCockpitOM_BWHANA>DiasIntervalo}"/>
+												<Text text="{oModelCockpitOM_BWHANA>DataVencimentoOM}"/>
+												<Text text="{oModelCockpitOM_BWHANA>UnidMedida}"/>
+												<Text text="{oModelCockpitOM_BWHANA>QtdNecessaria}"/>
+												<Text text="{oModelCockpitOM_BWHANA>QtdConfirmada}"/>
+												<Text text="{oModelCockpitOM_BWHANA>QtdRetirada}"/>
+												<ObjectStatus text="{oModelCockpitOM_BWHANA>EstoqueAtual}"  state="{path: 'oModelCockpitOM_BWHANA>StatusQtdeKey', formatter: '.formatter.formatterStatusQtde'}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Relevancia}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Moeda} / {oModelCockpitOM_BWHANA>Valor}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Requisitante}"/>
+												<tnt:InfoLabel class="infoLabelCrit" text="{ path: 'oModelCockpitOM_BWHANA>RiscoCMA'}" renderMode="Narrow"
+													colorScheme="{ path: 'oModelCockpitOM_BWHANA>AvaliacaoCMA', formatter: '.formatter.riskFormatter'}" displayOnly="true"/>
+												<Text text="{oModelCockpitOM_BWHANA>AvaliacaoCMA}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CodLocalInstalacao}"/>
+												<Text text="{oModelCockpitOM_BWHANA>LocalInstalacao}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CodEqpto}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Equipamento}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CentroPlanejamento}"/>
+												<Text text="{oModelCockpitOM_BWHANA>GrpPlanejamento}"/>
+												<Text text="{oModelCockpitOM_BWHANA>DescGrpPlanejamento}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CentroCentroTrab}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CentroTrb}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CategoriaItem}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CtgAvaliacao}"/>
+												<Text text="{oModelCockpitOM_BWHANA>StatusMaterial}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CodigoABC}"/>
+												<Text text="{oModelCockpitOM_BWHANA>TipoMRP}"/>
+												<Text text="{oModelCockpitOM_BWHANA>PrazoEntregaPrev}"/>
+												<Text text="{oModelCockpitOM_BWHANA>PedidoAutomatico}"/>
+												<Text text="{oModelCockpitOM_BWHANA>PontoReabastec}"/>
+												<Text text="{oModelCockpitOM_BWHANA>EstoqueSegur}"/>
+												<Text text="{oModelCockpitOM_BWHANA>EstoqueMaximo}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Lote}"/>
+												<Text text="{oModelCockpitOM_BWHANA>AdmLoteObrig}"/>
+												<Text text="{oModelCockpitOM_BWHANA>ComRegistroFinal}"/>
+												<Text text="{oModelCockpitOM_BWHANA>ChegadaMatAposVenc}"/>
+												<Text text="{oModelCockpitOM_BWHANA>FollowUPcomArmazem}"/>
+											</cells>
+										</ColumnListItem>-->
+								</dependents>
+								<!--</Table>-->
+							</List>
+						</IconTabFilter>
+						<IconTabFilter class="tabCount" visible="{/RequisitionSectionVisible}" text="{i18n>tabTitleRequisicoes}" key="requisistion"
+							count="{filter>/countRequisition}">
+							<!--					<ScrollContainer width="100%" height="30rem" horizontal="true" vertical="true" focusable="true">-->
+							<!--<Table id="requisitionsTable" width="750rem" growing="true" alternateRowColors="true" growingThreshold="10" growingScrollToLoad="true">-->
+							<List id="requisitionsTable" inset="false" growing="true" growingThreshold="12" updateFinished="_onTableUpdateFinished">
+								<headerToolbar>
+									<OverflowToolbar>
+										<content>
+											<Title text="{i18n>titleTodosItens} {filter>/countRequisition}" level="H2"/>
+											<!-- Inicio - Marcell Abreu - 23/09/2020 - Exportação da Lista -->
+											<ToolbarSpacer></ToolbarSpacer>
+											<Button icon="sap-icon://settings" text="{i18n>CamposAdicionais}" press="onConfigColumnsRequisition"/>
+											<Button id="btnDownloadRequisition" icon="sap-icon://excel-attachment" press="onExportPress"/>
+											<!-- Fim - Marcell Abreu - 23/09/2020 - Exportação da Lista -->
+										</content>
+									</OverflowToolbar>
+								</headerToolbar>
+								<!--	<columns>
+										<Column width="200px"><Text text="Nº da Ordem/Operação"/></Column>
+										<Column hAlign="Center"><Text text="Reserva / Item"/></Column>
+										<Column hAlign="Center"><Text text="Requisição / Item"/></Column>
+										<Column hAlign="Center"><Text text="Pedido / Item"/></Column>
+										<Column hAlign="Center" width="130px"><Text text="Status Etapa"/></Column>
+										<Column hAlign="Center" width="130px"><Text text="Status"/></Column>
+										<Column hAlign="Center" width="160px"><Text text="Material"/></Column>
+										<Column hAlign="Center" width="400px"><Text text="Desc. Material"/></Column>
+										<Column hAlign="Center"><Text text="Part Number"/></Column>
+										<Column hAlign="Center" width="300px"><Text text="Fornecedor"/></Column>
+										<Column hAlign="Center" width="60px"><Text text="Centro"/></Column>
+										<Column hAlign="Center"><Text text="Depósito"/></Column>
+										<Column hAlign="Center"><Text text="Recebedor"/></Column>
+										<Column hAlign="Center" width="300px"><Text text="Ponto de Descarga"/></Column>
+										<Column hAlign="Center"><Text text="Unidade de Medida"/></Column>
+										<Column hAlign="Center" width="80px"><Text text="Qtd. Solicitada"/></Column>
+										<Column hAlign="Center" width="80px"><Text text="Qtd. Retirada"/></Column>
+										<Column hAlign="Center"><Text text="Relevância"/></Column>
+										<Column hAlign="Center"><Text text="Moeda / Valor"/></Column>
+										<Column hAlign="Center"><Text text="Requisitante"/></Column>
+										<Column hAlign="Center"><Text text="Prazo entrega (dias)"/></Column>
+										<Column hAlign="Center"><Text text="Dt. Reserva"/></Column>
+										<Column hAlign="Center"><Text text="Dt. Necessidade"/></Column>
+										<Column hAlign="Center"><Text text="Dt. Criação Requis."/></Column>
+										<Column hAlign="Center"><Text text="Dt. última modif.requis."/></Column>
+										<Column hAlign="Center"><Text text="Dt. aprov. requis."/></Column>
+										<Column hAlign="Center"><Text text="Dt. Remessa"/></Column>
+										<Column hAlign="Center"><Text text="Dt. Criação pedido"/></Column>
+										<Column hAlign="Center"><Text text="Dt. Aceite Fornecedor"/></Column>
+										<Column hAlign="Center"><Text text="Dt. Acordada com Fornec."/></Column>
+										<Column hAlign="Center"><Text text="Dt. da Nota Fiscal"/></Column>
+										<Column hAlign="Center"><Text text="Dt. da Criação Fornecimento"/></Column>
+										<Column hAlign="Center"><Text text="Dt. Criação ASN"/></Column>
+										<Column hAlign="Center"><Text text="Dt. ASN Aceito"/></Column>
+										<Column hAlign="Center"><Text text="Dt. ASN Rejeitado"/></Column>
+										<Column hAlign="Center"><Text text="Dt. ASN Cancelado"/></Column>
+										<Column hAlign="Center"><Text text="Dt. prev. Coleta"/></Column>
+										<Column hAlign="Center"><Text text="Dt. da Coleta"/></Column>
+										<Column hAlign="Center"><Text text="Dt. recebimento CTE"/></Column>
+										<Column hAlign="Center"><Text text="Dt. de Chegada portaria"/></Column>
+										<Column hAlign="Center"><Text text="Dt. Criação Passaporte"/></Column>
+										<Column hAlign="Center"><Text text="Dt. lib. Posto Avançado"/></Column>
+										<Column hAlign="Center"><Text text="Dt. Mercadoria Recebida"/></Column>
+										<Column hAlign="Center"><Text text="Dt. de Entrega"/></Column>
+										<Column hAlign="Center"><Text text="Dias para Dt. Remessa"/></Column>
+										<Column hAlign="Center"><Text text="Dt. venc. da Ordem"/></Column>
+										<Column><Text text="Risco"/></Column>
+										<Column hAlign="Center"><Text text="Priorização"/></Column>
+										<Column hAlign="Center" width="370px"><Text text="Local de Instalação"/></Column>
+										<Column hAlign="Center" width="520px"><Text text="Desc. Local Instalação"/></Column>
+										<Column hAlign="Center"><Text text="Equipamento"/></Column>
+										<Column hAlign="Center" width="400px"><Text text="Desc. Equipamento"/></Column>
+										<Column hAlign="Center"><Text text="Centro de Planejamento"/></Column>
+										<Column hAlign="Center"><Text text="Grp. Planejamento"/></Column>
+										<Column hAlign="Center" width="300px"><Text text="Desc. Grp Planejamento"/></Column>
+										<Column hAlign="Center"><Text text="Centro do Centro Trabalho"/></Column>
+										<Column hAlign="Center"><Text text="Centro de Trabalho"/></Column>
+										<Column hAlign="Center"><Text text="Dt. Rejeição Requis."/></Column>
+										<Column hAlign="Center"><Text text="Código Rejeição Requis."/></Column>
+										<Column hAlign="Center"><Text text="Motivo Rejeição Requis."/></Column>
+										<Column hAlign="Center"><Text text="Código NCM"/></Column>
+										<Column hAlign="Center"><Text text="Contrato / Linha"/></Column>
+										<Column hAlign="Center"><Text text="Percentual Distrib. Item"/></Column>
+										<Column hAlign="Center"><Text text="NFE - Nota Fiscal Eletr."/></Column>
+										<Column hAlign="Center"><Text text="Fornecimento / Item"/></Column>
+										<Column hAlign="Center"><Text text="Nº ASN"/></Column>
+										<Column hAlign="Center"><Text text="CTE - Conhec. Transp. Eletr."/></Column>
+										<Column hAlign="Center"><Text text="Passaporte"/></Column>
+										<Column hAlign="Center"><Text text="Linha com Registro Final"/></Column>
+										<Column hAlign="Center" width="250px"><Text text="Cheg. Material após Dt. Venc. Ordem"/></Column>
+										<Column hAlign="Center" width="350px"><Text text="Follow-up com o Fornecedor"/></Column>
+
+									</columns>-->
+								<!-- Dependents é utilizado quando necessário dar o bindItems através do backend, pois com ele é possível recurperar o template do ColumnLisItem -->
+								<dependents>
+									<CustomListItem id="columnListItemRequisitions"
+										highlight="{path: 'oModelCockpitOM_BWHANA>RiscoCMA', formatter: '.formatter.riskHighlightFormatter'}">
+										<VBox width="100%">
+											<HBox wrap="Wrap" alignContent="SpaceAround" width="100%">
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleOrdemOper}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblOrdemOper}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>CodOrdem} / {oModelCockpitOM_BWHANA>Tarefa}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxLarge" visible="{oColModel>/ReqVisibleColumns/VisibleDescOrdem}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDescOrdem}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>DescOrdem}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!-- Inicio campos dinâmicos de ordem -->
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleCentroCusto}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCentroCusto}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>CentroCusto}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--Início - Gabriel Aquino - C0621885 - 31/01/2023 - Inclusão do campo Descr. Centro Custo-->
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDescCentroCusto}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDescCentroCusto}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>DescricaoCentroCusto}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--Fim - Gabriel Aquino - C0621885 - 31/01/2023 - Inclusão do campo Descr. Centro Custo-->
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleContaRazao}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblContaRazao}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>ContaRazao}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--Início - Gabriel Aquino - C0621885 - 31/01/2023 - Inclusão do campo Descr. Conta Razão-->
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDescContaRazao}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>TextoDasContasDoRazao}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>TextoDasContasDoRazao}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--Fim - Gabriel Aquino - C0621885 - 31/01/2023 - Inclusão do campo Descr. Conta Razão-->
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleTipoOrdem}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblTipoOrdem}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>TipoOrdem}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleCentroPlanejamento}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCentroPlanejamento}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>CentroPlanejamento}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleCentroCentroTrab}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCentroCentroTrab}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>CentroCentroTrabalho}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleCentroTrb}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCentroTrb}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>CentroTrabalho}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxLarge" visible="{oColModel>/ReqVisibleColumns/VisibleLocalInstalacao}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblLocalInstalacao}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>LocalInstalacao}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxLarge" visible="{oColModel>/ReqVisibleColumns/VisibleCodLocalInstalacao}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCodLocalInstalacao}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>CodLocalInstalacao}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleCodEqpto}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCodEqpto}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>CodEqpto}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxLarge" visible="{oColModel>/ReqVisibleColumns/VisibleEquipamento}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblEquipamento}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>Equipamento}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleAtivoCritico}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblAtivoCritico}:" wrapping="true"/>
+														<tnt:InfoLabel class="infoLabelCrit" text="{path: 'oModelCockpitOM_BWHANA>AtivoCritico'}" renderMode="Narrow"
+															visible="{ path: 'oModelCockpitOM_BWHANA>AtivoCritico' , formatter: '.formatter.criticalFormatterVisible'}"
+															colorScheme="{ path: 'oModelCockpitOM_BWHANA>AtivoCritico' , formatter: '.formatter.criticalFormatter'}" displayOnly="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleGrpPlanejamento}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblGrpPlanejamento}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>GrpPlanejamento}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDescGrpPlanejamento}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDescGrpPlanejamento}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>DescGrpPlanejamento}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleAvaliacaoCMA}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblAvaliacaoCMA}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>AvaliacaoCMA}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!-- Fim campos dinâmicos de ordem -->
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleTarefa}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblTarefa}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>Tarefa}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleCodReserva}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblReserva}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>Reserva}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleItem}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblReservaItem}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>ItemReserva}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleCodRequisicao}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblRequisicao}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>CodRequisicao}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleCodRequisicao}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblRequisicaoItem}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>ItemRequisicao}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisiblePedidoIt}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblPedido}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>NumDocCompra}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisiblePedidoIt}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblPedidoItem}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>NumItemDocCompra}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--Início - Gabriel Aquino - C0621885 - 10/07/2023 - Multiplicação dos campos: Valor Pedido X Item do Pedido.-->
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleValorTotalPedido}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblValorTotalPedido}:" wrapping="true"/>
+														<!--<Text maxLines="1" text="{oModelCockpitOM_BWHANA>ValorPedido}" wrapping="true"/>-->
+														<!--Valor Total do Pedido-->
+														<ObjectNumber class="sapUiSmallMarginBottom customUnitFontSize" binding="{/ProductCollection/0}"
+															number="{ parts:[{path:'oModelCockpitOM_BWHANA>ValorPedido'},{path:'sap.ui.model.type.Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
+															unit="{oModelCockpitOM_BWHANA>Moeda}" unitClass="customUnitFontSize"/>
+														<!--Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>ValorPedido', type: 'sap.ui.model.type.Currency'}" wrapping="true"/>-->
+													</items>
+												</VBox>
+												<!--Fim - Gabriel Aquino - C0621885 - 10/07/2023 - Multiplicação dos campos: Valor Pedido X Item do Pedido.-->
+												<!--Início - Gabriel Aquino - C0621885 - 03/08/2023 - Inclusão do campo Processamento do Pedido.-->
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleProcessamentoPedido}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblProcessamentoPedido}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>MsgProcPedido}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--Fim - Gabriel Aquino - C0621885 - 03/08/2023 - Inclusão do campo Processamento do Pedido.-->
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleStatusEtapa}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblStatusEtapa}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>StatusEtapa}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleStatusEntrega}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblStatusEntrega}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>DescStatus}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleQtdSolicitada}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblQtdSolicitada}:" wrapping="true"/>
+														<!--<Text maxLines="1" text="{oModelCockpitOM_BWHANA>QtdeSolicitada}" wrapping="true"/>-->
+														<!--Qtd. Solicitada-->
+														<ObjectNumber class="sapUiSmallMarginBottom" binding="{/ProductCollection/0}"
+															number="{ parts:[{path:'oModelCockpitOM_BWHANA>QtdeSolicitada'},{path:'sap.ui.model.type.Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleQtdRetirada}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblQtdRetirada}:" wrapping="true"/>
+														<!--<Text maxLines="1" text="{oModelCockpitOM_BWHANA>QtdRetirada}" wrapping="true"/>-->
+														<!--Qtd. Retirada-->
+														<ObjectNumber class="sapUiSmallMarginBottom" binding="{/ProductCollection/0}"
+															number="{ parts:[{path:'oModelCockpitOM_BWHANA>QtdRetirada'},{path:'sap.ui.model.type.Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleUnidMedida}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblUnidMedida}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>UnidMedida}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleRiscoCMA}">
+													<items>
+														<Label class="Size1" design="Bold" text="{i18n>lblRiscoCMA}:" wrapping="true"/>
+														<tnt:InfoLabel class="infoLabelCrit" text="{ path: 'oModelCockpitOM_BWHANA>RiscoCMA', formatter: '.formatter.riskFormatterText'}"
+															renderMode="Narrow" colorScheme="{ path: 'oModelCockpitOM_BWHANA>RiscoCMA', formatter: '.formatter.riskFormatter'}" displayOnly="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleMaterial}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblMaterial}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>Material}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxLarge" visible="{oColModel>/ReqVisibleColumns/VisibleDescMaterial}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDescMaterial}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>DescMaterial}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--Início - Gabriel Aquino - C0621885 - 31/03/2022 - Backlog 532184-->
+												<VBox class="listBoxLarge" visible="{oColModel>/ReqVisibleColumns/VisibleTextoItemLinha1}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblTextoItemLinha1}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>TextoItemLinha1}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--Fim - Gabriel Aquino - C0621885 - 31/03/2022 - Backlog 532184-->
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisiblePartNumber}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblPartNumber}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>PartNumber}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDescFornecedor}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDescFornecedor}:" wrapping="true"/>
+														<!--Início - Gabriel Aquino - C0621885 - 07/07/2022 - Tornar campo Fornecedor, link para envio de email.-->
+														<m:Link text="{oModelCockpitOM_BWHANA>DescFornecedor}"
+															press="handleEmailPress(${oModelCockpitOM_BWHANA>DescFornecedor}, ${oModelCockpitOM_BWHANA>EmailFornecedor}, ${oModelCockpitOM_BWHANA>NumDocCompra}, ${oModelCockpitOM_BWHANA>NumItemDocCompra})"
+															class="sapUiSmallMarginBottom" wrapping="true"/>
+														<!--Fim - Gabriel Aquino - C0621885 - 07/07/2022 - Tornar campo Fornecedor, link para envio de email.-->
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDiasIntervaloNecessidade}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDiasIntervalo}:" wrapping="true"/>
+														<ObjectStatus text="{path: 'oModelCockpitOM_BWHANA>DiasIntervalo'}"
+															state="{path: 'oModelCockpitOM_BWHANA>DiasIntervalo', formatter: '.formatter.formatterVencido'}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataNecessidade}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataNecessidade}:" wrapping="true"/>
+														<ObjectStatus text="{path: 'oModelCockpitOM_BWHANA>DataNecessidadeRes', formatter: '.formatter.inputDateFormatter'}"
+															state="{path: 'oModelCockpitOM_BWHANA>DataNecessidadeRes', formatter: '.formatter.colorDateFormatter'}"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataRemessa}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataRemessa}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataRemessa', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataAcordadacomFornecedor}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataAcordForn}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataAcordadacomFornecedor', formatter: '.formatter.inputDateFormatter'}"
+															wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleMoedavalor}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblMoedaValor}:" wrapping="true"/>
+														<!--<Text maxLines="1" text="{oModelCockpitOM_BWHANA>Moeda} / {oModelCockpitOM_BWHANA>Valor}" wrapping="true"/>-->
+														<!--Moeda/Valor Requisição-->
+														<ObjectNumber class="sapUiSmallMarginBottom customUnitFontSize" binding="{/ProductCollection/0}"
+															number="{ parts:[{path:'oModelCockpitOM_BWHANA>Valor'},{path:'sap.ui.model.type.Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
+															unit="{oModelCockpitOM_BWHANA>Moeda}" unitClass="customUnitFontSize"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleMoedaMontanteCond}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblMoedaMontanteCond}:" wrapping="true"/>
+														<!--<Text maxLines="1" text="{oModelCockpitOM_BWHANA>Moeda} / {oModelCockpitOM_BWHANA>MontanteCond}" wrapping="true"/>-->
+														<!--Valor Pedido-->
+														<ObjectNumber class="sapUiSmallMarginBottom customUnitFontSize" binding="{/ProductCollection/0}"
+															number="{ parts:[{path:'oModelCockpitOM_BWHANA>MontanteCond'},{path:'sap.ui.model.type.Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
+															unit="{oModelCockpitOM_BWHANA>Moeda}" unitClass="customUnitFontSize"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataReserva}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>Reserva}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataReserva', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataSolicRequisicao}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataCriacaoReq}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataSolicRequisicao', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataAprovacaoReq}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblAprovReq}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataAprovacaoReq', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataCriacaoPedido}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataCriacaoPedido}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataCriacaoPedido', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataAceiteFornecedor}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataAceiteForn}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataAceiteFornecedor', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataGeracaoNotaFiscal}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataNotaFiscal}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataGeracaoNotaFiscal', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataCriacaoFornecimento}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCriacaoFornec}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataCriacaoFornecimento', formatter: '.formatter.inputDateFormatter'}"
+															wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataPrevColetaMat}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblPrevColeta}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataPrevColetaMat', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataMatColetado}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblColeta}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataMatColetado', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataRecebimentoCTE}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblRecebimentoCte}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataRecebimentoCTE', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataChegadaPortaria}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataChegadaPortaria}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataChegadaPortaria', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataMercadoriaRecebida}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataMercReceb}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataMercadoriaRecebida', formatter: '.formatter.inputDateFormatter'}"
+															wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataEntrega}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataEntrega}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataEntrega', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataVencimentoOM}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataVencOrdem}" wrapping="true"/>
+														<!--<Text text="{path: 'oModelCockpitOM_BWHANA>DataVencimentoOM', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy'}}"/>-->
+														<ObjectStatus text="{path: 'oModelCockpitOM_BWHANA>DataVencimentoOM', formatter: '.formatter.inputDateFormatter'}"
+															state="{path: 'oModelCockpitOM_BWHANA>DataVencimentoOM', formatter: '.formatter.colorDateFormatter'}"/>
+													</items>
+												</VBox>
+												<!-- Inicio campos dinâmicos de material -->
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleCentro}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCentro}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>Centro}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDeposito}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDeposito}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>Deposito}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleRecebedor}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblRecebedor}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>Recebedor}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisiblePontoDescarga}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblPontoDescarga}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>PontoDescarga}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleRelevancia}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblRelevancia}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>Relevancia}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleRequisitante}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblRequisitante}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>Requisitante}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisiblePrazoEntregaDias}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblPrazoEntregaDias}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>PrazoEntregaDias}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleCodNcm}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCodigoNcm}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>CodigoNCM}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleContratoLinha}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblContratoLinha}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>Contrato / oModelCockpitOM_BWHANA>Linha}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisiblePercDistribuicao}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblPercDistrib}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>PercDistribuicao}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleComRegistroFinal}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblLinhaRegistroFinal}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>ComRegistroFinal}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxMedium" visible="{oColModel>/ReqVisibleColumns/VisibleChegadaMatAposVenc}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblChegadaMatAposVenc}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>ChegadaMatAposVenc}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleFollowUPcomFornecedor}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblFollowUpForn}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>FollowUPcomFornecedor}" wrapping="true"/>
+													</items>
+												</VBox>-->
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDiasIntervalo}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDiasIntervaloRemessa}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>DiasIntervalo}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblNfe}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>NFeGRC}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblFornecimento / i18n>lblItem}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>Fornecimento / oModelCockpitOM_BWHANA>ItemFornecimento}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleNumASN}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblAsn}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>NumASN}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleNumCTe}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCteConhecTranspEletr}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>NumCTE}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisiblePassaporte}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblPassaporte}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>PassaportePassword}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataUltModifReq}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataUltModifReq}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataUltModifReq', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataCriacaoASN}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataCriacaoAsn}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataCriacaoASN', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataAceiteASN}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataAceiteASN}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataAceiteASN', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataRejeicaoASN}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataRejeicaoASN}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataRejeicaoASN', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataCancASN}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataCancASN}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataCancASN', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataCriacaoPassaporte}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataCriacaoPassaporte}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataCriacaoPassaporte', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataLibPostoAvanc}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataLibPostoAvanc}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataLibPostoAvanc', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDataRejeicaoReq}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDataRejeicaoReq}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataRejeicaoReq', formatter: '.formatter.inputDateFormatter'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleCodRejeicaoReq}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblCodRejeicaoReq}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>CodRejeicaoReq}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleMotivoRejeicaoReq}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblMotivoRejeicaoReq}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>MotivoRejeicaoReq}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxMedium" visible="{oColModel>/ReqVisibleColumns/VisibleDirectExecPM001}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDiretoriaExecutiva}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>DirExec}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxMedium" visible="{oColModel>/ReqVisibleColumns/VisibleDirectPM001}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDiretoria}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>Dir}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxMedium" visible="{oColModel>/ReqVisibleColumns/VisibleGerenciaGeralPM001}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblGerenciaGeral}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>GerExec}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxMedium" visible="{oColModel>/ReqVisibleColumns/VisibleGerenciaAreaPM001}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblGerenciaArea}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>GerArea}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxMedium" visible="{oColModel>/ReqVisibleColumns/VisibleSupervResponsavelPM001}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblSupervisao}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>Superv}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--Início - Gabriel Aquino - C0621885 - 20/05/2022 - Inclusão campo Revisão.-->
+												<!--Requisições-->
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleRevisao}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblRevisao}:" wrapping="true"/>
+														<Label text="{oModelCockpitOM_BWHANA>Revisao}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--Fim - Gabriel Aquino - C0621885 - 20/05/2022 - Inclusão campo Revisão.-->
+												<!--Início - Gabriel Aquino - C0621885 - 01/12/2022 - Disponibilizando Status da Ordem na lista.-->
+												<!--Requisições-->
+												<VBox class="listBoxMedium" visible="{oColModel>/VisibleColumns/VisibleStatusUsuario}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblStatusUsuario}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>TxtStatusUsuario}" wrapping="true"/>
+													</items>
+												</VBox>
+												<VBox class="listBoxMedium" visible="{oColModel>/VisibleColumns/VisibleStatusSistema}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblStatusSistema}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>TxtStatusSistema}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--Fim - Gabriel Aquino - C0621885 - 01/12/2022 - Disponibilizando Status da Ordem na lista.-->
+												<!--Início - Gabriel Aquino - C0621885 - 11/04/2023 - Adicionando campo Item Eliminado a lista, com ícone de lixeira.-->
+												<VBox class="listBoxMedium" visible="{oColModel>/VisibleColumns/VisibleItemRejeitado}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblItemEliminado}:" wrapping="true"/>
+														<!--<Text maxLines="1" text="{oModelCockpitOM_BWHANA>ItemRejeitado}" wrapping="true"/>-->
+														<!--<core:Icon src="sap-icon://delete" visible="{= ${oModelCockpitOM_BWHANA>ItemRejeitado} === 1 ? true : false }"/>-->
+														<!--Início - Gabriel Silva - C0621885 - 17/09/2024 - Apontamento para novo campo-->
+														<!--<Text maxLines="1" text="{oModelCockpitOM_BWHANA>ItemRejeitado}" wrapping="true"/>-->
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>ItemEliminado}" wrapping="true"/>
+														<!--Fim - Gabriel Silva - C0621885 - 17/09/2024 - Apontamento para novo campo-->
+													</items>
+												</VBox>
+												<!--Fim - Gabriel Aquino - C0621885 - 11/04/2023 - Adicionando campo Item Eliminado a lista, com ícone de lixeira.-->
+												<!---->
+												<VBox class="listBoxMedium" visible="{oColModel>/ReqVisibleColumns/VisiblePedidoRejeitado}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblPedidoRejeitado}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>PedidoRejeitado}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!---->
+												<!--Início - Gabriel Aquino - C0621885 - 25/07/2023 - Inclusão do campo Status de erro de processamento.-->
+												<VBox class="listBoxMedium" visible="{oColModel>/ReqVisibleColumns/VisibleStatusProc}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblStatusProc}:" wrapping="true"/>
+														<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>StatusProcRequisicao', formatter: '.formatter.formatarStatusProc'}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--Fim - Gabriel Aquino - C0621885 - 25/07/2023 - Inclusão do campo Status de erro de processamento.-->
+												<!--Início - Gabriel Aquino - C0621885 - 08/08/2023 - Disponibilizando campo Motivo de Rejeição.-->
+												<VBox class="listBoxSmall" visible="{oColModel>/ReqVisibleColumns/VisibleDescMotivoRejeicaoReq}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblDescMotivoRejeicaoReq}:" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>DescMotivoRejeicaoReq}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--Fim - Gabriel Aquino - C0621885 - 08/08/2023 - Disponibilizando campo Motivo de Rejeição.-->
+												<!--Início - Gabriel Aquino - C0621885 - 12/04/2023 - Adicionando campo NFeGRC.-->
+												<VBox class="listBoxMedium" visible="{oColModel>/ReqVisibleColumns/VisibleNFeGRCReq}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblNfe}" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>NFeGRC}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--Fim - Gabriel Aquino - C0621885 - 12/04/2023 - Adicionando campo NFeGRCs.-->
+												<!--Início - Gabriel Aquino - C0621885 - 28/11/2023 - Inclusão do campo Tipo de Movimento.-->
+												<VBox class="listBoxMedium" visible="{oColModel>/ReqVisibleColumns/VisibleTipoMovimentoReq}">
+													<items>
+														<Label design="Bold" class="Size1" text="{i18n>lblTipoMovimento}" wrapping="true"/>
+														<Text maxLines="1" text="{oModelCockpitOM_BWHANA>TipoMovimento}" wrapping="true"/>
+													</items>
+												</VBox>
+												<!--Fim - Gabriel Aquino - C0621885 - 28/11/2023 - Inclusão do campo Tipo de Movimento.-->
+											</HBox>
+										</VBox>
+									</CustomListItem>
+									<!--	<ColumnListItem id="columnListItemRequisitions" vAlign="Top"
+											highlight="{path: 'oModelCockpitOM_BWHANA>AvaliacaoCMA', formatter: '.formatter.riskHighlightFormatter'}">-->
+									<!--	<ColumnListItem id="columnListItemRequisitions" vAlign="Top"
+											highlight="{path: 'oModelCockpitOM_BWHANA>RiscoCMA', formatter: '.formatter.riskHighlightFormatter'}">
+											<cells>
+												<Text text="{oModelCockpitOM_BWHANA>CodOrdem} / {oModelCockpitOM_BWHANA>Tarefa}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Reserva} / {oModelCockpitOM_BWHANA>ItemReserva}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CodRequisicao} / {oModelCockpitOM_BWHANA>ItemRequisicao}"/>
+												<Text text="{oModelCockpitOM_BWHANA>NumDocCompra} / {oModelCockpitOM_BWHANA>NumItemDocCompra}"/>
+												<Text text="{oModelCockpitOM_BWHANA>StatusEtapa}"/>
+												<Text text="{oModelCockpitOM_BWHANA>DescStatus}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Material}"/>
+												<Text text="{oModelCockpitOM_BWHANA>DescMaterial}"/>
+												<Text text="{oModelCockpitOM_BWHANA>PartNumber}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Fornecedor}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Centro}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Deposito}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Recebedor}"/>
+												<Text text="{oModelCockpitOM_BWHANA>PontoDescarga}"/>
+												<Text text="{oModelCockpitOM_BWHANA>UnidMedida}"/>
+												<Text text="{oModelCockpitOM_BWHANA>QtdeSolicitada}"/>
+												<Text text="{oModelCockpitOM_BWHANA>QtdeRetirada}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Relevancia}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Moeda} / {oModelCockpitOM_BWHANA>Valor}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Requisitante}"/>
+												<Text text="{oModelCockpitOM_BWHANA>PrazoEntregaDias}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataReserva', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataNecessidadeRes', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataSolicRequisicao', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataUltModifReq', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataAprovacaoReq', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataRemessa', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataCriacaoPedido', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataAceiteFornecedor', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataAcordadacomFornecedor', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataGeracaoNotaFiscal', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataCriacaoFornecimento', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataCriacaoASN', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataAceiteASN', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataRejeicaoASN', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataCancASN', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataPrevColetaMat', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataMatColetado', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataRecebimentoCTE', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataChegadaPortaria', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataCriacaoPassaporte', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataLibPostoAvanc', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataMercadoriaRecebida', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataEntrega', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{oModelCockpitOM_BWHANA>DiasIntervalo}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataVencimentoOM', formatter: '.formatter.inputDateFormatter'}"/>
+												<tnt:InfoLabel class="infoLabelCrit" text="{ path: 'oModelCockpitOM_BWHANA>RiscoCMA'}" renderMode="Narrow"
+													colorScheme="{ path: 'oModelCockpitOM_BWHANA>AvaliacaoCMA', formatter: '.formatter.riskFormatter'}" displayOnly="true"/>
+												<Text text="{oModelCockpitOM_BWHANA>AvaliacaoCMA}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CodLocalInstalacao}"/>
+												<Text text="{oModelCockpitOM_BWHANA>LocalInstalacao}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CodEqpto}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Equipamento}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CentroPlanejamento}"/>
+												<Text text="{oModelCockpitOM_BWHANA>GrpPlanejamento}"/>
+												<Text text="{oModelCockpitOM_BWHANA>DescGrpPlanejamento}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CentroCentroTrabalho}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CentroTrabalho}"/>
+												<Text text="{path: 'oModelCockpitOM_BWHANA>DataRejeicaoReq', formatter: '.formatter.inputDateFormatter'}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CodRejeicaoReq}"/>
+												<Text text="{oModelCockpitOM_BWHANA>MotivoRejeicaoReq}"/>
+												<Text text="{oModelCockpitOM_BWHANA>CodigoNCM}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Contrato} / {oModelCockpitOM_BWHANA>Contrato>Linha}"/>
+												<Text text="{oModelCockpitOM_BWHANA>PercDistribuicao}"/>
+												<Text text="{oModelCockpitOM_BWHANA>NFeGRC}"/>
+												<Text text="{oModelCockpitOM_BWHANA>Fornecimento} / {oModelCockpitOM_BWHANA>ItemFornecimento}"/>
+												<Text text="{oModelCockpitOM_BWHANA>NumASN}"/>
+												<Text text="{oModelCockpitOM_BWHANA>NumCTE}"/>
+												<Text text="{oModelCockpitOM_BWHANA>PassaportePassword}"/>
+												<Text text="{oModelCockpitOM_BWHANA>ComRegistroFinal}"/>
+												<Text text="{oModelCockpitOM_BWHANA>ChegadaMatAposVenc}"/>
+												<Text text="{oModelCockpitOM_BWHANA>FollowUPcomFornecedor}"/>
+											</cells>
+										</ColumnListItem>-->
+								</dependents>
+							</List>
+							<!--</Table>-->
+							<!--</ScrollContainer>-->
+						</IconTabFilter>
+					</items>
+				</IconTabBar>
+			</VBox>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

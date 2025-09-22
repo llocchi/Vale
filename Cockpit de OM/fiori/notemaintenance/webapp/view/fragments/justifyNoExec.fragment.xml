@@ -1,0 +1,15 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Dialog title="{i18n>ttlJustify}">
+		<FlexBox direction="Column" class="sapUiSmallMargin">
+			<Text class="sapUiTinyMarginBottom" text="{i18n>marcarOrdNaoExec}"></Text>
+			<TextArea value="{/justifyNOEXEC}" valueState="{/justifyNOEXECState}" valueStateText="{/justifyNOEXECText}"
+				placeholder="{i18n>inserirMotNaoExecOrd}" required="true" height="7em" width="560px"/>
+		</FlexBox>
+		<beginButton>
+			<Button text="{i18n>txtOK}" press="onPressOKJustifyNoExec" class="sapUiTinyMarginEnd"/>
+		</beginButton>
+		<endButton>
+			<Button text="{i18n>textCancelar}" press="onPressCancelJustifyNoExec"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

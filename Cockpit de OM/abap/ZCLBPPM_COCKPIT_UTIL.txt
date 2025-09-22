@@ -1,0 +1,724 @@
+class ZCLBPPM_COCKPIT_UTIL definition
+  public
+  final
+  create public .
+
+public section.
+
+  constants C_ORDER_CREATE type STRING value 'CriarOrdem' ##NO_TEXT.
+  constants C_ORDER_BIND type STRING value 'VincularOrdem' ##NO_TEXT.
+  constants C_NOTIFY_ACEPT type STRING value 'AceitarNota' ##NO_TEXT.
+  constants C_ORDER_LEAVE type STRING value 'LiberarOrdem' ##NO_TEXT.
+  constants C_CHECKLIST_UPDATE type STRING value 'UpdateChecklist' ##NO_TEXT.
+  constants C_SECUNDARY_ORDER_CREATE type STRING value 'CriarOrdemSecundaria' ##NO_TEXT.
+
+  methods EXECUTE_ACTION
+    importing
+      !IV_ACTION_NAME type STRING optional
+      !IT_PARAMETER type /IWBEP/T_MGW_NAME_VALUE_PAIR optional
+      !IO_TECH_REQUEST_CONTEXT type ref to /IWBEP/IF_MGW_REQ_FUNC_IMPORT optional
+    exporting
+      !ER_DATA type ref to DATA
+      !EV_MSG_ERRO type STRING .
+  methods COPY_DATA_TO_REF
+    importing
+      !IS_DATA type ANY
+    changing
+      !CR_DATA type ref to DATA .
+  methods BUILD_FILTER_TREE
+    importing
+      !IO_TECH_REQUEST_CONTEXT type ref to /IWBEP/IF_MGW_REQ_ENTITYSET
+      !IV_PROPERTIE1 type STRING
+      !IV_PROPERTIE2 type STRING
+    exporting
+      !ET_FILTER type /IWBEP/T_MGW_SELECT_OPTION
+      !EV_MSG_ERRO type STRING .
+protected section.
+private section.
+
+  constants C_ORDER_REJECT type STRING value 'RejeitarNota' ##NO_TEXT.
+  data C_NOTIFY_REJECT type STRING value 'RejeitarNota' ##NO_TEXT.
+  data C_DELETE_OPERATION type STRING value 'ExcluirOperacao' ##NO_TEXT.
+  data C_DELETE_COMPONENT type STRING value 'ExcluirComponente' ##NO_TEXT.
+  data C_DELETE_RELATION type STRING value 'ExcluirServOrdenacao' ##NO_TEXT.
+  data C_DELETE_PRTS type STRING value 'ExcluirMAP' ##NO_TEXT.
+  constants C_ENCERRAR_ORDEM_TECNICAMENTE type STRING value 'EncerrarOrdemTecnicamente' ##NO_TEXT.
+  constants C_NAO_EXECUTAR_ORDEM type STRING value 'NaoExecutarOrdem' ##NO_TEXT.
+ENDCLASS.
+
+
+
+CLASS ZCLBPPM_COCKPIT_UTIL IMPLEMENTATION.
+
+
+METHOD build_filter_tree.
+    DATA : lo_filter_tree             TYPE REF TO /iwbep/if_mgw_expr_node,
+           lo_left_node               TYPE REF TO /iwbep/if_mgw_expr_node,
+           lo_right_node              TYPE REF TO /iwbep/if_mgw_expr_node,
+           lo_binary                  TYPE REF TO /iwbep/if_mgw_expr_binary,
+           lo_function                TYPE REF TO /iwbep/if_mgw_expr_function,
+           lo_property                TYPE REF TO /iwbep/if_mgw_expr_property,
+           lo_literal                 TYPE REF TO /iwbep/if_mgw_expr_literal,
+           lt_param_tab               TYPE /iwbep/if_mgw_expr_function=>parameter_t,
+           ls_param_tab               TYPE LINE OF /iwbep/if_mgw_expr_function=>parameter_t,
+           lv_operator                TYPE string,
+           lv_function                TYPE string,
+           lv_literal                 TYPE string,
+           lv_property                TYPE string,
+           lv_supported_filter_string TYPE string,
+           lv_filter_error            TYPE string,
+           lv_wrong_filter            TYPE abap_bool,
+           lt_filter_select_options   TYPE /iwbep/t_mgw_select_option.
+
+
+    CONSTANTS : lc_kind_unary    TYPE c LENGTH 1 VALUE 'U',
+                lc_kind_binary   TYPE c LENGTH 1 VALUE 'B',
+                lc_kind_literal  TYPE c LENGTH 1 VALUE 'C',
+                lc_kind_function TYPE c LENGTH 1 VALUE 'F',
+                lc_kind_member   TYPE c LENGTH 1 VALUE 'M',
+                lc_kind_property TYPE c LENGTH 1 VALUE 'P'.
+
+    FIELD-SYMBOLS:
+      <fs_range_tab>     LIKE LINE OF lt_filter_select_options,
+      <fs_select_option> TYPE /iwbep/s_cod_select_option.
+
+    lv_wrong_filter = abap_false.
+
+    lo_filter_tree = io_tech_request_context->get_filter_expression_tree( ).
+
+    IF lo_filter_tree IS BOUND.
+      IF lo_filter_tree->kind = lc_kind_binary. " 'B'
+        lo_filter_tree->prepare_converted_values( ).
+        lo_binary ?= lo_filter_tree.
+        lv_operator = lo_binary->operator.
+        lo_left_node  = lo_binary->left_operand.
+        lo_right_node = lo_binary->right_operand.
+
+        "===================TESTES
+*          lo_binary ?= lo_left_node.
+*          lo_left_node  = lo_binary->left_operand.
+*          lo_right_node = lo_binary->right_operand.
+*          lo_property ?= lo_left_node.
+        "===================FIM TESTES
+
+        IF lo_left_node IS BOUND.
+          IF lo_left_node->kind = lc_kind_function. "  'F' .
+
+            lo_function ?= lo_left_node.
+            lv_function = lo_function->function.
+            IF lv_function <> 'substringof'.
+              lv_filter_error = 'Only substringof is supported. '.
+              lv_wrong_filter = abap_true.
+            ENDIF.
+
+            lt_param_tab = lo_function->parameters.
+
+            IF lt_param_tab IS NOT INITIAL.
+              LOOP AT lt_param_tab INTO ls_param_tab.
+                "Busca na tabela de parametros o Valor a ser filtrado
+                IF ls_param_tab->kind = lc_kind_literal.
+                  lo_literal ?= ls_param_tab.
+                  lv_literal = lo_literal->literal_converted.
+                  TRANSLATE lv_literal TO UPPER CASE.
+                ENDIF.
+
+                "Busca na tabela de parametros o Campo a ser filtrado
+                IF ls_param_tab->kind = lc_kind_property.
+                  lo_property ?= ls_param_tab.
+                  lv_property = lo_property->property_name.
+                ENDIF.
+              ENDLOOP.
+
+              IF lv_property = iv_propertie1. "Unidade
+                APPEND INITIAL LINE TO lt_filter_select_options ASSIGNING <fs_range_tab>.
+                <fs_range_tab>-property = lv_property.
+                APPEND INITIAL LINE TO <fs_range_tab>-select_options ASSIGNING <fs_select_option>.
+                <fs_select_option>-sign = 'I'.
+                <fs_select_option>-option = 'CP'.
+                <fs_select_option>-low =  '*' && lv_literal && '*'.
+              ELSEIF lv_property = iv_propertie2. "Descricao
+                APPEND INITIAL LINE TO lt_filter_select_options ASSIGNING <fs_range_tab>.
+                <fs_range_tab>-property = lv_property.
+                APPEND INITIAL LINE TO <fs_range_tab>-select_options ASSIGNING <fs_select_option>.
+                <fs_select_option>-sign = 'I'.
+                <fs_select_option>-option = 'CP'.
+                <fs_select_option>-low =  '*' && lv_literal && '*'.
+              ELSE.
+                " raise error message that filter string does not match the expected format
+                " an additional property was found in the filter string
+                lv_filter_error = 'Property:' && lv_property && ' is not supported. '.
+                lv_wrong_filter = abap_true.
+              ENDIF.
+            ELSE.
+              lv_wrong_filter = abap_true.
+            ENDIF.
+          ELSE.
+            RETURN.
+          ENDIF.
+        ENDIF.
+
+        CLEAR lo_function.
+        CLEAR lo_property.
+        CLEAR lo_literal.
+        CLEAR lt_param_tab.
+        CLEAR ls_param_tab.
+        CLEAR lv_operator.
+        CLEAR lv_function.
+        CLEAR lv_literal.
+        CLEAR lv_property.
+
+        IF lo_right_node IS BOUND.
+          IF lo_right_node->kind = lc_kind_function. "  'F' .
+
+            lo_function ?= lo_right_node.
+            lv_function = lo_function->function.
+            IF lv_function <> 'substringof'.
+              lv_filter_error = 'Only substringof is supported. '.
+              lv_wrong_filter = abap_true.
+            ENDIF.
+
+            lt_param_tab = lo_function->parameters.
+
+            IF lt_param_tab IS NOT INITIAL.
+              LOOP AT lt_param_tab INTO ls_param_tab.
+                "Busca na tabela de parametros o Valor a ser filtrado
+                IF ls_param_tab->kind = lc_kind_literal.
+                  lo_literal ?= ls_param_tab.
+                  lv_literal = lo_literal->literal_converted.
+                  TRANSLATE lv_literal TO UPPER CASE.
+                ENDIF.
+
+                "Busca na tabela de parametros o Campo a ser filtrado
+                IF ls_param_tab->kind = lc_kind_property.
+                  lo_property ?= ls_param_tab.
+                  lv_property = lo_property->property_name.
+                ENDIF.
+              ENDLOOP.
+
+              IF lv_property = iv_propertie1. "Unidade
+                APPEND INITIAL LINE TO lt_filter_select_options ASSIGNING <fs_range_tab>.
+                <fs_range_tab>-property = lv_property.
+                APPEND INITIAL LINE TO <fs_range_tab>-select_options ASSIGNING <fs_select_option>.
+                <fs_select_option>-sign = 'I'.
+                <fs_select_option>-option = 'CP'.
+                <fs_select_option>-low =  '*' && lv_literal && '*'.
+              ELSEIF lv_property = iv_propertie2. "Descricao
+                APPEND INITIAL LINE TO lt_filter_select_options ASSIGNING <fs_range_tab>.
+                <fs_range_tab>-property = lv_property.
+                APPEND INITIAL LINE TO <fs_range_tab>-select_options ASSIGNING <fs_select_option>.
+                <fs_select_option>-sign = 'I'.
+                <fs_select_option>-option = 'CP'.
+                <fs_select_option>-low =  '*' && lv_literal && '*'.
+              ELSE.
+                " raise error message that filter string does not match the expected format
+                " an additional property was found in the filter string
+                lv_filter_error = 'Property:' && lv_property && ' is not supported. '.
+                lv_wrong_filter = abap_true.
+              ENDIF.
+            ELSE.
+              lv_wrong_filter = abap_true.
+            ENDIF.
+          ELSE.
+            RETURN.
+          ENDIF.
+        ENDIF.
+      ENDIF.
+    ENDIF.
+
+    IF lt_filter_select_options IS NOT INITIAL .
+      et_filter = lt_filter_select_options.
+    ENDIF.
+
+    IF lv_filter_error IS  NOT INITIAL.
+      ev_msg_erro = lv_filter_error.
+    ELSEIF lv_wrong_filter EQ abap_true.
+      ev_msg_erro = 'Ocorreu um erro ao construir a árvore de filtro'.
+    ENDIF.
+  ENDMETHOD.
+
+
+method COPY_DATA_TO_REF.
+
+    FIELD-SYMBOLS: <ls_data> TYPE any.
+
+    CREATE DATA cr_data LIKE is_data.
+    ASSIGN cr_data->* TO <ls_data>.
+    <ls_data> = is_data.
+  endmethod.
+
+
+METHOD execute_action.
+    DATA: s_param1      TYPE /iwbep/s_mgw_name_value_pair,
+          s_param2      TYPE /iwbep/s_mgw_name_value_pair,
+          v_qmnum       TYPE qmnum,
+          v_arbpl       type arbpl,
+          v_qmtxt_det   TYPE string,
+          v_auart       TYPE auart,
+          v_vornr       TYPE vornr,
+          v_itens       TYPE string,
+          v_vornr_2     TYPE vornr,
+          v_aobar       TYPE aobar,
+          v_psnfh       TYPE psnfh,
+          v_rsnum       TYPE rsnum,
+          v_rspos       TYPE rspos,
+          v_aufnr       TYPE aufnr,
+          v_aufnr_2     TYPE aufnr,
+          v_ilart       TYPE ila,
+          v_erro        TYPE string,
+          s_retorno     TYPE zbrspmcockpitomreturn,
+          er_entity     TYPE zcl_z_gw_cockpit_om_mpc=>ts_ordemmanutencao,
+          er_entity_ret TYPE zcl_z_gw_cockpit_om_mpc=>ts_retorno,
+          v_checklist   TYPE zcl_z_gw_cockpit_om_mpc=>ts_notatipoordem,
+          ev_checklist  TYPE zcl_z_gw_cockpit_om_mpc=>ts_notatipoordem,
+          v_tplnr       TYPE tplnr,
+          lv_message    TYPE string,
+          v_status1     TYPE string,
+          v_status2     TYPE string,
+          v_justify     TYPE string.
+
+
+    TYPES: BEGIN OF ty_ret,
+             descricao TYPE string,
+           END OF ty_ret.
+    DATA: ls_ret TYPE ty_ret.
+
+    DATA(lo_cockpit) = NEW zclbppm_cockpit_om( ).
+
+    CASE iv_action_name.
+* ====================================================================================================================
+      WHEN c_notify_reject.
+
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'CodNota'.
+        READ TABLE it_parameter INTO s_param2 WITH KEY name = 'DescDetalhadaNota'.
+
+        IF s_param1 IS NOT INITIAL AND s_param2 IS NOT INITIAL.
+          v_qmnum     = s_param1-value.
+          v_qmtxt_det = s_param2-value.
+
+* Inicio - Marcell Abreu - 07/07/2021 - Variavel de erro não é retornada ao Rejeitar a Nota
+*          lo_cockpit->notify_reject( v_qmnum = v_qmnum
+*                                    v_qmtxt = v_qmtxt_det ) .
+          lo_cockpit->notify_reject( EXPORTING v_qmnum = v_qmnum
+                                                v_qmtxt = v_qmtxt_det
+                                 IMPORTING ev_msg_erro = ev_msg_erro ) .
+* Fim - Marcell Abreu - 07/07/2021 - Variavel de erro não é retornada ao Rejeitar a Nota
+
+          IF sy-subrc = 0.
+            s_retorno-descricao = 'OK'.
+          ELSE.
+            s_retorno-descricao = 'ERRO'.
+          ENDIF.
+
+          me->copy_data_to_ref( EXPORTING is_data = s_retorno
+                                  CHANGING cr_data = er_data ).
+        ELSE.
+          ev_msg_erro = 'Parâmetros não informados.'.
+        ENDIF.
+
+* ====================================================================================================================
+      WHEN c_order_create.
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'CodNota'.
+        IF s_param1 IS NOT INITIAL.
+          v_qmnum  = s_param1-value.
+        ENDIF.
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'CentroTrabalho'.
+        IF s_param1 IS NOT INITIAL.
+          v_arbpl  = s_param1-value.
+        ENDIF.
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'TipoOrdem'. "Tipo de ordem
+        READ TABLE it_parameter INTO s_param2 WITH KEY name = 'TipoAtividade'. "Tipo de atividade manut.
+
+        IF s_param1 IS NOT INITIAL AND s_param2 IS NOT INITIAL.
+          v_auart  = s_param1-value.
+          v_ilart  = s_param2-value.
+
+          v_aufnr = lo_cockpit->order_create(
+                                EXPORTING
+                                    iv_qmnum = v_qmnum
+                                    iv_auart = v_auart
+                                    iv_ilart = v_ilart
+                                    iv_arbpl = v_arbpl
+                                IMPORTING
+                                  ev_msg_erro = ev_msg_erro
+                                ) .
+
+          er_entity = lo_cockpit->get_order_single( EXPORTING aufnr = v_aufnr
+"                                                    IMPORTING et_operations = me->t_operations
+"                                                              et_components = me->t_components
+"                                                              et_relations  = me->t_relations
+"                                                              et_maps       = me->t_maps
+                                                              ).
+          me->copy_data_to_ref( EXPORTING is_data = er_entity
+                                  CHANGING cr_data = er_data ).
+        ELSE.
+          ev_msg_erro = 'Parâmetros não informados.'.
+        ENDIF.
+
+* ====================================================================================================================
+      WHEN c_order_bind.
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'CodOrdem'.
+        IF s_param1 IS NOT INITIAL.
+          v_aufnr  = s_param1-value.
+        ENDIF.
+
+        READ TABLE it_parameter INTO s_param2 WITH KEY name = 'CodNota'.
+        IF s_param2 IS NOT INITIAL.
+          v_qmnum  = s_param2-value.
+        ENDIF.
+
+        IF s_param1 IS NOT INITIAL AND s_param2 IS NOT INITIAL.
+          er_entity_ret = lo_cockpit->order_bind(
+            EXPORTING
+              v_aufnr = v_aufnr
+              v_qmnum = v_qmnum
+            IMPORTING
+              ev_msg_erro = ev_msg_erro
+          ).
+
+          me->copy_data_to_ref( EXPORTING is_data = er_entity
+                                  CHANGING cr_data = er_data ).
+        ELSE.
+          ev_msg_erro = 'Parâmetros não informados.'.
+        ENDIF.
+
+* ====================================================================================================================
+      WHEN c_notify_acept.
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'CodNota'.
+        IF s_param1 IS NOT INITIAL.
+          v_qmnum  = s_param1-value.
+        ENDIF.
+
+        IF s_param1 IS NOT INITIAL.
+          er_entity_ret = lo_cockpit->notification_accept(
+            EXPORTING
+              v_qmnum = v_qmnum
+            IMPORTING
+              ev_msg_erro = ev_msg_erro
+          ).
+
+          me->copy_data_to_ref( EXPORTING is_data = er_entity
+                                  CHANGING cr_data = er_data ).
+        ELSE.
+          ev_msg_erro = 'Parâmetros não informados.'.
+        ENDIF.
+
+* ====================================================================================================================
+      WHEN c_order_leave.
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'CodOrdem'.
+        IF s_param1 IS NOT INITIAL.
+          v_aufnr  = s_param1-value.
+        ENDIF.
+
+        IF s_param1 IS NOT INITIAL.
+          lo_cockpit->order_leave(
+            EXPORTING
+              iv_aufnr = v_aufnr
+            IMPORTING
+              ev_msg_erro = ev_msg_erro
+            ).
+
+        ELSE.
+          ev_msg_erro = 'Parâmetros não informados.'.
+        ENDIF.
+
+* ====================================================================================================================
+      WHEN c_checklist_update.
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'CodNota'.
+        IF s_param1 IS NOT INITIAL.
+          v_qmnum  = s_param1-value.
+        ENDIF.
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'Intervecao'.
+        IF s_param1 IS NOT INITIAL.
+          v_checklist-intervecao = s_param1-value.
+        ENDIF.
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'DesempFuncao'.
+        IF s_param1 IS NOT INITIAL.
+          v_checklist-desemp_funcao = s_param1-value.
+        ENDIF.
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'PlanoSistem'.
+        IF s_param1 IS NOT INITIAL.
+          v_checklist-plano_sistem = s_param1-value.
+        ENDIF.
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'EspSistem'.
+        IF s_param1 IS NOT INITIAL.
+          v_checklist-esp_sistem = s_param1-value.
+        ENDIF.
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'TipoOrdem'.
+        IF s_param1 IS NOT INITIAL.
+          v_checklist-auart = s_param1-value.
+        ENDIF.
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'LocalInstalacao'.
+        IF s_param1 IS NOT INITIAL.
+          v_tplnr  = s_param1-value.
+        ELSE.
+          v_tplnr  = ''.
+        ENDIF.
+
+        IF s_param1 IS NOT INITIAL.
+          lo_cockpit->update_checklist(
+            EXPORTING
+              i_qmnum = v_qmnum
+              i_tplnr = v_tplnr
+              i_checklist = v_checklist
+            IMPORTING
+              e_message = lv_message
+            ).
+
+          s_retorno-descricao = lv_message.
+
+          me->copy_data_to_ref( EXPORTING is_data = s_retorno
+                                CHANGING cr_data = er_data ).
+
+        ELSE.
+          ev_msg_erro = 'Parâmetros não informados.'.
+        ENDIF.
+
+
+* ====================================================================================================================
+      WHEN c_delete_relation.
+
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'OrdemSucessora'.
+        IF s_param1 IS NOT INITIAL.
+          v_aufnr  = s_param1-value.
+        ENDIF.
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'OpSucessOrdPredecOpPredec'.
+        IF s_param1 IS NOT INITIAL.
+          v_itens  = s_param1-value.
+        ENDIF.
+
+
+        IF v_aufnr IS NOT INITIAL AND v_itens IS NOT INITIAL.
+
+          lo_cockpit->delete_ordenacao(
+            EXPORTING
+              iv_ordem1          = v_aufnr
+              iv_ordem_operacao  = v_itens
+            IMPORTING
+              e_erro = v_erro
+            RECEIVING
+              e_message = lv_message
+            ).
+
+          IF v_erro = abap_true.
+            ev_msg_erro = lv_message.
+          ELSE.
+            s_retorno-descricao = lv_message.
+          ENDIF.
+
+          me->copy_data_to_ref( EXPORTING is_data = s_retorno
+                                CHANGING cr_data = er_data ).
+
+        ELSE.
+          ev_msg_erro = 'Parâmetros não informados.'.
+        ENDIF.
+
+
+* ====================================================================================================================
+      WHEN c_delete_prts.
+
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'Ordem'.
+        IF s_param1 IS NOT INITIAL.
+          v_aufnr  = s_param1-value.
+        ENDIF.
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'Operacoes'.
+        IF s_param1 IS NOT INITIAL.
+          v_itens = s_param1-value.
+        ENDIF.
+*        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'Item'.
+*        IF s_param1 IS NOT INITIAL.
+*          v_psnfh= s_param1-value.
+*        ENDIF.
+
+        IF v_aufnr IS NOT INITIAL AND v_itens IS NOT INITIAL.
+
+          lo_cockpit->delete_map(
+            EXPORTING
+              iv_ordem           = v_aufnr
+              iv_operacao_item   = v_itens
+            IMPORTING
+              e_erro = v_erro
+            RECEIVING
+              e_message = lv_message
+              ).
+
+          IF v_erro = abap_true.
+            ev_msg_erro = lv_message.
+          ELSE.
+            s_retorno-descricao = lv_message.
+          ENDIF.
+
+          me->copy_data_to_ref( EXPORTING is_data = s_retorno
+                                CHANGING cr_data = er_data ).
+
+        ELSE.
+          ev_msg_erro = 'Parâmetros não informados.'.
+        ENDIF.
+
+* ====================================================================================================================
+      WHEN c_delete_component.
+
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'Ordem'.
+        IF s_param1 IS NOT INITIAL.
+          v_aufnr  = s_param1-value.
+        ENDIF.
+*        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'Operacao'.
+*        IF s_param1 IS NOT INITIAL.
+*          v_vornr = s_param1-value.
+*        ENDIF.
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'Componentes'.
+        IF s_param1 IS NOT INITIAL.
+          v_itens = s_param1-value.
+        ENDIF.
+*        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'Item'.
+*        IF s_param1 IS NOT INITIAL.
+*          v_rspos = s_param1-value.
+*        ENDIF.
+
+        IF v_aufnr IS NOT INITIAL AND v_itens IS NOT INITIAL.
+          lo_cockpit->delete_component(
+            EXPORTING
+              iv_ordem      = v_aufnr
+              iv_componente = v_itens
+            IMPORTING
+              e_erro = v_erro
+            RECEIVING
+              e_message = lv_message
+              ).
+
+          IF v_erro = abap_true.
+            ev_msg_erro = lv_message.
+          ELSE.
+            s_retorno-descricao = lv_message.
+          ENDIF.
+
+          me->copy_data_to_ref( EXPORTING is_data = s_retorno
+                                CHANGING cr_data = er_data ).
+
+        ELSE.
+          ev_msg_erro = 'Parâmetros não informados.'.
+        ENDIF.
+
+* ====================================================================================================================
+      WHEN c_delete_operation.
+
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'Ordem'.
+        IF s_param1 IS NOT INITIAL.
+          v_aufnr  = s_param1-value.
+        ENDIF.
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'Operacoes'.
+        IF s_param1 IS NOT INITIAL.
+          v_itens = s_param1-value.
+        ENDIF.
+
+        IF v_aufnr IS NOT INITIAL AND v_itens IS NOT INITIAL.
+          lo_cockpit->delete_operation(
+            EXPORTING
+              iv_ordem = v_aufnr
+              iv_operacao = v_itens
+            IMPORTING
+              e_erro = v_erro
+            RECEIVING
+              e_message = lv_message
+              ).
+
+          IF v_erro = abap_true.
+            ev_msg_erro = lv_message.
+          ELSE.
+            s_retorno-descricao = lv_message.
+          ENDIF.
+
+          me->copy_data_to_ref( EXPORTING is_data = s_retorno
+                                CHANGING cr_data = er_data ).
+
+        ELSE.
+          ev_msg_erro = 'Parâmetros não informados.'.
+        ENDIF.
+
+* ====================================================================================================================
+      WHEN c_secundary_order_create.
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'CodOrdem'.
+        IF s_param1 IS NOT INITIAL.
+          v_aufnr  = s_param1-value.
+
+          v_aufnr = lo_cockpit->sub_order_create(
+                                EXPORTING
+                                    iv_aufnr = v_aufnr
+                                IMPORTING
+                                  ev_msg_erro = ev_msg_erro
+                                ) .
+
+          er_entity = lo_cockpit->get_order_single( EXPORTING aufnr = v_aufnr
+            ).
+
+          me->copy_data_to_ref( EXPORTING is_data = er_entity
+                                  CHANGING cr_data = er_data ).
+        ELSE.
+          ev_msg_erro = 'Parâmetros não informados.'.
+        ENDIF.
+*==========================================================================================================
+* Início - Gabriel Aquino - C0621885 - 16/08/2022 - Criando serviços Odata.
+* (Funções: Não Executar e Encerrar Tecnicamete).
+        "Não Executar.
+      WHEN c_nao_executar_ordem.
+
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'CodOrdem'.
+
+        IF s_param1 IS NOT INITIAL.
+          v_aufnr  = s_param1-value.
+        ENDIF.
+
+        READ TABLE it_parameter INTO s_param2 WITH KEY name = 'Justify'.
+        IF s_param2 IS NOT INITIAL.
+          v_justify = s_param2-value.
+        ENDIF.
+
+        IF v_aufnr IS NOT INITIAL AND v_justify IS NOT INITIAL.
+
+          lo_cockpit->nao_exec_ordem(
+
+            EXPORTING
+              iv_aufnr = v_aufnr
+              iv_justify = v_justify
+
+            IMPORTING
+              ev_msg_erro = ev_msg_erro
+              ) .
+
+          er_entity = lo_cockpit->get_order_single( EXPORTING aufnr = v_aufnr
+                      ).
+
+          me->copy_data_to_ref( EXPORTING is_data = er_entity
+                                  CHANGING cr_data = er_data ).
+        ELSE.
+          ev_msg_erro = 'Parâmetros não informados.'.
+        ENDIF.
+
+        "Encerrar tecnicamente.
+      WHEN c_encerrar_ordem_tecnicamente.
+
+        READ TABLE it_parameter INTO s_param1 WITH KEY name = 'CodOrdem'.
+        IF s_param1 IS NOT INITIAL.
+          v_aufnr  = s_param1-value.
+
+          lo_cockpit->encerrar_ordem_tec(
+
+            EXPORTING
+              iv_aufnr = v_aufnr
+
+            IMPORTING
+              ev_msg_erro = ev_msg_erro
+              ) .
+
+          er_entity = lo_cockpit->get_order_single( EXPORTING aufnr = v_aufnr
+                      ).
+
+          me->copy_data_to_ref( EXPORTING is_data = er_entity
+                                  CHANGING cr_data = er_data ).
+        ELSE.
+          ev_msg_erro = 'Parâmetros não informados.'.
+        ENDIF.
+* Fim - Gabriel Aquino - C0621885 - 16/08/2022 - Criando serviços Odata.
+
+    ENDCASE.
+  ENDMETHOD.
+ENDCLASS.

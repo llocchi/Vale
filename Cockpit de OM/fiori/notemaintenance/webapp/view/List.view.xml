@@ -1,0 +1,544 @@
+<mvc:View controllerName="NoteMaintenance.OM-Cockpit-NoteMaintenance.controller.NoteList" xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+	xmlns="sap.m" xmlns:f="sap.f" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:uxap="sap.uxap" xmlns:tnt="sap.tnt"
+	xmlns:fb="sap.ui.comp.filterbar" xmlns:vm="sap.ui.comp.variants" xmlns:form="sap.ui.layout.form">
+	<f:DynamicPage id="dynamicPageListNoteMaintenance">
+		<!-- DynamicPage Title -->
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:heading>
+					<Title text="{i18n>txtListaNotasManutencao}"/>
+				</f:heading>
+			</f:DynamicPageTitle>
+		</f:title>
+		<!-- DynamicPage Header -->
+		<f:header>
+			<f:DynamicPageHeader pinnable="true">
+				<f:content>
+					<vm:VariantManagement variantItems="{/Variants}" visible="false" standardItemText="{i18n>standardItemTxtPadrao}" select="onSelectVariant" showSetAsDefault="false"
+						save="onSaveAsVariant" enabled="true" manage="onManageVariant" showExecuteOnSelection="false" showShare="false" id="variantManagement">
+						<vm:variantItems>
+							<vm:VariantItem text="{VariantName}" key="{VariantKey}"/>
+						</vm:variantItems>
+					</vm:VariantManagement>
+					<fb:FilterBar id="filterBar" visible="false" search="onSearch" useToolbar="false" showGoOnFB="true" showFilterConfiguration="false"
+						clear="onPressClearFilterBar" showClearOnFB="true">
+						<fb:filterGroupItems>
+							<fb:FilterGroupItem name="CentroGrpPlanejamento" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFiltroCentroPlanejamento}">
+								<fb:control>
+									<MultiInput id="CenterPlanningGroup" valueHelpOnly="true" showValueHelp="true" required="true"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroCentroSet')" tokens="{filterNote>/CenterPlanningGroup}">
+										<tokens>
+											<Token editable="false" text="{filterNote>text}" key="{filterNote>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							
+							<fb:FilterGroupItem name="CentroCentroTrabalho" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFiltroCentroCentroTrabalho}">
+								<fb:control>
+									<MultiInput type="Text" id="CenterWorkCenter" valueHelpOnly="true" showValueHelp="true"
+										enabled="{path:'filterNote>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest="onFilterHelpPress($event, 'FiltroCentroSet')" tokens="{filterNote>/CenterWorkCenter}">
+										<tokens>
+											<Token editable="false" text="{filterNote>text}" key="{filterNote>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem name="CentroTrabalho" groupName="g1" visibleInFilterBar="true" label="{i18n>lblCentroTrabalho}">
+								<fb:control>
+									<MultiInput type="Text" id="WorkCenter" enabled="{path:'filterNote>/CenterWorkCenter', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpOnly="true" showValueHelp="true" valueHelpRequest="onFilterWorkCenterHelpPress($event, 'FiltroCentroTrabalhoSet')"
+										tokens="{filterNote>/WorkCenter}">
+										<tokens>
+											<Token editable="false" text="{filterNote>text}" key="{filterNote>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!-- Inicio - Raphael Barros (C0615451) - 16/10/2020 - Inclusão dos campos de Diretoria -->
+							<!--<fb:FilterGroupItem groupName="g1" name="DirExec" visibleInFilterBar="true" label="{i18n>lblFiltroDiretoriaExecutiva}">
+								<fb:control>
+									<MultiInput id="DirExec" valueHelpOnly="true"
+										enabled="{path:'filterNote>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" showValueHelp="true"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroDirExecSet')" tokens="{filterNote>/DirExec}">
+										<tokens>
+											<Token editable="false" text="{filterNote>text}" key="{filterNote>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem groupName="g1" name="Dir" visibleInFilterBar="true" label="{i18n>lblFiltroDiretoria}">
+								<fb:control>
+									<MultiInput id="Dir" valueHelpOnly="true" enabled="{path:'filterNote>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										showValueHelp="true" valueHelpRequest=".onFilterHelpPress($event, 'FiltroDirSet')" tokens="{filterNote>/Dir}">
+										<tokens>
+											<Token editable="false" text="{filterNote>text}" key="{filterNote>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem groupName="g1" name="GerExec" visibleInFilterBar="true" label="{i18n>lblFiltroGerenciaExecutiva}">
+								<fb:control>
+									<MultiInput id="GerExec" valueHelpOnly="true"
+										enabled="{path:'filterNote>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" showValueHelp="true"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroGerExecSet')" tokens="{filterNote>/GerExec}">
+										<tokens>
+											<Token editable="false" text="{filterNote>text}" key="{filterNote>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem groupName="g1" name="GerArea" visibleInFilterBar="true" label="{i18n>lblFiltroGerenciaArea}">
+								<fb:control>
+									<MultiInput id="GerArea" valueHelpOnly="true"
+										enabled="{path:'filterNote>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" showValueHelp="true"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroGerAreaSet')" tokens="{filterNote>/GerArea}">
+										<tokens>
+											<Token editable="false" text="{filterNote>text}" key="{filterNote>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem groupName="g1" name="Superv" visibleInFilterBar="true" label="{i18n>lblFiltroSupervisao}">
+								<fb:control>
+									<MultiInput id="Superv" valueHelpOnly="true"
+										enabled="{path:'filterNote>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" showValueHelp="true"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroSupervSet')" tokens="{filterNote>/Superv}">
+										<tokens>
+											<Token editable="false" text="{filterNote>text}" key="{filterNote>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>-->
+							<!-- Fim - Raphael Barros (C0615451) - 16/10/2020 - Inclusão dos campos de Diretoria -->
+							<fb:FilterGroupItem name="GrupoPlanejamento" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFiltroGrpPlanejamento}">
+								<fb:control>
+									<MultiInput type="Text" id="PlanningGroup" enabled="{path:'filterNote>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpOnly="true" showValueHelp="true" valueHelpRequest=".onFilterPlanningGroupHelpPress($event, 'FiltroGrpPlanejamentoSet')"
+										tokens="{filterNote>/PlanningGroup}">
+										<tokens>
+											<Token editable="false" text="{filterNote>text}" key="{filterNote>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem name="Revisao" groupName="g1" visibleInFilterBar="true" label="{i18n>lblRevisao}">
+								<fb:control>
+									<MultiInput type="Text" id="Review" valueHelpOnly="true" showValueHelp="true"
+										enabled="{path:'filterNote>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroRevisaoSet')" tokens="{filterNote>/Review}">
+										<tokens>
+											<Token editable="false" text="{filterNote>text}" key="{filterNote>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem name="LocationCenter" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFiltroCentroLocalizacao}">
+								<fb:control>
+									<MultiInput id="LocationCenter" valueHelpOnly="true" showValueHelp="true"
+										enabled="{path:'filterNote>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroCentroLocalizacaoSet')" tokens="{ path: 'filterNote>/LocationCenter'}">
+										<tokens>
+											<Token editable="false" text="{filterNote>text}" key="{filterNote>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem name="LocalInstalacao" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFiltroLocalInstalacao}">
+								<fb:control>
+									<MultiInput type="Text" id="LocationInstallation" valueHelpOnly="true" showValueHelp="true"
+										enabled="{path:'filterNote>/LocationCenter', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest="onFilterLocationInstallationHelpPress($event, 'FiltroLocalInstalacaoSet')" tokens="{filterNote>/LocationInstallation}">
+										<tokens>
+											<Token editable="false" text="{filterNote>text}" key="{filterNote>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem name="UserStatus" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFiltroStatusUsuario}">
+								<fb:control>
+									<MultiInput id="UserStatus" valueHelpOnly="true" showValueHelp="true"
+										enabled="{path:'filterNote>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest=".onFilterUserStatusHelpPress($event, 'FiltroStatusUsuarioNotSet')" tokens="{filterNote>/UserStatus}">
+										<tokens>
+											<Token editable="false" text="{filterNote>text}" key="{filterNote>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem name="SystemStatus" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFiltroStatusSistema}">
+								<fb:control>
+									<!-- Início - Gabriel Aquino (C0621885) - 24/10/2020 - Tornar o campo Status Sistema, obrigatório. -->
+									<MultiInput id="SystemStatus" valueHelpOnly="true" showValueHelp="true" required="true"
+										enabled="{path:'filterNote>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroStatusSistemaNotSet')" tokens="{filterNote>/SystemStatus}">
+										<tokens>
+											<Token editable="false" text="{filterNote>text}" key="{filterNote>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!-- Início - Gabriel Aquino - C0621885 - 11/01/2022 - Backlog 413939 - Inclusão do campo Equipamento.-->
+							<fb:FilterGroupItem name="Equipment" groupName="g1" visibleInFilterBar="true" label="{i18n>labelEquipamento}">
+								<fb:control>
+									<MultiInput id="Equipment" valueHelpOnly="true" showValueHelp="true"
+										enabled="{path:'filterNote>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroEquipamentoSet')" tokens="{filterNote>/Equipment}">
+										<tokens>
+											<Token editable="false" text="{filterNote>text}" key="{filterNote>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!-- Fim - Gabriel Aquino - C0621885 - 11/01/2022 - Backlog 413939 - Inclusão do campo Equipamento.-->
+							<fb:FilterGroupItem name="NoteNumber" groupName="g1" visibleInFilterBar="true" label="{i18n>lblNumNota}">
+								<fb:control>
+									<MultiInput id="NoteNumber" valueHelpOnly="true" showValueHelp="true"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroNotaManutencaoSet')"
+										enabled="{path:'filterNote>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" tokens="{ path: 'filterNote>/NoteNumber'}">
+										<tokens>
+											<Token editable="false" text="{filterNote>text}" key="{filterNote>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!--Início - Marcell Abreu (C0615452) - 31/07/2020 - Alteração formato do campo (Task 90582)-->
+							<!--	<fb:FilterGroupItem name="NoteType" groupName="g1" visibleInFilterBar="true" label="Tipo">
+								<fb:control>
+									<MultiInput type="Text" id="NoteType" valueHelpOnly="true" showValueHelp="true"
+										enabled="{path:'filterNote>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										valueHelpRequest=".onFilterHelpPress($event, 'FiltroTipoNotaSet')" tokens="{filterNote>/NoteType}">
+										<tokens>
+											<Token editable="false" text="{filterNote>text}" key="{filterNote>key}"/>
+										</tokens>
+									</MultiInput>
+								</fb:control>
+							</fb:FilterGroupItem>-->
+							<fb:FilterGroupItem name="NoteType" groupName="g1" visibleInFilterBar="true" label="{i18n>lblTipo}">
+								<fb:control>
+									<MultiComboBox showSecondaryValues="true" id="NoteType" width="500px" items="{FiltroTipoNotaModel>/TipoNota}"
+										enabled="{path:'filterNote>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" selectedKeys="{filterNote>/NoteType}">
+										<core:ListItem key="{FiltroTipoNotaModel>TipoNota}" text="{FiltroTipoNotaModel>TipoNota} - {FiltroTipoNotaModel>Descricao}"/>
+									</MultiComboBox>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!--Fim - Marcell Abreu (C0615452) - 31/07/2020 - Alteração formato do campo (Task 90582)-->
+							<!--Início - Marcell Abreu (C0615452) - 23/07/2020 - Inclusão do campo Ativo Crítico (Task 90471)-->
+							<fb:FilterGroupItem name="AtivoCritico" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFilterAtivoCritico}">
+								<fb:control>
+									<ComboBox enabled="{path:'filterNote>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										selectedKey="{filterNote>/AtivoCritico}">
+										<core:Item key="" text="{i18n>txtTodos}"/>
+										<core:Item key="S" text="{i18n>txtSim}"/>
+										<core:Item key="N" text="{i18n>txtNao}"/>
+									</ComboBox>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!-- Fim - Marcell Abreu (C0615452) - 23/07/2020 - Inclusão do campo Ativo Crítico (Task 90471)-->
+							<!--Início - C0621885 - Gabriel Silva - 03/07/2025 - Inclusão do campo de Sem OM Assoc.-->
+							<fb:FilterGroupItem name="SemOMAssoc" groupName="g1" visibleInFilterBar="true" label="{i18n>lblSemOMAssoc}">
+								<fb:control>
+									<ComboBox enabled="{path:'filterNote>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+										selectedKey="{filterNote>/OrdemNumero}">
+										<core:Item key="" text="{i18n>txtTodos}"/>
+										<core:Item key="S" text="{i18n>txtSim}"/>
+										<core:Item key="N" text="{i18n>txtNao}"/>
+									</ComboBox>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<!--Fim - C0621885 - Gabriel Silva - 03/07/2025 - Inclusão do campo de Sem OM Assoc.-->
+						</fb:filterGroupItems>
+					</fb:FilterBar>
+					<form:Form id="formFiltros" visible="false" editable="false">
+						<form:title>
+							<core:Title text="{i18n>formTitleFiltros} ({filterNote>/cardTitle})"/>
+						</form:title>
+						<form:layout>
+							<form:ColumnLayout columnsM="2" columnsL="3" columnsXL="4"/>
+						</form:layout>
+						<form:formContainers>
+							<form:FormContainer formElements="{path: 'filterNote>/formFiltersDashboard/', templateShareable: true}">
+								<form:formElements >
+									<form:FormElement label="{filterNote>label}">
+										<form:fields>
+											<Text text="{filterNote>key}"/>
+										</form:fields>
+									</form:FormElement>
+								</form:formElements>
+							</form:FormContainer>
+						</form:formContainers>
+					</form:Form>
+					<FlexBox id="flexBoxButtonSearch" visible="false" direction="RowReverse" alignItems="Start">
+						<items>
+							<Button text="{i18n>txtNovaConsulta}" icon="sap-icon://search" press="onPressNovaConsulta" type="Emphasized"/>
+						</items>
+					</FlexBox>
+				</f:content>
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<!-- Raphael Barros - C0615451 - Inicio em 31.07.2020 - Ajuste de layout da lista -->
+			<!--<Table id="noteMaintenanceTable" width="100%" growing="true" growingThreshold="12">-->
+			<List id="noteMaintenanceTable" updateStarted=".onUpdateListStarted" updateFinished=".onUpdateListFinished"   width="100%" growing="true" growingThreshold="12">
+				<!-- Raphael Barros - C0615451 - Fim em 31.07.2020 - Ajuste de layout da lista -->
+				<headerToolbar>
+					<OverflowToolbar>
+						<Title id="titleNotaManutencaoTable" text="{i18n>txtNotasManutencao} {filterNote>/countListNote}" busyIndicatorSize="Auto" level="H2"/>
+						<ToolbarSpacer/>
+						<!--RICARDO MAGNO - (C0622403) - INICIO - 26/10/2021 - Export da Lista para excel.-->
+						<Button id="idSortSettingsButton" tooltip="{i18n>sortSettings}" icon="sap-icon://sort" press="handleSortButtonPressed" visible="false"/>
+						<Button id="idExportButton" tooltip="{i18n>buttonExport}" icon="sap-icon://excel-attachment" press="onLoadExport" visible="false"/>
+						<!--RICARDO MAGNO - (C0622403) - FIM - 26/10/2021 - Export da Lista para excel.-->
+						<!--<Button icon="sap-icon://action-settings" press="onPersoButtonPressed">-->
+						<!--	<layoutData>-->
+						<!--		<OverflowToolbarLayoutData priority="NeverOverflow"/>-->
+						<!--	</layoutData>-->
+						<!--</Button>-->
+					</OverflowToolbar>
+				</headerToolbar>
+				<!-- Raphael Barros - C0615451 - Inicio em 31.07.2020 - Ajuste de layout da lista -->
+				<!--<columns>
+					<Column id="columnCodigo"><Text text="Nota de manutenção" wrapping="true"/></Column>
+					<Column id="columnCentroLocalizacao" minScreenWidth="1000px"><Text text="C. Localização"/></Column>
+					<Column id="columnLocalInstalacao"><Text text="Local Instalação"/></Column>
+					<Column id="columnLocalInstalacao1" vAlign="Middle" hAlign="Right"><Text text=""/></Column>
+					<Column id="columnLocalInstalacao2" vAlign="Middle" hAlign="Right" minScreenWidth="1000px"><Text text=""/></Column>
+					<Column id="columnEquipamento" minScreenWidth="1000px"><Text text="Equipamento" wrapping="true"/></Column>
+					<Column id="columnAtivo"><Text text="Ativo Crítico" wrapping="true"/></Column>
+					<Column id="columnSLA"><Text text="SLA" wrapping="true"/></Column>
+					<Column id="columnInicio" minScreenWidth="1000px"><Text text="Início desej." wrapping="true"/></Column>
+					<Column id="columnConclusao" minScreenWidth="1000px"><Text text="Conclusão desej." wrapping="true"/></Column>
+				</columns>-->
+				<!-- Raphael Barros - C0615451 - Fim em 31.07.2020 - Ajuste de layout da lista -->
+				<dependents>
+					<!-- Raphael Barros - C0615451 - Inicio em 31.07.2020 - Ajuste de layout da lista -->
+					<CustomListItem type="Navigation" id="columnListItemNoteMaintenance" press=".onListItemPress" class="highlightNote"
+						highlight="{path: 'oModelCockpitOM_BWHANA>FaixaSLACor', formatter: '.formatter.slaHighlightFormatter'}">
+						<HBox wrap="Wrap" alignContent="SpaceAround" width="100%">
+							<VBox width="90%">
+								<HBox wrap="Wrap">
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtNumNota}" wrapping="true"/>
+											<Label design="Bold" text="{oModelCockpitOM_BWHANA>CodNota}"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxLarge">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtDescricao}" wrapping="true"/>
+											<Text maxLines="1" text="{oModelCockpitOM_BWHANA>DescNota}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtTipoNota}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>TipoNota'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtCentro}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>Centro'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtCentroTrabalho}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>CentroTrabalho'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtGrpPlanejamento}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>GrpPlanejamento'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtRevisao}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>Revisao'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<!--</HBox>-->
+									<!--<HBox wrap="Wrap">-->
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtCentroLocal}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>CentroLocalizacao'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxLarge">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtLocalInstalacao}" wrapping="true"/>
+											<Text maxLines="2" text="{oModelCockpitOM_BWHANA>CodLocalInstalacao}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtEquipamento}"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>CodEquipamento'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxLarge">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtEquipamentoDesc}" wrapping="true"/>
+											<Text maxLines="2" text="{path: 'oModelCockpitOM_BWHANA>DescEquipamento'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtPrioridade}"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>Prioridade'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtDataCriacao}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataNota', formatter: '.formatter.inputDateFormatter'}"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtInicioDesejado}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataInicioDesejado', formatter: '.formatter.inputDateFormatter'}"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtConclusaoDesejada}"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>DataConclusaoDesejado', formatter: '.formatter.inputDateFormatter'}"/>
+										</items>
+									</VBox>
+									<!--</HBox>-->
+									<!--<HBox wrap="Wrap">-->
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtStatusSistema}" wrapping="true"/>
+											<Text maxLines="1" text="{oModelCockpitOM_BWHANA>TxtStatusSistema}"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxLarge">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtStatusUsuario}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>TxtStatusUsuario'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtNumOrdem}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>OrdemNumero'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtNotificador}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>Notificador'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtCentroCusto}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>CentroCusto'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtOrdemApropriacao}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>OrdemApropriacao'}" wrapping="true"/>
+										</items>
+									</VBox>
+									<VBox class="listBoxSmall">
+										<items>
+											<Label design="Bold" class="Size1" text="{i18n>txtElemtnoPEP}" wrapping="true"/>
+											<Text maxLines="1" text="{path: 'oModelCockpitOM_BWHANA>ElementoPep'}" wrapping="true"/>
+										</items>
+									</VBox>
+								</HBox>
+							</VBox>
+							<VBox class="vBoxLast">
+								<items>
+									<Label design="Bold" class="Size1" text="SLA"/>
+									<ObjectStatus text="{path: 'oModelCockpitOM_BWHANA>DiaRestante'}"
+										state="{path: 'oModelCockpitOM_BWHANA>DiaRestante', formatter: '.formatter.formatterVencido'}"/>
+									<Label design="Bold" class="Size1" text="{i18n>txtDiasVenc}"/>
+									<ObjectStatus text="{path: 'oModelCockpitOM_BWHANA>DiasParaVencimento'}"
+										state="{path: 'oModelCockpitOM_BWHANA>DiasParaVencimento', formatter: '.formatter.formatterVencido'}"/>
+									<Label design="Bold" class="Size1" text="{i18n>txtAtivoCritico}" wrapping="true"/>
+									<tnt:InfoLabel id="il2" class="infoLabelCrit" text="{path: 'oModelCockpitOM_BWHANA>AtivoCritico'}" renderMode="Narrow"
+										visible="{ path: 'oModelCockpitOM_BWHANA>AtivoCritico' , formatter: '.formatter.criticalFormatterVisible'}"
+										colorScheme="{ path: 'oModelCockpitOM_BWHANA>AtivoCritico' , formatter: '.formatter.criticalFormatter'}" displayOnly="true"/>
+								</items>
+							</VBox>
+						</HBox>
+					</CustomListItem>
+					<!--<ColumnListItem type="Navigation" id="columnListItemNoteMaintenance" press=".onListItemPress" vAlign="Top" class="highlightNote"
+						highlight="{path: 'oModelCockpitOM_BWHANA>DiaRestante', formatter: '.formatter.slaHighlightFormatter'}">
+						<cells>
+							<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+								<items>
+									<Label design="Bold" text="{oModelCockpitOM_BWHANA>CodNota}"/>
+									<Label class="Size1" text="Descrição:"/>
+									<Label text="{oModelCockpitOM_BWHANA>DescNota}"/>
+								</items>
+							</FlexBox>
+							<Text text="{oModelCockpitOM_BWHANA>CentroLocalizacao}"/>
+							<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+								<items>
+									<Label text="{oModelCockpitOM_BWHANA>CodLocalInstalacao}"/>
+								</items>
+							</FlexBox>
+							<FlexBox direction="Column" alignItems="Center" class="sapUiContentPadding">
+								<items>
+									<Label text=""/>
+									<Label class="Size1" text="Grupo Planej.:"/>
+									<Text text="{oModelCockpitOM_BWHANA>GrpPlanejamento}"/>
+								</items>
+							</FlexBox>
+							<FlexBox direction="Column" alignItems="Center" class="sapUiContentPadding">
+								<items>
+									<Label text=""/>
+									<Label class="Size1" text="Centro:"/>
+									<Text text="{oModelCockpitOM_BWHANA>Centro}"/>
+								</items>
+							</FlexBox>
+							<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+								<items>
+									<Text text=""/>
+									<Label class="Size1" text="Centro Trab.:"/>
+									<Text text="{oModelCockpitOM_BWHANA>CentroTrabalho}"/>
+								</items>
+							</FlexBox>
+							<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+								<items>
+									<Text text=""/>
+									<Label class="Size1" text="Revisão:"/>
+									<Text text="{oModelCockpitOM_BWHANA>Revisao}"/>
+								</items>
+							</FlexBox>
+							<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+								<items>
+									<Text text="{oModelCockpitOM_BWHANA>DiaRestante}"/>
+									<Label class="Size1" text="Status Sistema:"/>
+									<Text text="{oModelCockpitOM_BWHANA>TxtStatusSistema}"/>
+								</items>
+							</FlexBox>
+							<Text text="{path: 'oModelCockpitOM_BWHANA>DataInicioDesejado', formatter: '.formatter.inputDateFormatter' }"/>
+							<FlexBox direction="Column" alignItems="Baseline" class="sapUiContentPadding">
+								<items>
+									<Text text="{path: 'oModelCockpitOM_BWHANA>DataConclusaoDesejado', formatter: '.formatter.inputDateFormatter' }"/>
+									<Label class="Size1" text="Status Usuário:"/>
+									<Text text="{oModelCockpitOM_BWHANA>TxtStatusUsuario}"/>
+								</items>
+							</FlexBox>
+						</cells>
+					</ColumnListItem>-->
+					<!-- Raphael Barros - C0615451 - Fim em 31.07.2020 - Ajuste de layout da lista -->
+				</dependents>
+				<!-- Raphael Barros - C0615451 - Inicio em 31.07.2020 - Ajuste de layout da lista -->
+				<!--</Table>-->
+			</List>
+			<!-- Raphael Barros - C0615451 - Fim em 31.07.2020 - Ajuste de layout da lista -->
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

@@ -1,0 +1,312 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:f="sap.ui.layout.form" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core">
+	<Dialog id="componentDialog" title="{i18n>titleEditComponent}" contentHeight="80%" contentWidth="40%">
+		<!--<VBox class="sapUiSmallMargin">-->
+		<IconTabBar id="idIconTabBar" select=".onFilterSelect" class="sapUiResponsiveContentPadding">
+			<items>
+				<IconTabFilter text="{i18n>titleGeneralData}">
+					<f:Form editable="true">
+						<f:title>
+							<core:Title text="{i18n>titleComponent}"/>
+						</f:title>
+						<f:layout>
+							<f:ColumnLayout columnsM="2" columnsL="3" columnsXL="4"/>
+						</f:layout>
+						<f:formContainers>
+							<f:FormContainer>
+								<f:formElements>
+									<f:FormElement label="{i18n>textMaterial}">
+										<f:fields>
+											<Input value="{oModelValueHelp>/component/Material}" editable="false"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textDescricao}">
+										<f:fields>
+											<Input value="{oModelValueHelp>/component/Descricao}" editable="false"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textOperacao}">
+										<f:fields>
+											<Input value="{oModelValueHelp>/component/Operacao}" editable="false"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textCentro}">
+										<f:fields>
+											<Input value="{oModelValueHelp>/component/Centro}" editable="false"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textItemComonente}">
+										<f:fields>
+											<Input value="{oModelValueHelp>/component/Item}" editable="false"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textReserva}">
+										<f:fields>
+											<Input id="Reserva" value="{oModelValueHelp>/component/Reserva}" editable="false"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textItemReserv}">
+										<f:fields>
+											<Input id="ItemReserva" value="{oModelValueHelp>/component/ItemReserva}" editable="false"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textTipoReserv}">
+										<f:fields>
+											<Input id="TipoReserva" value="{oModelValueHelp>/component/TipoReserva}"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textDataNecess}">
+										<f:fields>
+											<DatePicker id="DtNecessidade" value="{oModelValueHelp>/component/DataNecessidade}" valueFormat="yyyy-MM-dd" displayFormat="short"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textDeposito}">
+										<f:fields>
+											<Input id="Deposito" value="{oModelValueHelp>/component/Deposito}" type="Text" showValueHelp="true"
+												valueHelpRequest="handleValueHelpCenterFilter($event, 'DepositValueHelp')" showSuggestion="true"
+												suggest="handleSuggest($event, true, 'Deposito')" suggestionItems="{oModelCockpitOM>/FiltroDepositoSet}">
+												<suggestionItems>
+													<core:Item key="{oModelCockpitOM>Deposito}" text="{oModelCockpitOM>Deposito}"/>
+												</suggestionItems>
+											</Input>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textGrpCompradores}">
+										<f:fields>
+											<Input id="GpCompradores" value="{oModelValueHelp>/component/GpCompradores}" type="Text" showSuggestion="true" showValueHelp="true"
+												valueHelpRequest="handleValueHelp($event, 'BuyerGrpValueHelp')" suggest="handleSuggest($event, false, 'GrpCompradoresDenominacao')"
+												suggestionItems="{oModelCockpitOM>/FiltroGrpCompradoresSet}">
+												<suggestionItems>
+													<core:Item key="{oModelCockpitOM>GrpCompradores}" text="{oModelCockpitOM>GrpCompradores}"/>
+												</suggestionItems>
+											</Input>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textLote}">
+										<f:fields>
+											<Input id="Lote" value="{oModelValueHelp>/component/Lote}"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textOrgCompras}">
+										<f:fields>
+											<Input id="OrgCompras" value="{oModelValueHelp>/component/OrgCompras}" type="Text" showSuggestion="true" showValueHelp="true"
+												suggest="handleSuggest($event, true, 'OrgCompras')" suggestionItems="{oModelCockpitOM>/FiltroOrgComprasSet}"
+												valueHelpRequest="handleValueHelpCenterFilter($event, 'PurchasingOrgValueHelp')">
+												<suggestionItems>
+													<core:Item key="{oModelCockpitOM>OrgCompras}" text="{oModelCockpitOM>OrgCompras}"/>
+												</suggestionItems>
+											</Input>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textItemContrato}">
+										<f:fields>
+											<Input id="ItemContrato" value="{oModelValueHelp>/component/ItemContrato}"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textCategItem}">
+										<f:fields>
+											<Input id="CategItem" value="{oModelValueHelp>/component/CategItem}" editable="false"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textPrazoEntrega}">
+										<f:fields>
+											<Input id="PrazoEntrega" value="{oModelValueHelp>/component/PrazoEntrega}" editable="false"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textRecebedor}">
+										<f:fields>
+											<Input id="Recebedor" value="{oModelValueHelp>/component/Recebedor}"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textPtoDescarga}">
+										<f:fields>
+											<Input id="PontoDescarga" value="{oModelValueHelp>/component/PontoDescarga}" type="Text" showSuggestion="false" showValueHelp="true"
+												suggest="handleSuggest($event, true, 'PontoDescarga')" suggestionItems="{oModelCockpitOM>/FiltroPontoDescargaSet}"
+												valueHelpRequest="handleValueHelpCenterFilter($event, 'UnloadingPointValueHelp')">
+												<suggestionItems>
+													<core:Item key="{oModelCockpitOM>PontoDescarga}" text="{oModelCockpitOM>PontoDescarga}"/>
+												</suggestionItems>
+											</Input>
+										</f:fields>
+									</f:FormElement>
+								</f:formElements>
+							</f:FormContainer>
+						</f:formContainers>
+					</f:Form>
+					<f:Form editable="true">
+						<f:title>
+							<core:Title text="{i18n>titleQuantity}"/>
+						</f:title>
+						<f:layout>
+							<f:ColumnLayout columnsM="2" columnsL="3" columnsXL="4"/>
+						</f:layout>
+						<f:formContainers>
+							<f:FormContainer>
+								<f:FormElement label="{i18n>textQuantidade}">
+									<f:fields>
+										<Input id="QtdNecessaria" value="{oModelValueHelp>/component/QtdNecessaria}"/>
+									</f:fields>
+								</f:FormElement>
+								<f:FormElement label="{i18n>textUnidade}">
+									<f:fields>
+										<Input id="Unidade" value="{oModelValueHelp>/component/Unidade}" editable="false"/>
+									</f:fields>
+								</f:FormElement>
+							</f:FormContainer>
+						</f:formContainers>
+					</f:Form>
+					<f:Form editable="true">
+						<f:title>
+							<core:Title text="{i18n>titleGeneralCodes}"/>
+						</f:title>
+						<f:layout>
+							<f:ColumnLayout columnsM="2" columnsL="3" columnsXL="4" backgroundDesign="Transparent"/>
+						</f:layout>
+						<f:formContainers>
+							<f:FormContainer>
+								<f:FormElement label="{i18n>textRelevCusto}">
+									<f:fields>
+										<Select id="RelevCusto" forceSelection="false" items="{oModelCockpitOM>/FiltroRelevanciaCustoSet}" change="onChangeRelevCusto"
+											selectedKey="{oModelValueHelp>/component/RelevCusto}">
+											<core:Item text="{oModelCockpitOM>Descricao}" key="{oModelCockpitOM>RelevanciaCusto}"/>
+										</Select>
+									</f:fields>
+								</f:FormElement>
+								<f:FormElement label="{i18n>textRelevReserva}">
+									<f:fields>
+										<Input id="RelevanciaReserva" value="{oModelValueHelp>/component/DescRelevanciaReserva}" editable="false"/>
+									</f:fields>
+								</f:FormElement>
+							</f:FormContainer>
+						</f:formContainers>
+					</f:Form>
+					<f:Form editable="true">
+						<f:title>
+							<core:Title text="{i18n>titleStockAllocation}"/>
+						</f:title>
+						<f:layout>
+							<f:ColumnLayout columnsM="2" columnsL="3" columnsXL="4"/>
+						</f:layout>
+						<f:formContainers>
+							<f:FormContainer>
+								<f:FormElement label="{i18n>textFornecedor}">
+									<f:fields>
+										<Input id="Fornecedor" value="{oModelValueHelp>/component/Fornecedor}" editable="false"/>
+									</f:fields>
+								</f:FormElement>
+							</f:FormContainer>
+						</f:formContainers>
+					</f:Form>
+				</IconTabFilter>
+				<IconTabFilter text="{i18n>titlePurchaseData}" visible="{/purchaseDataVisible}">
+					<f:Form editable="true">
+						<f:layout>
+							<f:ColumnLayout columnsM="2" columnsL="3" columnsXL="4"/>
+						</f:layout>
+						<f:formContainers>
+							<f:FormContainer>
+								<f:formElements>
+									<f:FormElement label="{i18n>textQuantidade}">
+										<f:fields>
+											<Input value="{oModelValueHelp>/component/QtdNecessaria}"/>
+											<Input value="{oModelValueHelp>/component/Unidade}" editable="false">
+												<layoutData>
+													<f:ColumnElementData cellsSmall="3" cellsLarge="1" />
+												</layoutData>
+											</Input>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textValorTotal}">
+										<f:fields>
+											<Input value="{oModelValueHelp>/component/Valor}" editable="false"/>
+											<Input value="{oModelValueHelp>/component/Moeda}" editable="false">
+												<layoutData>
+													<f:ColumnElementData cellsSmall="3" cellsLarge="1" />
+												</layoutData>
+											</Input>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textContrato}">
+										<f:fields>
+											<Input value="{oModelValueHelp>/component/Contrato}" editable="false"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textGrpMerc}">
+										<f:fields>
+											<Input value="{oModelValueHelp>/component/GpMercadoria}" editable="false"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textRecebedor}">
+										<f:fields>
+											<Input value="{oModelValueHelp>/component/Recebedor}"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textRequisitante}">
+										<f:fields>
+											<Input value="{oModelValueHelp>/component/Requisitante}"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textPartNumber}">
+										<f:fields>
+											<Input value="{oModelValueHelp>/component/NumParceiro}" editable="false"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textContaRazao}">
+										<f:fields>
+											<Input value="{oModelValueHelp>/component/ContaRazao}"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textFornecedor}">
+										<f:fields>
+											<Input value="{oModelValueHelp>/component/Fornecedor}" editable="false"/>
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement label="{i18n>textPtoDescarga}">
+										<f:fields>
+											<Input value="{oModelValueHelp>/component/PontoDescarga}" type="Text" showSuggestion="false" showValueHelp="true"
+												suggest="handleSuggest($event, true, 'PontoDescarga')" suggestionItems="{oModelCockpitOM>/FiltroPontoDescargaSet}"
+												valueHelpRequest="handleValueHelpCenterFilter($event, 'UnloadingPointValueHelp')">
+												<suggestionItems>
+													<core:Item key="{oModelCockpitOM>PontoDescarga}" text="{oModelCockpitOM>PontoDescarga}"/>
+												</suggestionItems>
+											</Input>
+										</f:fields>
+									</f:FormElement>
+								</f:formElements>
+							</f:FormContainer>
+						</f:formContainers>
+					</f:Form>
+					<f:Form editable="true">
+						<f:title>
+							<core:Title text="{i18n>titleRealData}"/>
+						</f:title>
+						<f:layout>
+							<f:ColumnLayout columnsM="2" columnsL="3" columnsXL="4"/>
+						</f:layout>
+						<f:formContainers>
+							<f:FormContainer>
+								<f:formElements>
+									<f:FormElement label="{i18n>textPurchaseRequest}">
+										<f:fields>
+											<Input value="{oModelValueHelp>/component/ReqCompra}" editable="false"/>
+											<Input value="{oModelValueHelp>/component/ItemReqCompra}" editable="false">
+												<layoutData>
+													<f:ColumnElementData cellsSmall="4" cellsLarge="1" />
+												</layoutData>
+											</Input>
+										</f:fields>
+									</f:FormElement>
+								</f:formElements>
+							</f:FormContainer>
+						</f:formContainers>
+					</f:Form>
+				</IconTabFilter>
+			</items>
+			<content></content>
+		</IconTabBar>
+		<!--</VBox>-->
+		<buttons>
+			<Button text="Alterar" press=".editComponent"/>
+			<Button text="Cancelar" press=".closeDialog"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

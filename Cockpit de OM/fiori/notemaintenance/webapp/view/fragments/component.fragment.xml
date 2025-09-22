@@ -1,0 +1,43 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:f="sap.ui.layout.form" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core">
+	<Dialog id="componentDialog" title="{i18n>titleInserirCompon}" busy="{/componentBusy}">
+		<VBox class="sapUiSmallMargin" alignItems="Center" alignContent="Center">
+			<f:Form id="Formcomponent" editable="true">
+				<f:layout>
+					<f:ColumnLayout columnsM="2" columnsL="3" columnsXL="4"/>
+				</f:layout>
+				<f:formContainers>
+					<f:FormContainer>
+						<f:formElements>
+							<f:FormElement label="{i18n>labelOperacao}">
+								<f:fields>
+									<Select
+										showSecondaryValues= "true"
+										valueState="{/operacaoInputOperacaoState}"
+										selectedKey="{jModelOrderMaintenanceCreated>/selectedOperacaoKey}"
+										items="{path: 'jModelOrderMaintenanceCreated>/OrdemManutencaoToOrdemOperacao', filters : [{ path : 'status', operator : 'NE', value1 : 'delete' }]}">
+										<core:ListItem key="{jModelOrderMaintenanceCreated>Operacao}" text="{jModelOrderMaintenanceCreated>Operacao}" additionalText="{jModelOrderMaintenanceCreated>Descricao}"/>
+									</Select>
+								</f:fields>
+							</f:FormElement>
+							<!--<f:FormElement label="Centro de Trabalho">-->
+							<!--	<f:fields>-->
+							<!--		<Input id="CentroTrabalho" value="{oModelValueHelp>/component/CentroTrabalho}" suggestionItemSelected=".onChangeOperationComponent"  change=".onChangeOperationComponent" type="Text" showSuggestion="true" showValueHelp="true"-->
+							<!--			valueHelpRequest="handleValueHelp($event, 'WorkCenterValueHelp')" suggestionItems="{oModelCockpitOM_BWHANA>/FiltroCentroTrabalhoSet}">-->
+							<!--			<suggestionItems>-->
+							<!--				<core:ListItem key="{oModelCockpitOM_BWHANA>CentroTrb}" text="{oModelCockpitOM_BWHANA>CentroTrb}"-->
+							<!--					additionalText="{oModelCockpitOM_BWHANA>DescCentroTrb} - {oModelCockpitOM_BWHANA>Centro}"/>-->
+							<!--			</suggestionItems>-->
+							<!--		</Input>-->
+							<!--	</f:fields>-->
+							<!--</f:FormElement>-->
+						</f:formElements>
+					</f:FormContainer>
+				</f:formContainers>
+			</f:Form>
+		</VBox>
+		<buttons>
+			<Button text="{i18n>textInserir}" press="insertComponent"/>
+			<Button text="{i18n>textCancelar}" press=".closeDialog"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

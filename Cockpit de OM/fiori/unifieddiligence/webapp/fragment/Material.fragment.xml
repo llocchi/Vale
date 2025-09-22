@@ -1,0 +1,18 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog
+		title="Material"
+		class="sapUiPopupWithPadding"
+		items="{oModelCockpitOM>/FiltroMaterialSet}"
+		search="handleValueHelp"
+		confirm="handleValueHelpClose"
+		cancel="handleValueHelp">
+		<StandardListItem
+			icon=""
+			iconDensityAware="false"
+			iconInset="false"
+			title="{oModelCockpitOM>CodMaterial}"
+			description="{oModelCockpitOM>DescMaterial}" />
+	</SelectDialog>
+</core:FragmentDefinition>

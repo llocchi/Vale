@@ -1,0 +1,22 @@
+{
+  "name": "OM-Cockpit-SchedulingDashboard",
+  "version": "0.0.1",
+  "description": "",
+  "private": true,
+  "devDependencies": {
+    "@sap/ui5-builder-webide-extension": "1.0.5",
+    "@ui5/cli": "^4.0.5",
+    "@ui5/middleware-code-coverage": "^2.0.0",
+    "nyc": "^17.0.0",
+    "puppeteer": "^23.1.0",
+    "ui5-test-runner": "^5.3.1",
+    "mbt": "^1.2.18"
+  },
+  "scripts": {
+    "build": "ui5 build --include-task=generateManifestBundle generateCachebusterInfo",
+    "start": "ui5 serve",
+    "buildDevOps": "mbt build -p=neo",
+    "test": "ui5-test-runner --coverage"
+  },
+  "ui5": { "dependencies": ["@sap/ui5-builder-webide-extension"] }
+}

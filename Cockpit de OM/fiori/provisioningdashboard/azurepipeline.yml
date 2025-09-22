@@ -1,0 +1,998 @@
+trigger:
+  branches:
+    include:
+      - 'release/**'
+
+schedules:
+  - cron: '0 11 1-7,15-21 * 1'
+    displayName: 'Scheduled sonar analysis'
+    branches:
+      include:
+        - main
+
+parameters:
+  - name: ChangePROD
+    type: string
+    default: Do not create Service Now change
+    values:
+      - Do not create Service Now change
+      - Incident Resolution
+      - Enhancements
+      - Change NonProd
+    displayName: 'Choose a template for the change on Service Now'
+
+  - name: StatusReset
+    type: string
+    default: NoReset
+    values:
+      - NoReset
+      - QA
+      - PreProd
+    displayName: 'Select the environment from which Status Reset is required'
+
+  - name: Withdraw
+    type: string
+    default: No
+    values:
+      - No
+      - Yes
+    displayName: 'Select Yes if you want to withdraw the changes'
+
+stages:
+  - stage: Build
+
+    jobs:
+      - job: Job_1
+        displayName: Sonar
+
+        pool:
+          name: Azure Pipelines
+          vmImage: ubuntu-latest
+          demands: java
+        variables:
+          system_accesstoken: $(System.AccessToken)
+          group: provisioningdashboard-rfc
+
+        steps:
+          - checkout: self
+
+          - task: PowerShell@2
+            displayName: 'Reset Variable group to 0'
+            condition: eq('${{ parameters.Withdraw }}', 'Yes')
+            env:
+              system_accesstoken: $(System.AccessToken)
+            inputs:
+              targetType: 'inline'
+              script: |
+                $url = "https://dev.azure.com/vale-devops/Cockpit OM/_apis/distributedtask/variablegroups/886?api-version=5.0-preview.1"
+
+                $json = '{"id":886,"type":"Vsts","name":"provisioningdashboard-rfc","variables":{"rfc":{"isSecret":false,"value":"0"},"run":{"isSecret":false,"value":"0"},"cd":{"isSecret":false,"value":"0"},"tr":{"isSecret":false,"value":"0"}}}'
+
+                Write-Host "rfcvalue before update : " "$(rfc)"
+                Write-Host "run value before update : " "$(run)"
+                Write-Host "cd before update : " "$(cd)"
+                Write-Host "tr before update : " "$(tr)"
+
+                $pipeline = Invoke-RestMethod -Uri $url -Method Put -Body $json -ContentType "application/json" -Headers @{Authorization= "Bearer $env:system_accesstoken"}
+                Write-Host "New rfc Value:" $pipeline.variables.rfc.value
+                Write-Host "New run Value:" $pipeline.variables.run.value
+                Write-Host "New cd Value:" $pipeline.variables.cd.value 
+                Write-Host "New tr Value:" $pipeline.variables.tr.value
+
+          - task: SonarQubePrepare@5
+            condition: and(eq('${{ parameters.Withdraw }}', 'No'), eq('${{ parameters.StatusReset }}', 'NoReset'))
+            inputs:
+              SonarQube: 'Sonar'
+              scannerMode: 'CLI'
+              configMode: 'manual'
+              cliProjectKey: 'provisioningdashboard'
+              cliProjectName: 'Cockpit OM - provisioningdashboard'
+              cliSources: 'webapp'
+
+          - task: SonarQubeAnalyze@4
+            condition: and(eq('${{ parameters.Withdraw }}', 'No'), eq('${{ parameters.StatusReset }}', 'NoReset'))
+            displayName: 'Run Code Analysis'
+
+          - task: SonarQubePublish@5
+            condition: and(eq('${{ parameters.Withdraw }}', 'No'), eq('${{ parameters.StatusReset }}', 'NoReset'))
+            inputs:
+              pollingTimeoutSec: '300'
+            continueOnError: true
+
+      - job: Job_01
+        displayName: Build
+        condition: and(succeeded(), eq('${{ parameters.Withdraw }}', 'No'), eq('${{ parameters.StatusReset }}', 'NoReset'))
+        dependsOn:
+          - Job_1
+        pool:
+          name: Azure Pipelines
+          vmImage: windows-2019
+          demands: java
+
+        steps:
+          - checkout: self
+          - task: NodeTool@0
+            displayName: 'Use Node 10.x'
+            inputs:
+              versionSpec: 10.x
+
+          - task: Npm@1
+            displayName: 'npm install'
+            inputs:
+              workingDir: '$(Agent.BuildDirectory)/s'
+              verbose: false
+
+          # - task: Grunt@0
+          #   displayName: Grunt
+          #   inputs:
+          #     gruntFile: '$(Agent.BuildDirectory)/s/Gruntfile.js'
+          #     targets:
+          #     gruntCli: 'node_modules/grunt-cli/bin/grunt'
+
+          - script: |
+              npm install --global @ui5/cli
+            displayName: 'install ui5 cli'
+
+          - script: |
+              npm install -g mbt@1.2.18
+            displayName: 'install mbt cli'
+
+          - script: 'npm run-script build'
+            displayName: 'ui5 build'
+
+          - script: |
+              pwd
+              dir
+              mbt build -p=neo
+            displayName: 'MTA build'
+
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publish Pipeline Artifact'
+            inputs:
+              targetPath: '$(Pipeline.Workspace)'
+              artifact: drop
+              publishLocation: 'pipeline'
+
+  - ${{ if and(ne(variables['Build.Reason'], 'PullRequest'), ne(variables['Build.Reason'], 'Schedule'), or(ne(variables['Build.Reason'], 'IndividualCI'), ne(variables['Build.SourceBranchName'], 'main'))) }}:
+      - stage: Dev
+        condition: eq('${{ parameters.Withdraw }}', 'No')
+        jobs:
+          - job: Job_2
+            displayName: Dev
+            pool:
+              name: Azure Pipelines
+              vmImage: windows-2019
+            variables:
+              system_accesstoken: $(System.AccessToken)
+              group: provisioningdashboard-rfc
+
+            steps:
+              - task: DownloadPipelineArtifact@2
+                condition: eq('${{ parameters.StatusReset }}', 'NoReset')
+                inputs:
+                  buildType: 'current'
+                  artifactName: 'drop'
+                  targetPath: '$(Pipeline.Workspace)'
+
+              - task: PowerShell@2
+                displayName: 'RFC creation'
+                condition: and (eq(variables.run, '0'), eq('${{ parameters.Withdraw }}', 'No'))
+                inputs:
+                  targetType: 'inline'
+                  script: |
+                    $Url = 'https://apicfprdmtl.apimanagement.ca10.hana.ondemand.com:443/solman/charmdoc/ZSolmanRFCSet'
+                    $Body = @{
+                        "OperationType" = "new"
+                        "ChangeType" = "ZMCR"
+                        "LongDescription" = "$(Build.SourceBranchName)"
+                        "ShortDescription" = "$(Build.SourceBranchName)"
+                        "CycleTypeId" = "8200000083"
+                        "FuncUser" = "5698"
+                        "ProductId" = "7100001575"
+                        "ExtrefNumber" = "$(Build.SourceBranchName)"
+                        "ChangeTypeCd" = "ZMHF"
+                        "StepApproverPartnerid" = "5943"
+                        "CdDescription" = "$(Build.SourceBranchName)"
+                    } | ConvertTo-Json
+
+                    $headers = @{
+                        'ContentType' = 'application/json'
+                        'Accept' = 'application/json'
+                        'APIKey' = '$(API)'
+                    }
+                    Invoke-RestMethod -contentType "application/json" -Uri $url -Method Post -body $Body -Headers $headers -OutFile rfc.json
+
+                    Get-Content -Path rfc.json -Encoding utf8 | ConvertFrom-Json | ConvertTo-Xml -As Stream -Depth 10 | Out-File rfc.xml -Encoding utf8
+
+                    get-content rfc.xml
+
+              - task: shellexec@0
+                displayName: 'Read RFC'
+                condition: and (eq(variables.run, '0'), eq('${{ parameters.Withdraw }}', 'No'))
+                inputs:
+                  code: 'rfcdev=$(sed -En ''/RfcNumber/s/[^>]*>([^<]*).*/\1/p'' rfc.xml) && echo "##vso[task.setvariable variable=rfcdev;]$rfcdev" && echo "$rfcdev"'
+
+              - task: shellexec@0
+                displayName: 'read rfc value'
+                condition: and (eq(variables.run, '0'), eq('${{ parameters.Withdraw }}', 'No'))
+                inputs:
+                  code: 'echo "$(rfcdev)"'
+
+              - task: PowerShell@2
+                condition: and (eq(variables.run, '0'), eq('${{ parameters.Withdraw }}', 'No'))
+                displayName: 'CD creation'
+                inputs:
+                  targetType: 'inline'
+                  script: |
+                    ###$cdrfc = 1200022106
+                    Write-Host "New Variable Value:" $(rfcdev)
+                    $Url = 'https://apicfprdmtl.apimanagement.ca10.hana.ondemand.com:443/solman/updatecharmdoc/ZSolmanCharmDocSet'
+                    $Body = @{
+                        OperationType = 'new'
+                        RfcNumber = "$(rfcdev)"
+                        CdAspId = 'Z_CK_BUGFIX'
+                        CdType = 'CA_106_2'
+                        Funcuser = '5698'
+                    } | ConvertTo-Json
+
+                    $headers = @{
+                        'ContentType' = 'application/json'
+                        'Accept' = 'application/json'
+                        'APIKey' = '$(API)'
+                    }
+                    Invoke-RestMethod -contentType "application/json" -Uri $url -Method Post -body $Body -Headers $headers -OutFile cd.json
+
+                    Get-Content cd.json | ConvertFrom-Json | ConvertTo-Xml -As Stream -Depth 10 | Out-File cd.xml -Encoding utf8
+
+                    get-content cd.xml
+
+              - task: shellexec@0
+                condition: and (eq(variables.run, '0'), eq('${{ parameters.Withdraw }}', 'No'))
+                displayName: 'Read cd value'
+                inputs:
+                  code: 'cddev=$(sed -En ''/CdNumber/s/[^>]*>([^<]*).*/\1/p'' cd.xml) && echo "##vso[task.setvariable variable=cddev;]$cddev" && echo "$cddev"'
+
+              - task: PowerShell@2
+                condition: and (eq(variables.run, '0'), eq('${{ parameters.Withdraw }}', 'No'))
+                displayName: 'TR creation'
+                inputs:
+                  targetType: 'inline'
+                  script: |
+                    ###$trrfc = 1200021862
+                    Write-Host "New Variable Value:" "$(rfcdev)"
+                    $Url = 'https://apicfprdmtl.apimanagement.ca10.hana.ondemand.com:443/solman/tr/ZSolmanTransportSet'
+                    $Body = @{
+                        OperationType = 'new'
+                        RfcNumber = "$(rfcdev)"
+                        Funcuser = 'BTPSOLMANUSR'
+                        TrTrack = 'TR001031'
+                    } | ConvertTo-Json
+
+                    $headers = @{
+                        'ContentType' = 'application/json'
+                        'Accept' = 'application/json'
+                        'APIKey' = '$(API)'
+                    }
+                    Invoke-RestMethod -contentType "application/json" -Uri $url -Method Post -body $Body -Headers $headers -OutFile tr.json
+
+                    Get-Content tr.json | ConvertFrom-Json | ConvertTo-Xml -As Stream -Depth 10 | Out-File tr.xml -Encoding utf8
+
+                    get-content tr.xml
+
+              - task: shellexec@0
+                condition: and (eq(variables.run, '0'), eq('${{ parameters.Withdraw }}', 'No'))
+                displayName: 'read tr value'
+                inputs:
+                  code: 'trdev=$(sed -En ''/TrWorkbench/s/[^>]*>([^<]*).*/\1/p'' tr.xml) && echo "##vso[task.setvariable variable=trdev;]$trdev" && echo "$trdev"'
+
+              - task: shellexec@0
+                displayName: 'check the upload file'
+                inputs:
+                  code: |
+                    cd 'D:\a\1\s\mta_archives'
+                    file=$(find . -type f -name \*.mtar | sed 's/.*\///')
+                    echo "display file name"
+                    echo $file
+                    echo "##vso[task.setvariable variable=File;]$file" && echo "$File"
+
+              - task: PowerShell@2
+                displayName: 'upload mtar for 1st run'
+                condition: and (eq(variables.run, '0'), eq('${{ parameters.Withdraw }}', 'No'))
+                inputs:
+                  targetType: 'inline'
+                  script: |
+                    $slug = "$(cddev);$(trdev);$(File)"
+                    Write-Output "$slug"
+                    $Url = 'https://apicfprdmtl.apimanagement.ca10.hana.ondemand.com:443/solman/mtarfile/ZSolmanFileUploadSet'
+                    $Path = 'D:\a\1\s\mta_archives'
+                    Set-Location $Path
+                    Get-ChildItem
+
+                    $headers = @{
+                        'ContentType' = 'application/octet-stream'
+                        'Accept' = '*/*'
+                        'APIKey' = '$(API)'
+                      'Slug' = "$slug"
+                    }
+                    Invoke-RestMethod -contentType "application/octet-stream" -Uri $Url -Method Post -InFile "$(File)" -Headers $headers
+
+              - task: PowerShell@2
+                displayName: 'upload mtar copy for subsequent run'
+                condition: and (eq(variables.run, '1'), eq('${{ parameters.Withdraw }}', 'No'))
+                inputs:
+                  targetType: 'inline'
+                  script: |
+                    $slug = "$(cd);$(tr);$(File)"
+                    Write-Output "$slug"
+                    $Url = 'https://apicfprdmtl.apimanagement.ca10.hana.ondemand.com:443/solman/mtarfile/ZSolmanFileUploadSet'
+                    $Path = 'D:\a\1\s\mta_archives'
+                    Set-Location $Path
+                    Get-ChildItem
+
+                    $headers = @{
+                        'ContentType' = 'application/octet-stream'
+                        'Accept' = '*/*'
+                        'APIKey' = '$(API)'
+                      'Slug' = "$slug"
+                    }
+                    Invoke-RestMethod -contentType "application/octet-stream" -Uri $Url -Method Post -InFile "$(File)" -Headers $headers
+
+              - task: PowerShell@2
+                displayName: 'update CD status from E0005 to E0004'
+                condition: and (eq('${{ parameters.Withdraw }}', 'No'), eq('${{ parameters.StatusReset }}', 'QA'))
+                inputs:
+                  targetType: 'inline'
+                  script: |
+                    Write-Host "New Variable Value:" "$(rfc)"
+                    Write-Host "New Variable Value:" "$(cd)"
+                    $Url = 'https://apicfprdmtl.apimanagement.ca10.hana.ondemand.com:443/solman/cdstatus/ZSolmanStatusSet'
+                    $Body = @{
+                        OperationType = 'Prev'
+                        RfcNumber = "$(rfc)"
+                        CdNumber = "$(cd)"
+                    } | ConvertTo-Json
+
+                    $headers = @{
+                        'ContentType' = 'application/json'
+                        'Accept' = 'application/json'
+                        'APIKey' = '$(API)'
+                    }
+                    Invoke-RestMethod -contentType "application/json" -Uri $url -Method Post -body $Body -Headers $headers -OutFile status.json
+
+                    Get-Content status.json | ConvertFrom-Json | ConvertTo-Xml -As Stream -Depth 3 | Out-File status.xml -Encoding utf8
+
+                    get-content status.xml
+
+              - task: PowerShell@2
+                displayName: 'update CD status from E0004 to E0002'
+                condition: and (eq('${{ parameters.Withdraw }}', 'No'), eq('${{ parameters.StatusReset }}', 'QA'))
+                inputs:
+                  targetType: 'inline'
+                  script: |
+                    Write-Host "New Variable Value:" "$(rfc)"
+                    Write-Host "New Variable Value:" "$(cd)"
+                    $Url = 'https://apicfprdmtl.apimanagement.ca10.hana.ondemand.com:443/solman/cdstatus/ZSolmanStatusSet'
+                    $Body = @{
+                        OperationType = 'Prev'
+                        RfcNumber = "$(rfc)"
+                        CdNumber = "$(cd)"
+                    } | ConvertTo-Json
+
+                    $headers = @{
+                        'ContentType' = 'application/json'
+                        'Accept' = 'application/json'
+                        'APIKey' = '$(API)'
+                    }
+                    Invoke-RestMethod -contentType "application/json" -Uri $url -Method Post -body $Body -Headers $headers -OutFile status.json
+
+                    Get-Content status.json | ConvertFrom-Json | ConvertTo-Xml -As Stream -Depth 3 | Out-File status.xml -Encoding utf8
+
+                    get-content status.xml
+
+              - task: PowerShell@2
+                condition: and (eq('${{ parameters.Withdraw }}', 'No'), eq('${{ parameters.StatusReset }}', 'QA'))
+                displayName: 'TR creation'
+                inputs:
+                  targetType: 'inline'
+                  script: |
+                    ###$trrfc = 1200021862
+                    Write-Host "New Variable Value:" "$(rfc)"
+                    $Url = 'https://apicfprdmtl.apimanagement.ca10.hana.ondemand.com:443/solman/tr/ZSolmanTransportSet'
+                    $Body = @{
+                        OperationType = 'new'
+                        RfcNumber = "$(rfc)"
+                        Funcuser = 'BTPSOLMANUSR'
+                        TrTrack = 'TR001031'
+                    } | ConvertTo-Json
+
+                    $headers = @{
+                        'ContentType' = 'application/json'
+                        'Accept' = 'application/json'
+                        'APIKey' = '$(API)'
+                    }
+                    Invoke-RestMethod -contentType "application/json" -Uri $url -Method Post -body $Body -Headers $headers -OutFile tr.json
+
+                    Get-Content tr.json | ConvertFrom-Json | ConvertTo-Xml -As Stream -Depth 10 | Out-File tr.xml -Encoding utf8
+
+                    get-content tr.xml
+
+              - task: shellexec@0
+                condition: and (eq('${{ parameters.Withdraw }}', 'No'), eq('${{ parameters.StatusReset }}', 'QA'))
+                displayName: 'read tr value'
+                inputs:
+                  code: 'trdev=$(sed -En ''/TrWorkbench/s/[^>]*>([^<]*).*/\1/p'' tr.xml) && echo "##vso[task.setvariable variable=trdev;]$trdev" && echo "$trdev"'
+
+              # - task: PowerShell@2
+              #   displayName: 'upload mtar after resetting cd status from QA to Dev'
+              #   condition: and (eq('${{ parameters.Withdraw }}', 'No'), eq('${{ parameters.StatusReset }}', 'QA'))
+              #   inputs:
+              #     targetType: 'inline'
+              #     script: |
+              #       $slug = "$(cd);$(trdev);$(File)"
+              #       Write-Output "$slug"
+              #       $Url = 'https://apicfprdmtl.apimanagement.ca10.hana.ondemand.com:443/solman/mtarfile/ZSolmanFileUploadSet'
+              #       $Path = 'D:\a\1\s\mta_archives'
+              #       Set-Location $Path
+              #       Get-ChildItem
+
+              #       $headers = @{
+              #           'ContentType' = 'application/octet-stream'
+              #           'Accept' = '*/*'
+              #           'APIKey' = '$(API)'
+              #         'Slug' = "$slug"
+              #       }
+              #       Invoke-RestMethod -contentType "application/octet-stream" -Uri $Url -Method Post -InFile "$(File)" -Headers $headers
+
+              - task: PowerShell@2
+                displayName: 'update variable group incase of status reset from QA'
+                condition: and (eq('${{ parameters.Withdraw }}', 'No'), eq('${{ parameters.StatusReset }}', 'QA'))
+                env:
+                  system_accesstoken: $(System.AccessToken)
+                inputs:
+                  targetType: 'inline'
+                  script: |
+                    $url = "https://dev.azure.com/vale-devops/Cockpit OM/_apis/distributedtask/variablegroups/886?api-version=5.0-preview.1"
+
+                    $json = '{"id":886,"type":"Vsts","name":"provisioningdashboard-rfc","variables":{"rfc":{"isSecret":false,"value":"$(rfc)"},"run":{"isSecret":false,"value":"1"},"cd":{"isSecret":false,"value":"$(cd)"},"tr":{"isSecret":false,"value":"$(trdev)"}}}'
+
+                    Write-Host "rfcvalue before update : " "$(rfc)"
+                    Write-Host "run value before update : " "$(run)"
+                    Write-Host "cd before update : " "$(cd)"
+                    Write-Host "tr before update : " "$(tr)"
+
+                    $pipeline = Invoke-RestMethod -Uri $url -Method Put -Body $json -ContentType "application/json" -Headers @{Authorization= "Bearer $env:system_accesstoken"}
+                    Write-Host "New rfc Value:" $pipeline.variables.rfc.value
+                    Write-Host "New run Value:" $pipeline.variables.run.value
+                    Write-Host "New cd Value:" $pipeline.variables.cd.value
+                    Write-Host "New tr Value:" $pipeline.variables.tr.value
+
+              - task: PowerShell@2
+                displayName: 'update CD status from E0006 to E0005'
+                condition: and (eq('${{ parameters.Withdraw }}', 'No'), eq('${{ parameters.StatusReset }}', 'PreProd'))
+                inputs:
+                  targetType: 'inline'
+                  script: |
+                    Write-Host "New Variable Value:" "$(rfc)"
+                    Write-Host "New Variable Value:" "$(cd)"
+                    $Url = 'https://apicfprdmtl.apimanagement.ca10.hana.ondemand.com:443/solman/cdstatus/ZSolmanStatusSet'
+                    $Body = @{
+                        OperationType = 'Prev'
+                        RfcNumber = "$(rfc)"
+                        CdNumber = "$(cd)"
+                    } | ConvertTo-Json
+
+                    $headers = @{
+                        'ContentType' = 'application/json'
+                        'Accept' = 'application/json'
+                        'APIKey' = '$(API)'
+                    }
+                    Invoke-RestMethod -contentType "application/json" -Uri $url -Method Post -body $Body -Headers $headers -OutFile status.json
+
+                    Get-Content status.json | ConvertFrom-Json | ConvertTo-Xml -As Stream -Depth 3 | Out-File status.xml -Encoding utf8
+
+                    get-content status.xml
+
+              - task: PowerShell@2
+                displayName: 'update CD status from E0005 to E0004'
+                condition: and (eq('${{ parameters.Withdraw }}', 'No'), eq('${{ parameters.StatusReset }}', 'PreProd'))
+                inputs:
+                  targetType: 'inline'
+                  script: |
+                    Write-Host "New Variable Value:" "$(rfc)"
+                    Write-Host "New Variable Value:" "$(cd)"
+                    $Url = 'https://apicfprdmtl.apimanagement.ca10.hana.ondemand.com:443/solman/cdstatus/ZSolmanStatusSet'
+                    $Body = @{
+                        OperationType = 'Prev'
+                        RfcNumber = "$(rfc)"
+                        CdNumber = "$(cd)"
+                    } | ConvertTo-Json
+
+                    $headers = @{
+                        'ContentType' = 'application/json'
+                        'Accept' = 'application/json'
+                        'APIKey' = '$(API)'
+                    }
+                    Invoke-RestMethod -contentType "application/json" -Uri $url -Method Post -body $Body -Headers $headers -OutFile status.json
+
+                    Get-Content status.json | ConvertFrom-Json | ConvertTo-Xml -As Stream -Depth 3 | Out-File status.xml -Encoding utf8
+
+                    get-content status.xml
+
+              - task: PowerShell@2
+                displayName: 'update CD status from E0004 to E0002'
+                condition: and (eq('${{ parameters.Withdraw }}', 'No'), eq('${{ parameters.StatusReset }}', 'PreProd'))
+                inputs:
+                  targetType: 'inline'
+                  script: |
+                    Write-Host "New Variable Value:" "$(rfc)"
+                    Write-Host "New Variable Value:" "$(cd)"
+                    $Url = 'https://apicfprdmtl.apimanagement.ca10.hana.ondemand.com:443/solman/cdstatus/ZSolmanStatusSet'
+                    $Body = @{
+                        OperationType = 'Prev'
+                        RfcNumber = "$(rfc)"
+                        CdNumber = "$(cd)"
+                    } | ConvertTo-Json
+
+                    $headers = @{
+                        'ContentType' = 'application/json'
+                        'Accept' = 'application/json'
+                        'APIKey' = '$(API)'
+                    }
+                    Invoke-RestMethod -contentType "application/json" -Uri $url -Method Post -body $Body -Headers $headers -OutFile status.json
+
+                    Get-Content status.json | ConvertFrom-Json | ConvertTo-Xml -As Stream -Depth 3 | Out-File status.xml -Encoding utf8
+
+                    get-content status.xml
+              - task: PowerShell@2
+                condition: and (eq('${{ parameters.Withdraw }}', 'No'), eq('${{ parameters.StatusReset }}', 'PreProd'))
+                displayName: 'TR creation'
+                inputs:
+                  targetType: 'inline'
+                  script: |
+                    ###$trrfc = 1200021862
+                    Write-Host "New Variable Value:" "$(rfc)"
+                    $Url = 'https://apicfprdmtl.apimanagement.ca10.hana.ondemand.com:443/solman/tr/ZSolmanTransportSet'
+                    $Body = @{
+                        OperationType = 'new'
+                        RfcNumber = "$(rfc)"
+                        Funcuser = 'BTPSOLMANUSR'
+                        TrTrack = 'TR001031'
+                    } | ConvertTo-Json
+
+                    $headers = @{
+                        'ContentType' = 'application/json'
+                        'Accept' = 'application/json'
+                        'APIKey' = '$(API)'
+                    }
+                    Invoke-RestMethod -contentType "application/json" -Uri $url -Method Post -body $Body -Headers $headers -OutFile tr.json
+
+                    Get-Content tr.json | ConvertFrom-Json | ConvertTo-Xml -As Stream -Depth 10 | Out-File tr.xml -Encoding utf8
+
+                    get-content tr.xml
+
+              - task: shellexec@0
+                condition: and (eq('${{ parameters.Withdraw }}', 'No'), eq('${{ parameters.StatusReset }}', 'PreProd'))
+                displayName: 'read tr value'
+                inputs:
+                  code: 'trdev=$(sed -En ''/TrWorkbench/s/[^>]*>([^<]*).*/\1/p'' tr.xml) && echo "##vso[task.setvariable variable=trdev;]$trdev" && echo "$trdev"'
+
+              # - task: PowerShell@2
+              #   displayName: 'upload mtar after resetting cd status from QA to Dev'
+              #   condition: and (eq('${{ parameters.Withdraw }}', 'No'), eq('${{ parameters.StatusReset }}', 'PreProd'))
+              #   inputs:
+              #     targetType: 'inline'
+              #     script: |
+              #       $slug = "$(cd);$(trdev);$(File)"
+              #       Write-Output "$slug"
+              #       $Url = 'https://apicfprdmtl.apimanagement.ca10.hana.ondemand.com:443/solman/mtarfile/ZSolmanFileUploadSet'
+              #       $Path = 'D:\a\1\s\mta_archives'
+              #       Set-Location $Path
+              #       Get-ChildItem
+
+              #       $headers = @{
+              #           'ContentType' = 'application/octet-stream'
+              #           'Accept' = '*/*'
+              #           'APIKey' = '$(API)'
+              #         'Slug' = "$slug"
+              #       }
+              #       Invoke-RestMethod -contentType "application/octet-stream" -Uri $Url -Method Post -InFile "$(File)" -Headers $headers
+
+              - task: PowerShell@2
+                displayName: 'update variable group incase of status reset from PreProd'
+                condition: and (eq('${{ parameters.Withdraw }}', 'No'), eq('${{ parameters.StatusReset }}', 'PreProd'))
+                env:
+                  system_accesstoken: $(System.AccessToken)
+                inputs:
+                  targetType: 'inline'
+                  script: |
+                    $url = "https://dev.azure.com/vale-devops/Cockpit OM/_apis/distributedtask/variablegroups/886?api-version=5.0-preview.1"
+
+                    $json = '{"id":886,"type":"Vsts","name":"provisioningdashboard-rfc","variables":{"rfc":{"isSecret":false,"value":"$(rfc)"},"run":{"isSecret":false,"value":"1"},"cd":{"isSecret":false,"value":"$(cd)"},"tr":{"isSecret":false,"value":"$(trdev)"}}}'
+
+                    Write-Host "rfcvalue before update : " "$(rfc)"
+                    Write-Host "run value before update : " "$(run)"
+                    Write-Host "cd before update : " "$(cd)"
+                    Write-Host "tr before update : " "$(tr)"
+
+                    $pipeline = Invoke-RestMethod -Uri $url -Method Put -Body $json -ContentType "application/json" -Headers @{Authorization= "Bearer $env:system_accesstoken"}
+                    Write-Host "New rfc Value:" $pipeline.variables.rfc.value
+                    Write-Host "New run Value:" $pipeline.variables.run.value
+                    Write-Host "New cd Value:" $pipeline.variables.cd.value
+                    Write-Host "New tr Value:" $pipeline.variables.tr.value
+
+              - task: PowerShell@2
+                displayName: 'update variable group'
+                condition: and (eq(variables.run, '0'), eq('${{ parameters.Withdraw }}', 'No'))
+                env:
+                  system_accesstoken: $(System.AccessToken)
+                inputs:
+                  targetType: 'inline'
+                  script: |
+                    $url = "https://dev.azure.com/vale-devops/Cockpit OM/_apis/distributedtask/variablegroups/886?api-version=5.0-preview.1"
+
+                    $json = '{"id":886,"type":"Vsts","name":"provisioningdashboard-rfc","variables":{"rfc":{"isSecret":false,"value":"$(rfcdev)"},"run":{"isSecret":false,"value":"1"},"cd":{"isSecret":false,"value":"$(cddev)"},"tr":{"isSecret":false,"value":"$(trdev)"}}}'
+
+                    Write-Host "rfcvalue before update : " "$(rfc)"
+                    Write-Host "run value before update : " "$(run)"
+                    Write-Host "cd before update : " "$(cd)"
+                    Write-Host "tr before update : " "$(tr)"
+
+                    $pipeline = Invoke-RestMethod -Uri $url -Method Put -Body $json -ContentType "application/json" -Headers @{Authorization= "Bearer $env:system_accesstoken"}
+                    Write-Host "New rfc Value:" $pipeline.variables.rfc.value
+                    Write-Host "New run Value:" $pipeline.variables.run.value
+                    Write-Host "New cd Value:" $pipeline.variables.cd.value
+                    Write-Host "New tr Value:" $pipeline.variables.tr.value
+
+      - stage: QA
+        condition: eq('${{ parameters.Withdraw }}', 'No')
+        jobs:
+          - job: Job_3
+            displayName: Q/A
+            pool:
+              name: Azure Pipelines
+              vmImage: windows-2019
+            variables:
+              system_accesstoken: $(System.AccessToken)
+              group: provisioningdashboard-rfc
+          - deployment: DeploytoQA
+            environment: 'QA'
+            strategy:
+              runOnce:
+                deploy:
+                  steps:
+                    - task: PowerShell@2
+                      displayName: 'Display rfc, cd & tr values'
+                      condition: and (eq(variables.run, '1'), eq('${{ parameters.Withdraw }}', 'No'))
+                      inputs:
+                        targetType: 'inline'
+                        script: |
+                          Write-Host "Current rfc value: " "$(rfc)"
+                          Write-Host "Current cd value : " "$(cd)"
+                          Write-Host "Current tr value : " "$(tr)"
+
+                    - task: PowerShell@2
+                      displayName: 'update CD status E0004 1st run'
+                      condition: and (eq(variables.run, '1'), eq('${{ parameters.Withdraw }}', 'No'))
+                      inputs:
+                        targetType: 'inline'
+                        script: |
+                          Write-Host "New Variable Value:" "$(rfc)"
+                          Write-Host "New Variable Value:" "$(cd)"
+                          $Url = 'https://apicfprdmtl.apimanagement.ca10.hana.ondemand.com:443/solman/cdstatus/ZSolmanStatusSet'
+                          $Body = @{
+                              OperationType = 'Next'
+                              RfcNumber = "$(rfc)"
+                              CdNumber = "$(cd)"
+                          } | ConvertTo-Json
+
+                          $headers = @{
+                              'ContentType' = 'application/json'
+                              'Accept' = 'application/json'
+                              'APIKey' = '$(API)'
+                          }
+                          Invoke-RestMethod -contentType "application/json" -Uri $url -Method Post -body $Body -Headers $headers -OutFile status.json
+
+                          Get-Content status.json | ConvertFrom-Json | ConvertTo-Xml -As Stream -Depth 3 | Out-File status.xml -Encoding utf8
+
+                          get-content status.xml
+
+                    - task: PowerShell@2
+                      displayName: 'update CD status to E0005 1st run'
+                      condition: and (eq(variables.run, '1'), eq('${{ parameters.Withdraw }}', 'No'))
+                      inputs:
+                        targetType: 'inline'
+                        script: |
+                          Write-Host "New Variable Value:" "$(rfc)"
+                          Write-Host "New Variable Value:" "$(cd)"
+                          $Url = 'https://apicfprdmtl.apimanagement.ca10.hana.ondemand.com:443/solman/cdstatus/ZSolmanStatusSet'
+                          $Body = @{
+                              OperationType = 'Next'
+                              RfcNumber = "$(rfc)"
+                              CdNumber = "$(cd)"
+                          } | ConvertTo-Json
+
+                          $headers = @{
+                              'ContentType' = 'application/json'
+                              'Accept' = 'application/json'
+                              'APIKey' = '$(API)'
+                          }
+                          Invoke-RestMethod -contentType "application/json" -Uri $url -Method Post -body $Body -Headers $headers -OutFile status.json
+
+                          Get-Content status.json | ConvertFrom-Json | ConvertTo-Xml -As Stream -Depth 3 | Out-File status.xml -Encoding utf8
+
+                          get-content status.xml
+
+                    - task: PowerShell@2
+                      displayName: 'update variable group'
+                      condition: and (eq(variables.run, '1'), eq('${{ parameters.Withdraw }}', 'No'))
+                      env:
+                        system_accesstoken: $(System.AccessToken)
+                      inputs:
+                        targetType: 'inline'
+                        script: |
+                          $url = "https://dev.azure.com/vale-devops/Cockpit OM/_apis/distributedtask/variablegroups/886?api-version=5.0-preview.1"
+
+                          $json = '{"id":886,"type":"Vsts","name":"provisioningdashboard-rfc","variables":{"rfc":{"isSecret":false,"value":"$(rfc)"},"run":{"isSecret":false,"value":"2"},"cd":{"isSecret":false,"value":"$(cd)"},"tr":{"isSecret":false,"value":"$(tr)"}}}'
+
+                          Write-Host "rfcvalue before update : " "$(rfc)"
+                          Write-Host "run value before update : " "$(run)"
+                          Write-Host "cd before update : " "$(cd)"
+                          Write-Host "tr before update : " "$(tr)"
+
+                          $pipeline = Invoke-RestMethod -Uri $url -Method Put -Body $json -ContentType "application/json" -Headers @{Authorization= "Bearer $env:system_accesstoken"}
+                          Write-Host "New rfc Value:" $pipeline.variables.rfc.value
+                          Write-Host "New run Value:" $pipeline.variables.run.value
+                          Write-Host "New cd Value:" $pipeline.variables.cd.value
+                          Write-Host "New tr Value:" $pipeline.variables.tr.value
+
+                    - task: PowerShell@2
+                      displayName: 'Display global variables'
+                      condition: and (eq(variables.run, '1'), eq('${{ parameters.Withdraw }}', 'No'))
+                      inputs:
+                        targetType: 'inline'
+                        script: |
+                          Write-Host "Current rfc num : " "$(rfc)"
+                          Write-Host "Current run num : " "$(run)"
+                          Write-Host "Current cd num : " "$(cd)"
+                          Write-Host "Current tr num : " "$(tr)"
+
+      - stage: PreProd
+        #condition: and (eq(variables['build.sourceBranch'], 'refs/heads/btp-ci-release'), eq('${{ parameters.Withdraw }}', 'No'))
+        condition: and(eq('${{ parameters.Withdraw }}', 'No'), or(startsWith(variables['build.sourceBranch'], 'refs/heads/release/'),startsWith(variables['build.sourceBranch'], 'refs/heads/hotfix/')))
+
+        jobs:
+          - job: Job_4
+            displayName: PreProd
+            pool:
+              name: Azure Pipelines
+              vmImage: windows-2019
+            variables:
+              system_accesstoken: $(System.AccessToken)
+              group: provisioningdashboard-rfc
+          - deployment: DeploytoPreProd
+            environment: 'PreProd'
+            strategy:
+              runOnce:
+                deploy:
+                  steps:
+                    - task: PowerShell@2
+                      displayName: 'update CD status to E0006 for 1st run'
+                      condition: and (eq(variables.run, '2'), eq('${{ parameters.Withdraw }}', 'No'))
+                      inputs:
+                        targetType: 'inline'
+                        script: |
+                          Write-Host "New Variable Value:" "$(rfc)"
+                          Write-Host "New Variable Value:" "$(cd)"
+                          $Url = 'https://apicfprdmtl.apimanagement.ca10.hana.ondemand.com:443/solman/cdstatus/ZSolmanStatusSet'
+                          $Body = @{
+                              OperationType = 'Next'
+                              RfcNumber = "$(rfc)"
+                              CdNumber = "$(cd)"
+                          } | ConvertTo-Json
+
+                          $headers = @{
+                              'ContentType' = 'application/json'
+                              'Accept' = 'application/json'
+                              'APIKey' = '$(API)'
+                          }
+                          Invoke-RestMethod -contentType "application/json" -Uri $url -Method Post -body $Body -Headers $headers -OutFile status.json
+
+                          Get-Content status.json | ConvertFrom-Json | ConvertTo-Xml -As Stream -Depth 3 | Out-File status.xml -Encoding utf8
+
+                          get-content status.xml
+
+                    - task: PowerShell@2
+                      displayName: 'update variable group'
+                      condition: and (eq(variables.run, '2'), eq('${{ parameters.Withdraw }}', 'No'))
+                      env:
+                        system_accesstoken: $(System.AccessToken)
+                      inputs:
+                        targetType: 'inline'
+                        script: |
+                          $url = "https://dev.azure.com/vale-devops/Cockpit OM/_apis/distributedtask/variablegroups/886?api-version=5.0-preview.1"
+
+                          $json = '{"id":886,"type":"Vsts","name":"provisioningdashboard-rfc","variables":{"rfc":{"isSecret":false,"value":"$(rfc)"},"run":{"isSecret":false,"value":"3"},"cd":{"isSecret":false,"value":"$(cd)"},"tr":{"isSecret":false,"value":"$(tr)"}}}'
+
+                          Write-Host "rfcvalue before update : " "$(rfc)"
+                          Write-Host "run value before update : " "$(run)"
+                          Write-Host "cd before update : " "$(cd)"
+                          Write-Host "tr before update : " "$(tr)"
+
+                          $pipeline = Invoke-RestMethod -Uri $url -Method Put -Body $json -ContentType "application/json" -Headers @{Authorization= "Bearer $env:system_accesstoken"}
+                          Write-Host "New rfc Value:" $pipeline.variables.rfc.value
+                          Write-Host "New run Value:" $pipeline.variables.run.value
+                          Write-Host "New cd Value:" $pipeline.variables.cd.value
+                          Write-Host "New tr Value:" $pipeline.variables.tr.value
+                    - task: PowerShell@2
+                      displayName: 'Display Global Variables'
+                      condition: and (eq(variables.run, '2'), eq('${{ parameters.Withdraw }}', 'No'))
+                      inputs:
+                        targetType: 'inline'
+                        script: |
+                          Write-Host "Current rfc num : " "$(rfc)"
+                          Write-Host "Current run num : " "$(run)"
+                          Write-Host "Current cd num : " "$(cd)"
+                          Write-Host "Current tr num : " "$(tr)"
+
+      - ${{ if ne(parameters.ChangePROD, 'Do not create Service Now change' ) }}:
+          - stage: CreateChangePROD
+            condition: and(eq('${{ parameters.Withdraw }}', 'No'), or(startsWith(variables['build.sourceBranch'], 'refs/heads/release/'),startsWith(variables['build.sourceBranch'], 'refs/heads/hotfix/')))
+
+            jobs:
+              - job: Job_5
+                displayName: Create Change PROD ServiceNow
+                pool:
+                  name: Azure Pipelines
+                  vmImage: windows-2019
+                steps:
+                  - ${{ if eq(parameters.ChangePROD, 'Incident Resolution') }}:
+                      - task: YamlCreateChangeServiceNow@0
+                        displayName: 'change PROD Incident Resolution'
+                        inputs:
+                          CI_Name: 'SAP SCP WO Cockpit PROD'
+                          requestedby: 'Alessandra Souza'
+                          template: 'c58096f31b266c50fe33da8ee54bcb28'
+                          templateClass: 'standard'
+                          Support_Group: 'App SAP SCP Maintenance -GL'
+                          userNameServiceNow: 's-ad-vsts'
+                          passwordServiceNow: '$(sn_password)'
+                          Environment: 'Production'
+                          BuildID: '$(Build.BuildNumber)'
+                          stageID: '$(Build.BuildId)'
+                          metadata: '$(Build.DefinitionName) - $(System.TeamProject)'
+
+                  - ${{ if eq(parameters.ChangePROD, 'Enhancements') }}:
+                      - task: YamlCreateChangeServiceNow@0
+                        displayName: 'change PROD Enhancements'
+                        inputs:
+                          CI_Name: 'SAP SCP WO Cockpit PROD'
+                          requestedby: 'Alessandra Souza'
+                          template: 'a1f4dbd31bf130503a8185dde54bcbc0'
+                          templateClass: 'normal'
+                          Support_Group: 'App SAP SCP Maintenance -GL'
+                          userNameServiceNow: 's-ad-vsts'
+                          passwordServiceNow: '$(sn_password)'
+                          Environment: 'Production'
+                          BuildID: '$(Build.BuildNumber)'
+                          stageID: '$(Build.BuildId)'
+                          metadata: '$(Build.DefinitionName) - $(System.TeamProject)'
+
+                  - ${{ if eq(parameters.ChangePROD, 'Change NonProd') }}:
+                      - task: YamlCreateChangeServiceNow@0
+                        displayName: 'change NonPROD'
+                        inputs:
+                          CI_Name: 'SAP SCP WO Cockpit PROD'
+                          requestedby: 'Alessandra Souza'
+                          template: '2db639ad1b3224103a8185dde54bcbfd'
+                          templateClass: 'standard'
+                          Support_Group: 'App SAP SCP Maintenance -GL'
+                          userNameServiceNow: 's-ad-vsts'
+                          passwordServiceNow: '$(sn_password)'
+                          Environment: 'Test'
+                          BuildID: '$(Build.BuildNumber)'
+                          stageID: '$(Build.BuildId)'
+                          metadata: '$(Build.DefinitionName) - $(System.TeamProject)'
+
+      - stage: Prod
+        condition: and(eq('${{ parameters.Withdraw }}', 'No'), or(startsWith(variables['build.sourceBranch'], 'refs/heads/release/'),startsWith(variables['build.sourceBranch'], 'refs/heads/hotfix/')))
+
+        jobs:
+          - job: Job_6
+            displayName: PROD
+            pool:
+              name: Azure Pipelines
+              vmImage: windows-2019
+            variables:
+              system_accesstoken: $(System.AccessToken)
+              group: provisioningdashboard-rfc
+          - deployment: DeploytoProd
+            environment: 'Production'
+            strategy:
+              runOnce:
+                deploy:
+                  steps:
+                    - ${{ if ne(parameters.ChangePROD, 'Do not create Service Now change' ) }}:
+                        - task: YAMLSearchChangeServiceNow@0
+                          inputs:
+                            userNameServiceNow: 's-ad-vsts'
+                            passwordServiceNow: '$(sn_password)'
+                            Environment: 'Test'
+                    - task: PowerShell@2
+                      inputs:
+                        targetType: 'inline'
+                        script: 'Write-Host "teste"'
+
+                    - task: PowerShell@2
+                      displayName: 'update CD status to E0011 for 1st run'
+                      condition: and (succeeded(), eq(variables.run, '3'), eq('${{ parameters.Withdraw }}', 'No'))
+                      inputs:
+                        targetType: 'inline'
+                        script: |
+                          Write-Host "New Variable Value:" "$(rfc)"
+                          Write-Host "New Variable Value:" "$(cd)"
+                          $Url = 'https://apicfprdmtl.apimanagement.ca10.hana.ondemand.com:443/solman/cdstatus/ZSolmanStatusSet'
+                          $Body = @{
+                              OperationType = 'Next'
+                              RfcNumber = "$(rfc)"
+                              CdNumber = "$(cd)"
+                          } | ConvertTo-Json
+
+                          $headers = @{
+                              'ContentType' = 'application/json'
+                              'Accept' = 'application/json'
+                              'APIKey' = '$(API)'
+                          }
+                          Invoke-RestMethod -contentType "application/json" -Uri $url -Method Post -body $Body -Headers $headers -OutFile status.json
+
+                          Get-Content status.json | ConvertFrom-Json | ConvertTo-Xml -As Stream -Depth 3 | Out-File status.xml -Encoding utf8
+
+                          get-content status.xml
+
+                    - task: PowerShell@2
+                      displayName: 'Reset Variable group to 0'
+                      env:
+                        system_accesstoken: $(System.AccessToken)
+                      inputs:
+                        targetType: 'inline'
+                        script: |
+                          $url = "https://dev.azure.com/vale-devops/Cockpit OM/_apis/distributedtask/variablegroups/886?api-version=5.0-preview.1"
+
+                          $json = '{"id":886,"type":"Vsts","name":"provisioningdashboard-rfc","variables":{"rfc":{"isSecret":false,"value":"0"},"run":{"isSecret":false,"value":"0"},"cd":{"isSecret":false,"value":"0"},"tr":{"isSecret":false,"value":"0"}}}'
+
+                          Write-Host "rfcvalue before update : " "$(rfc)"
+                          Write-Host "run value before update : " "$(run)"
+                          Write-Host "cd before update : " "$(cd)"
+                          Write-Host "tr before update : " "$(tr)"
+
+                          $pipeline = Invoke-RestMethod -Uri $url -Method Put -Body $json -ContentType "application/json" -Headers @{Authorization= "Bearer $env:system_accesstoken"}
+                          Write-Host "New rfc Value:" $pipeline.variables.rfc.value
+                          Write-Host "New run Value:" $pipeline.variables.run.value
+                          Write-Host "New cd Value:" $pipeline.variables.cd.value 
+                          Write-Host "New tr Value:" $pipeline.variables.tr.value
+
+      - stage: PR_Master
+        displayName: PR Master
+        dependsOn: Prod
+        condition: succeeded()
+        jobs:
+          - job: Job_7
+            displayName: Pull Request Master
+            pool:
+              name: Azure Pipelines
+              vmImage: windows-2019
+          - deployment: PR_Master
+            pool:
+              name: Azure Pipelines
+              vmImage: windows-2019
+            environment: 'Production'
+            strategy:
+              runOnce:
+                deploy:
+                  steps:
+                    - task: CreatePullRequest@1
+                      inputs:
+                        targetBranch: main
+                        title: 'PR Creation'
+                        description: 'Pull Request to main'
+                        bypassPolicy: true
+                        bypassReason: 'completing the pr'

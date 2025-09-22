@@ -1,0 +1,38 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:f="sap.ui.layout.form" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core">
+	<Dialog id="attachmentDialog" title="titleAnexarDocumento">
+		<VBox class="sapUiSmallMargin">
+			<UploadCollection id="UploadCollection" maximumFilenameLength="100" maximumFileSize="10" multiple="true" change="onFileChange"
+				fileDeleted="onFileDeleted" filenameLengthExceed="onFilenameLengthExceed" fileRenamed="onFileRenamed" fileSizeExceed="onFileSizeExceed"
+				selectionChange="onFileSelectionChange" typeMissmatch="onFileTypeMissmatch" uploadComplete="onFileUploadComplete"
+				beforeUploadStarts="onFileBeforeUploadStarts" uploadTerminated="onFileUploadTerminated" instantUpload="true"
+				items="{ path: 'objectView>/Anexos', templateShareable: false }" numberOfAttachmentsText="Uploaded (8)" showSeparators="All"
+				uploadEnabled="true" uploadButtonInvisible="false" mode="SingleSelectMaster">
+				<toolbar>
+					<OverflowToolbar id="myId">
+						<Title id="attachmentTitle"/>
+						<ToolbarSpacer/>
+						<Button id="deleteSelectedButton" text="{i18n>textDeletar}" press="onDeleteSelectedItems" enabled="false" visible="false" type="Transparent"/>
+						<ToggleButton id="selectAllButton" text="{i18n>textSelecionarTudo}" press="onSelectAllPress" enabled="false" visible="false" type="Transparent"/>
+						<UploadCollectionToolbarPlaceholder/>
+					</OverflowToolbar>
+				</toolbar>
+				<items>
+					<UploadCollectionItem id="fileItemId" documentId="{objectView>Filename}" fileName="{objectView>Filename}"
+						mimeType="{objectView>Filemimetype}" url="{objectView>url}" enableEdit="false" visibleEdit="false" enableDelete="true" visibleDelete="true"
+						selected="{objectView>selected}">
+						<attributes>
+							<ObjectAttribute active="true" title="{Anexos>title}" press="onAttributePress"/>
+						</attributes>
+						<statuses>
+							<!--<ObjectStatus title="{Anexos>title}" text="{Anexos>text}" state="{Anexos>state}" />-->
+						</statuses>
+					</UploadCollectionItem>
+				</items>
+			</UploadCollection>
+		</VBox>
+		<buttons>
+			<Button text="{i18n>textSalvar}" press=".insertOperation"/>
+			<Button text="{i18n>textCancelar}" press=".closeDialog"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

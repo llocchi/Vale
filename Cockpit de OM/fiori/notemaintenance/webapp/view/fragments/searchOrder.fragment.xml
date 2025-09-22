@@ -1,0 +1,108 @@
+<core:FragmentDefinition xmlns:vhd="sap.ui.comp.valuehelpdialog" xmlns="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<vhd:ValueHelpDialog id="searchOrderValueHelpDialog" title="{i18n>titleOrdemManu}" supportMultiselect="false"
+		cancel=".onCancelSearchCreateOrderList" key="CodOrdem" descriptionKey="DescOrdem" escapeHandler=".escapeHandlerSearchOrder">
+		<vhd:filterBar>
+			<fb:FilterBar id="filterBarSearchOrder" search="onSearchOrder" useToolbar="false" showGoOnFB="true" showClearButton="true">
+				<fb:filterGroupItems>
+					<!--<fb:FilterGroupItem name="OrderNumber" groupName="g1" visibleInFilterBar="true" label="Nº da Ordem">-->
+					<!--		<fb:control>-->
+					<!--			<MultiInput id="CreateOrderListOrderNumber" valueHelpOnly="true" showValueHelp="true"-->
+					<!--				valueHelpRequest=".onFilterHelpPress($event, 'FiltroOrdemManutencaoSet')" tokens="{ path: 'orderListModel>/OrderNumber'}">-->
+					<!--				<tokens>-->
+					<!--					<Token editable="false" text="{orderListModel>text}" key="{orderListModel>key}"/>-->
+					<!--				</tokens>-->
+					<!--			</MultiInput>-->
+					<!--		</fb:control>-->
+					<!--	</fb:FilterGroupItem>-->
+					<fb:FilterGroupItem name="CentroGrpPlanejamento" groupName="g1" visibleInFilterBar="true" label="{i18n>labelCentroPlanejamento}">
+						<fb:control>
+							<MultiInput id="CreateOrderListCenterPlanningGroup" valueHelpOnly="true" showValueHelp="true"
+								valueHelpRequest=".onFilterHelpPress($event, 'FiltroCentroSet')" tokens="{orderListModel>/CenterPlanningGroup}">
+								<tokens>
+									<Token editable="false" text="{orderListModel>text}" key="{orderListModel>key}"/>
+								</tokens>
+							</MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="GrupoPlanejamento" groupName="g1" visibleInFilterBar="true" label="{i18n>labelGrupoPlanejamento}">
+						<fb:control>
+							<MultiInput type="Text" id="CreateOrderListPlanningGroup"
+								enabled="{path:'orderListModel>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" valueHelpOnly="true"
+								showValueHelp="true" valueHelpRequest=".onFilterPlanningGroupHelpPress($event, 'FiltroGrpPlanejamentoSet')"
+								tokens="{orderListModel>/PlanningGroup}">
+								<tokens>
+									<Token editable="false" text="{orderListModel>text}" key="{orderListModel>key}"/>
+								</tokens>
+							</MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="OrderNumber" groupName="g1" visibleInFilterBar="true" label="{i18n>labelNumeroOrdem}">
+						<fb:control>
+							<MultiInput id="CreateOrderListOrderNumber" valueHelpOnly="true" showValueHelp="true"
+								enabled="{path:'orderListModel>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+								valueHelpRequest=".onFilterHelpPress($event, 'FiltroOrdemManutencaoSet')" tokens="{ path: 'orderListModel>/OrderNumber'}">
+								<tokens>
+									<Token editable="false" text="{orderListModel>text}" key="{orderListModel>key}"/>
+								</tokens>
+							</MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<!--<fb:FilterGroupItem name="OrderNumber" groupName="g1" visibleInFilterBar="true" label="{i18n>labelNumeroOrdem}">
+						<fb:control>
+							<Input type="Text" value="{orderListModel>/OrderNumber}" id="CreateOrderListOrderNumber" enabled="{path:'orderListModel>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"></Input>
+						</fb:control>
+					</fb:FilterGroupItem>-->
+					<fb:FilterGroupItem name="LocationCenter" groupName="g1" visibleInFilterBar="true" label="{i18n>labelCentroLocaliz}">
+						<fb:control>
+							<MultiInput id="CreateOrderListLocationCenter" valueHelpOnly="true" showValueHelp="true"
+								valueHelpRequest=".onFilterHelpPress($event, 'FiltroCentroLocalizacaoSet')" tokens="{ path: 'orderListModel>/LocationCenter'}"
+								enabled="{path:'orderListModel>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}">
+								<tokens>
+									<Token editable="false" text="{orderListModel>text}" key="{orderListModel>key}"/>
+								</tokens>
+							</MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="LocalInstalacao" groupName="g1" visibleInFilterBar="true" label="{i18n>txtLocalInstalacao}">
+						<fb:control>
+							<MultiInput type="Text" id="CreateOrderListLocationInstallation" valueHelpOnly="true" showValueHelp="true"
+								valueHelpRequest="onFilterLocationInstallationHelpPress($event, 'FiltroLocalInstalacaoSet')" tokens="{orderListModel>/LocationInstallation}">
+								<tokens>
+									<Token editable="false" text="{orderListModel>text}" key="{orderListModel>key}"/>
+								</tokens>
+							</MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="CentroCentroTrabalho" groupName="g1" visibleInFilterBar="true" label="{i18n>labelCtCtTrab}">
+						<fb:control>
+							<MultiInput type="Text" id="CreateOrderListCenterWorkCenter" valueHelpOnly="true" showValueHelp="true"
+								valueHelpRequest="onFilterHelpPress($event, 'FiltroCentroSet')" tokens="{orderListModel>/CenterWorkCenter}"
+								enabled="{path:'orderListModel>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}">
+								<tokens>
+									<Token editable="false" text="{orderListModel>text}" key="{orderListModel>key}"/>
+								</tokens>
+							</MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="CentroTrabalho" groupName="g1" visibleInFilterBar="true" label="{i18n>labelCtTrab}">
+						<fb:control>
+							<MultiInput type="Text" id="CreateOrderListWorkCenter"
+								enabled="{path:'orderListModel>/CenterWorkCenter', formatter: '.formatter.inputBlockedFormatter'}" valueHelpOnly="true" showValueHelp="true"
+								valueHelpRequest="onFilterWorkCenterHelpPress($event, 'FiltroCentroTrabalhoSet')" tokens="{orderListModel>/WorkCenter}">
+								<tokens>
+									<Token editable="false" text="{orderListModel>text}" key="{orderListModel>key}"/>
+								</tokens>
+							</MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="Descricao" groupName="g1" visibleInFilterBar="true" label="{i18n>labelDescricao}">
+						<fb:control>
+							<Input type="Text" value="{orderListModel>/Description}" id="CreateOrderListDescription"
+								enabled="{parts: ['orderListModel>/CenterPlanningGroup', 'orderListModel>/LocationInstallation', 'orderListModel>/CenterWorkCenter'], formatter: '.formatter.inputBlockedFormatterOrderDesc'}"></Input>
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</vhd:filterBar>
+	</vhd:ValueHelpDialog>
+</core:FragmentDefinition>

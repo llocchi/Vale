@@ -1,0 +1,29 @@
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" Version="1.0">
+	<edmx:DataServices xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" m:DataServiceVersion="2.0">
+		<Schema xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices"
+			xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns="http://schemas.microsoft.com/ado/2008/09/edm"
+			Namespace="HIW_PRD.E.COCKPITOM.XS_APP.ZBPODATAPMCOCKPITOM">
+			<EntityType Name="FiltroCentroLocalizacaoType">
+				<Key><PropertyRef Name="Centro"/></Key><Property Name="Centro" Type="Edm.String" Nullable="false" DefaultValue=" " MaxLength="4"/><Property Name="NomeCentro" Type="Edm.String" Nullable="false" DefaultValue=" " MaxLength="30"/></EntityType>
+			<EntityType Name="FiltroCentroType">
+				<Key><PropertyRef Name="Centro"/></Key><Property Name="Centro" Type="Edm.String" Nullable="false" DefaultValue=" " MaxLength="4"/><Property Name="NomeCentro" Type="Edm.String" Nullable="false" DefaultValue=" " MaxLength="30"/></EntityType>
+			<EntityType Name="FiltroLocalInstalacaoType">
+				<Key><PropertyRef Name="LocalInstalacao"/></Key><Property Name="CentroLocalizacao" Type="Edm.String" Nullable="false" DefaultValue="" MaxLength="4"/><Property Name="LocalInstalacao" Type="Edm.String" Nullable="false" DefaultValue=" " MaxLength="30"/><Property Name="DescLocalInstalacao" Type="Edm.String" Nullable="false" DefaultValue=" " MaxLength="40"/></EntityType>
+			<EntityType Name="FiltroCentroTrabalhoType">
+				<Key><PropertyRef Name="IdCentroTrb"/></Key><Property Name="IdCentroTrb" Type="Edm.String" Nullable="false" DefaultValue="00000000" MaxLength="8"/><Property Name="Centro" Type="Edm.String" Nullable="false" DefaultValue=" " MaxLength="4"/><Property Name="CentroTrb" Type="Edm.String" Nullable="false" DefaultValue=" " MaxLength="8"/><Property Name="DescCentroTrb" Type="Edm.String" Nullable="false" DefaultValue=" " MaxLength="40"/></EntityType>
+			<EntityType Name="FiltroGrpPlanejamentoType">
+				<Key><PropertyRef Name="Centro"/><PropertyRef Name="GrpPlanejamento"/></Key><Property Name="Centro" Type="Edm.String" Nullable="false" DefaultValue="" MaxLength="4"/><Property Name="GrpPlanejamento" Type="Edm.String" Nullable="false" DefaultValue="" MaxLength="3"/><Property Name="DescGrpPlan" Type="Edm.String" Nullable="false" DefaultValue="" MaxLength="18"/></EntityType>
+			<EntityType Name="FiltroRevisaoType">
+				<Key><PropertyRef Name="Centro"/><PropertyRef Name="Revisao"/></Key><Property Name="Centro" Type="Edm.String" Nullable="false" DefaultValue="" MaxLength="4"/><Property Name="Revisao" Type="Edm.String" Nullable="false" DefaultValue="" MaxLength="8"/><Property Name="DescRevisao" Type="Edm.String" Nullable="false" DefaultValue="" MaxLength="40"/></EntityType>
+			<EntityType Name="FiltroTipoOrdemType">
+				<Key><PropertyRef Name="TipoOrdem"/></Key><Property Name="TipoOrdem" Type="Edm.String" Nullable="false" DefaultValue="" MaxLength="4"/><Property Name="Denominacao" Type="Edm.String" Nullable="false" DefaultValue="" MaxLength="40"/></EntityType>
+			<EntityType Name="FiltroStatusUsuarioType">
+				<Key><PropertyRef Name="StatusUsuario"/></Key><Property Name="OBJNR" Type="Edm.String" Nullable="false" DefaultValue="" MaxLength="22"/><Property Name="StatusUsuario" Type="Edm.String" Nullable="false" DefaultValue="" MaxLength="5"/><Property Name="TxtStatusUsuario" Type="Edm.String" Nullable="false" DefaultValue="" MaxLength="4"/><Property Name="EsquemaStatus" Type="Edm.String" Nullable="false" DefaultValue="" MaxLength="8"/><Property Name="DescStatusUsuario" Type="Edm.String" Nullable="false" DefaultValue="" MaxLength="30"/></EntityType>
+			<EntityType Name="FiltroStatusSistemaType">
+				<Key><PropertyRef Name="StatusSistema"/></Key><Property Name="OBJNR" Type="Edm.String" Nullable="false" DefaultValue="" MaxLength="22"/><Property Name="StatusSistema" Type="Edm.String" Nullable="false" DefaultValue="" MaxLength="5"/><Property Name="TxtStatusSistema" Type="Edm.String" Nullable="false" DefaultValue="" MaxLength="4"/><Property Name="DescStatusSistema" Type="Edm.String" Nullable="false" DefaultValue="" MaxLength="30"/></EntityType>
+			<EntityType Name="NotaManutencaoType">
+				<Key><PropertyRef Name="IWERK"/></Key><Property Name="IWERK" Type="Edm.String" Nullable="false" DefaultValue="" MaxLength="4"/></EntityType>
+			<EntityContainer Name="ZBPODATAPMCOCKPITOM" m:IsDefaultEntityContainer="true"><EntitySet Name="FiltroCentroLocalizacao" EntityType="HIW_PRD.E.COCKPITOM.XS_APP.ZBPODATAPMCOCKPITOM.FiltroCentroLocalizacaoType"/><EntitySet Name="FiltroCentro" EntityType="HIW_PRD.E.COCKPITOM.XS_APP.ZBPODATAPMCOCKPITOM.FiltroCentroType"/><EntitySet Name="FiltroLocalInstalacao" EntityType="HIW_PRD.E.COCKPITOM.XS_APP.ZBPODATAPMCOCKPITOM.FiltroLocalInstalacaoType"/><EntitySet Name="FiltroCentroTrabalho" EntityType="HIW_PRD.E.COCKPITOM.XS_APP.ZBPODATAPMCOCKPITOM.FiltroCentroTrabalhoType"/><EntitySet Name="FiltroGrpPlanejamento" EntityType="HIW_PRD.E.COCKPITOM.XS_APP.ZBPODATAPMCOCKPITOM.FiltroGrpPlanejamentoType"/><EntitySet Name="FiltroRevisao" EntityType="HIW_PRD.E.COCKPITOM.XS_APP.ZBPODATAPMCOCKPITOM.FiltroRevisaoType"/><EntitySet Name="FiltroTipoOrdem" EntityType="HIW_PRD.E.COCKPITOM.XS_APP.ZBPODATAPMCOCKPITOM.FiltroTipoOrdemType"/><EntitySet Name="FiltroStatusUsuario" EntityType="HIW_PRD.E.COCKPITOM.XS_APP.ZBPODATAPMCOCKPITOM.FiltroStatusUsuarioType"/><EntitySet Name="FiltroStatusSistema" EntityType="HIW_PRD.E.COCKPITOM.XS_APP.ZBPODATAPMCOCKPITOM.FiltroStatusSistemaType"/><EntitySet Name="NotaManutencao" EntityType="HIW_PRD.E.COCKPITOM.XS_APP.ZBPODATAPMCOCKPITOM.NotaManutencaoType"/></EntityContainer>
+		</Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

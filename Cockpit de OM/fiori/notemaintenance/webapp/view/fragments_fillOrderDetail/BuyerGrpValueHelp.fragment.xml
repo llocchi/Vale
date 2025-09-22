@@ -1,0 +1,16 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog
+		title="{i18n>titleBuyerGrp}"
+		class="sapUiPopupWithPadding"
+		items="{oModelCockpitOM>/FiltroGrpCompradoresSet}"
+		growingThreshold="20"
+		search="_handleValueHelpSearch($event, 'GrpCompradoresDenominacao')"
+		confirm="_handleValueHelpSelected"
+		cancel="_handleValueHelpClose">
+		<StandardListItem
+			title="{oModelCockpitOM>GrpCompradores}"
+			description="{oModelCockpitOM>Denominacao}" />
+	</SelectDialog>
+</core:FragmentDefinition>

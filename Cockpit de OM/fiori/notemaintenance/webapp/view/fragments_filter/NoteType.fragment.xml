@@ -1,0 +1,20 @@
+<core:FragmentDefinition xmlns="sap.ui.comp.valuehelpdialog" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<ValueHelpDialog title="{i18n>fragFilterTipoNota}" ok=".onDialogOkPress" cancel=".onDialogCancelPress" key="TipoNota" descriptionKey="Descricao">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search="onFilterBarSearch">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="TipoNota" label="{i18n>fragFilterTipo}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="TipoNotaFiltro"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="DescricaoFiltro" label="{i18n>fragFilterDescricao}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="DescricaoFiltro"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

@@ -1,0 +1,16 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog
+		title="{i18n>titleLocInstalacao}"
+		class="sapUiPopupWithPadding"
+		items="{oModelCockpitOM_BWHANA>/FiltroLocalInstalacaoSet}"
+		growingThreshold="20"
+		search="_handleValueHelpSearch($event, 'LocalInstalacao', 'DescLocalInstalacao')"
+		confirm="_handleValueHelpSelected"
+		cancel="_handleValueHelpClose">
+		<StandardListItem
+			title="{oModelCockpitOM_BWHANA>LocalInstalacao}"
+			description="{oModelCockpitOM_BWHANA>DescLocalInstalacao}" />
+	</SelectDialog>
+</core:FragmentDefinition>

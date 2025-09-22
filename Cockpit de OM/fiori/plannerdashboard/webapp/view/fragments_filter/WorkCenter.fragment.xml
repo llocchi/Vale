@@ -1,0 +1,21 @@
+<core:FragmentDefinition xmlns="sap.ui.comp.valuehelpdialog" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core">
+	<ValueHelpDialog title="{i18n>ttlCT}" ok=".onDialogOkPress" cancel=".onDialogCancelPress" key="CentroTrb" keys="CentroTrb;Centro"
+		descriptionKey="DescCentroTrb" supportRanges="true">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search="onFilterBarSearch">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="CentroTrb" label="{i18n>lblCT}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="CentroTrbFiltro"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem groupName="__$INTERNAL$" name="DescCentroTrbFiltro" label="{i18n>lbldescCT}" visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="DescCentroTrbFiltro"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

@@ -1,0 +1,612 @@
+<mvc:View controllerName="Scheduling.OM-Cockpit-SchedulingDashboard.controller.Dashboard" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:vm="sap.ui.comp.variants" xmlns:f="sap.f" xmlns:card="sap.f.cards" xmlns:core="sap.ui.core" displayBlock="true"
+	xmlns:fb="sap.ui.comp.filterbar" xmlns:mc="sap.suite.ui.microchart" xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+	xmlns:viz.data="sap.viz.ui5.data" xmlns:h="sap.suite.ui.microchart" xmlns:chart="sap.suite.ui.commons" xmlns:v="sap.ui.comp.variants"
+	height="100%" xmlns:vtypes="sap.viz.ui5.types" xmlns:vdata="sap.viz.ui5.data" xmlns:viz="sap.viz.ui5.controls" xmlns:l="sap.ui.layout">
+	<f:DynamicPage id="dynamicPageListNoteMaintenance" xmlns:mc="sap.suite.ui.microchart">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:heading>
+					<Title text="{i18n>txtScheduling}"/>
+				</f:heading>
+				<f:actions>
+					<Button text="{i18n>programacao}"
+							type="Emphasized"
+							press="openDialogProg"/>
+				</f:actions>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:header>
+			<f:DynamicPageHeader pinnable="true">
+				<vm:VariantManagement variantItems="{/VariantsSchedulingDashboard}" standardItemText="{i18n>stItemTxtDefault}" select="onSelectVariant"
+					save="onSaveAsVariant" enabled="true" manage="onManageVariant" showExecuteOnSelection="false" showShare="false" id="variantManagement"
+					showSetAsDefault="false">
+					<vm:variantItems>
+						<vm:VariantItem text="{VariantName}" key="{VariantKey}"/>
+					</vm:variantItems>
+				</vm:VariantManagement>
+				<fb:FilterBar id="filterBar" search="onSearch" useToolbar="false" showGoOnFB="true" showFilterConfiguration="false"
+					clear="onPressClearFilterBar" showClearOnFB="true">
+					<fb:filterGroupItems>
+						<!--Centro de Planejamento ORDEM.\"Centro\",-->
+						<fb:FilterGroupItem name="CentroGrpPlanejamento" groupName="g1" visibleInFilterBar="true" label="{i18n>lblCP}">
+							<fb:control>
+								<MultiInput id="CenterPlanningGroup" valueHelpOnly="true" showValueHelp="true" required="true"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroCentroSet')" tokens="{filterDashboard>/CenterPlanningGroup}">
+									<tokens>
+										<Token editable="false" text="{filterDashboard>text}" key="{filterDashboard>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!--Centro do centro de trabalho ORDEM.\"CentroCentroTrabalho\",-->
+						<fb:FilterGroupItem name="CentroCentroTrabalho" groupName="g1" visibleInFilterBar="true" label="{i18n>lblCCT}">
+							<fb:control>
+								<MultiInput type="Text" id="CenterWorkCenter" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterDashboard>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest="onFilterHelpPress($event, 'FiltroCentroSet')" tokens="{filterDashboard>/CenterWorkCenter}">
+									<tokens>
+										<Token editable="false" text="{filterDashboard>text}" key="{filterDashboard>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!--Centro de trabalho ORDEM.\"CentroTrabalho\",-->
+						<fb:FilterGroupItem name="CentroTrabalho" groupName="g1" visibleInFilterBar="true" label="{i18n>lblCT}">
+							<fb:control>
+								<MultiInput type="Text" id="WorkCenter" enabled="{path:'filterDashboard>/CenterWorkCenter', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpOnly="true" showValueHelp="true" valueHelpRequest="onFilterWorkCenterHelpPress($event, 'FiltroCentroTrabalhoSet')"
+									tokens="{filterDashboard>/WorkCenter}">
+									<tokens>
+										<Token editable="false" text="{filterDashboard>text}" key="{filterDashboard>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!--Grupo de planejamento ORDEM.\"GrpPlanejamento\",-->
+						<fb:FilterGroupItem name="GrupoPlanejamento" groupName="g1" visibleInFilterBar="true" label="{i18n>lblGP}">
+							<fb:control>
+								<MultiInput id="PlanningGroup" enabled="{path:'filterDashboard>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpOnly="true" showValueHelp="true" valueHelpRequest=".onFilterPlanningGroupHelpPress($event, 'FiltroGrpPlanejamentoSet')"
+									tokens="{filterDashboard>/PlanningGroup}">
+									<tokens>
+										<Token editable="false" text="{filterDashboard>text}" key="{filterDashboard>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!--Revisão ORDEM.\"Revisao\",-->
+						<fb:FilterGroupItem name="Revisao" groupName="g1" visibleInFilterBar="true" label="{i18n>lblRevisao}">
+							<fb:control>
+								<MultiInput type="Text" id="Review" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterDashboard>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroRevisaoSet')" tokens="{filterDashboard>/Review}">
+									<tokens>
+										<Token editable="false" text="{filterDashboard>text}" key="{filterDashboard>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+					
+						<!--Gerência* ( Validar Origem dos Dados ) ORDEM.\"GerExec\", ORDEM.\"GerArea\",-->
+						<fb:FilterGroupItem groupName="g1" name="GerExec" visibleInFilterBar="true" label="{i18n>lblGE}">
+							<fb:control>
+								<MultiInput id="GerExec" valueHelpOnly="true"
+									enabled="{path:'filterDashboard>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" showValueHelp="true"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroGerExecSet')" tokens="{filterDashboard>/GerExec}">
+									<tokens>
+										<Token editable="false" text="{filterDashboard>text}" key="{filterDashboard>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!--Gerência Geral -->
+						<fb:FilterGroupItem groupName="g1" name="GerGeral" visibleInFilterBar="true" label="{i18n>lblGEGer}">
+							<fb:control>
+								<MultiInput id="GerGeral" valueHelpOnly="true"
+									enabled="{path:'filterDashboard>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" showValueHelp="true"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroGerGeralSet')" tokens="{filterDashboard>/GerGeral}">
+									<tokens>
+										<Token editable="false" text="{filterDashboard>text}" key="{filterDashboard>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<fb:FilterGroupItem groupName="g1" name="GerArea" visibleInFilterBar="true" label="{i18n>lblGA}">
+							<fb:control>
+								<MultiInput id="GerArea" valueHelpOnly="true"
+									enabled="{path:'filterDashboard>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" showValueHelp="true"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroGerAreaSet')" tokens="{filterDashboard>/GerArea}">
+									<tokens>
+										<Token editable="false" text="{filterDashboard>text}" key="{filterDashboard>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!--Supervisão* ( Validar Origem dos Dados ) ORDEM.\"Superv\",-->
+						<fb:FilterGroupItem groupName="g1" name="Superv" visibleInFilterBar="true" label="{i18n>lblSuperv}">
+							<fb:control>
+								<MultiInput id="Superv" valueHelpOnly="true"
+									enabled="{path:'filterDashboard>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" showValueHelp="true"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroSupervSet')" tokens="{filterDashboard>/Superv}">
+									<tokens>
+										<Token editable="false" text="{filterDashboard>text}" key="{filterDashboard>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!--Centro localização ORDEM.\"CentroLocalizacao\",-->
+						<fb:FilterGroupItem name="LocationCenter" groupName="g1" visibleInFilterBar="true" label="{i18n>lblCL}">
+							<fb:control>
+								<MultiInput id="LocationCenter" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterDashboard>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest=".onFilterHelpPress($event, 'FiltroCentroLocalizacaoSet')" tokens="{ path: 'filterDashboard>/LocationCenter'}">
+									<tokens>
+										<Token editable="false" text="{filterDashboard>text}" key="{filterDashboard>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!--Local instalação ORDEM.\"CodLocalInstalacao\",-->
+						<fb:FilterGroupItem name="LocalInstalacao" groupName="g1" visibleInFilterBar="true" label="{i18n>lblLI}">
+							<fb:control>
+								<MultiInput type="Text" id="LocationInstallation" valueHelpOnly="true" showValueHelp="true"
+									enabled="{path:'filterDashboard>/LocationCenter', formatter: '.formatter.inputBlockedFormatter'}"
+									valueHelpRequest="onFilterLocationInstallationHelpPress($event, 'FiltroLocalInstalacaoSet')"
+									tokens="{filterDashboard>/LocationInstallation}">
+									<tokens>
+										<Token editable="false" text="{filterDashboard>text}" key="{filterDashboard>key}"/>
+									</tokens>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!--Conclusão desejada formato DateRangeSelection ORDEM.\"DataConclusaoBase\",-->
+						<fb:FilterGroupItem name="DataConclusaoBase" groupName="g1" visibleInFilterBar="false" label="{i18n>lblDataConclusaoBase}">
+							<fb:control>
+								<DatePicker id="DataConclusaoBase" placeholder="{i18n>lblDataConclusaoBasePlaceholder}"
+									enabled="{path:'filterDashboard>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" change="handleChange"
+									class="sapUiSmallMarginBottom"/>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!--Tipo de ordem formato MultiComboBox ORDEM.\"TipoOrdem\",-->
+						<fb:FilterGroupItem name="OrderType" groupName="g1" visibleInFilterBar="true" label="{i18n>lblTipoOrdem}">
+							<fb:control>
+								<MultiComboBox showSecondaryValues="true" id="OrderType" width="500px" items="{FiltroTipoOrdemModel>/TipoOrdem}"
+									enabled="{path:'filterDashboard>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}"
+									selectedKeys="{filterDashboard>/TipoOrdem}">
+									<core:ListItem key="{FiltroTipoOrdemModel>TipoOrdem}" text="{FiltroTipoOrdemModel>TipoOrdem} - {FiltroTipoOrdemModel>Denominacao}"/>
+								</MultiComboBox>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<!--Ativo crítico formato ComboBox ORDEM.\"AtivoCritico\",-->
+						<fb:FilterGroupItem name="AtivoCritico" groupName="g1" visibleInFilterBar="true" label="{i18n>lblFAC}">
+							<fb:control>
+								<ComboBox selectedKey="{filterDashboard>/AtivoCritico}"
+									enabled="{path:'filterDashboard>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}">
+									<core:Item key="" text="{i18n>txtAll}"/>
+									<core:Item key="S" text="{i18n>txtYes}"/>
+									<core:Item key="N" text="{i18n>txtNo}"/>
+								</ComboBox>
+							</fb:control>
+						</fb:FilterGroupItem>
+						<fb:FilterGroupItem id="bDataConclusao" groupName="g1" name="DataConclusao" visibleInFilterBar="true" label="{i18n>lblFilterDataConclusao}">
+								<fb:control>
+									<DateRangeSelection id="DRS4" displayFormat="{i18n>displayFormatData}"
+										enabled="{path:'filter>/CenterPlanningGroup', formatter: '.formatter.inputBlockedFormatter'}" dateValue="{filter>/dateValueDataConclusao}"
+										secondDateValue="{filter>/secondDateValueDataConclusao}" change="onChangeConclusionDate"/>
+								</fb:control>
+							</fb:FilterGroupItem>
+					</fb:filterGroupItems>
+				</fb:FilterBar>
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<VBox alignItems="Center" width="100%">
+				<HBox id="demoGrid" visible="false" wrap="Wrap" justifyContent="Center">
+					<VBox>
+						<f:Card id="orderMaintenanceCardAtcr" class="smallCard">
+							<f:header>
+								<card:Header title="{i18n>ordersMaintenanceATCR}" subtitle="{i18n>sttlAtivosCriticos}"/>
+							</f:header>
+							<f:content>
+							
+								<FlexBox width="20rem" height="10rem" alignItems="Center" class="sapUiSmallMargin">
+									<items>
+										<h:InteractiveBarChart id="MicroBarChart" class="barChart" selectionEnabled="true" displayedBars="4" labelWidth="40%"
+											selectionChanged="navigationFromBarMicroChart" press="navigationFromBarMicroChart">
+											<h:bars>
+												<h:InteractiveBarChartBar label="{i18n>indicadorA}" value="{/orderMaintenanceABCIndicatorAATCR}"/>
+												<h:InteractiveBarChartBar label="{i18n>indicadorB}" value="{/orderMaintenanceABCIndicatorBATCR}"/>
+												<h:InteractiveBarChartBar label="{i18n>indicadorC}" value="{/orderMaintenanceABCIndicatorCATCR}"/>
+												<h:InteractiveBarChartBar label="{i18n>indicadorSP}" value="{/orderMaintenanceABCIndicatorSPATCR}"/>
+											</h:bars>
+										</h:InteractiveBarChart>
+									</items>
+								</FlexBox>
+								<!--	</HBox>-->
+								<!--</VBox>-->
+							</f:content>
+						</f:Card>
+			
+					</VBox>
+					<!--Fim - Ricardo Ferreira - C0622403 - 21/03/2024 - Adicionando card Agmt Materiais-->
+					<!-- Marcell -->
+					<f:Card id="orderMaintenanceCardPiePrioridade" height="355px" class="largeCard">
+						<f:header>
+							<card:Header title="{i18n>ordersMaintenance}" subtitle="{i18n>sttlVisaoPrioridadeAtivo}"
+								statusText="{/orderMaintenanceCardTipoOrdemProgressBarCount}"/>
+						</f:header>
+						<f:content>
+							<VBox width="100%">
+								<chart:ChartContainer id="chartContainerPie2" showFullScreen="false" showLegendButton="false" showLegend="true" showZoom="false">
+									<chart:ChartContainerContent>
+										<chart:content>
+											<viz:VizFrame id="idPieChartPrioridade" width="auto" uiConfig="{applicationSet:'fiori'}" vizType="pie"
+												vizProperties="{ plotArea:{ colorPalette : ['#ECB11F','#E37222', '#C0305E', '#555555'], dataLabel:{visible: true,type:'value'}, drawingEffect: 'glossy' }, title : {text:'Visão por Prioridades', visible:'false'}, legendGroup:{layout:{position: 'top'}} }"
+												selectData="navigationFromPiePrioridade">
+												<viz:dataset>
+													<viz.data:FlattenedDataset id="flattenDataPiePrioridade" data="{/prioridadeChartObj}">
+														<viz.data:dimensions>
+															<viz.data:DimensionDefinition name="Prioridade" value="{Prioridade}"/>
+														</viz.data:dimensions>
+														<viz.data:measures>
+															<viz.data:MeasureDefinition name="Count" value="{Count}"/>
+														</viz.data:measures>
+													</viz.data:FlattenedDataset>
+												</viz:dataset>
+												<viz:feeds>
+													<viz.feeds:FeedItem uid="size" type="Measure" values="Count"/>
+													<viz.feeds:FeedItem uid="color" type="Dimension" values="Prioridade"/>
+												</viz:feeds>
+											</viz:VizFrame>
+										</chart:content>
+									</chart:ChartContainerContent>
+								</chart:ChartContainer>
+							</VBox>
+						</f:content>
+					</f:Card>
+					<f:Card id="orderMaintenanceCardPieStatus" height="355px" class="largeCard">
+						<f:header>
+							<card:Header title="{i18n>ordersMaintenance}" subtitle="{i18n>sttlVisaoPorStatus}"
+								statusText="{/orderMaintenanceCardTipoOrdemProgressBarCount}"/>
+						</f:header>
+						<f:content>
+							<VBox width="100%">
+								<chart:ChartContainer id="chartContainerPie" showFullScreen="false" showLegendButton="false" showLegend="true" showZoom="false">
+									<chart:ChartContainerContent>
+										<chart:content>
+											<viz:VizFrame id="idpiechart" width="auto" uiConfig="{applicationSet:'fiori'}" vizType="pie"
+												vizProperties="{ plotArea:{ colorPalette : ['#007E7A','#0ABB98', '#3CB5E5', '#555555'], dataLabel:{visible: true,type:'value'}, drawingEffect: 'glossy' }, title : {text:'Visão por Status', visible:'false'}, legendGroup:{layout:{position: 'top'}} }"
+												selectData="navigationFromPieStatus">
+												<viz:dataset>
+													<viz.data:FlattenedDataset id="flattenDataPie" data="{/statusChartObj}">
+														<viz.data:dimensions>
+															<viz.data:DimensionDefinition name="Status" value="{Status}"/>
+														</viz.data:dimensions>
+														<viz.data:measures>
+															<viz.data:MeasureDefinition name="Count" value="{Count}"/>
+														</viz.data:measures>
+													</viz.data:FlattenedDataset>
+												</viz:dataset>
+												<viz:feeds>
+													<viz.feeds:FeedItem uid="size" type="Measure" values="Count"/>
+													<viz.feeds:FeedItem uid="color" type="Dimension" values="Status"/>
+												</viz:feeds>
+											</viz:VizFrame>
+										</chart:content>
+									</chart:ChartContainerContent>
+								</chart:ChartContainer>
+							</VBox>
+						</f:content>
+					</f:Card>
+					<!-- Marcell -->
+					<!--Início - Gabriel Aquino - C0621885 - 02/02/2024 - Card - Ordem de Manutenção - AGPR AGRP-->
+					<!--<f:Card id="orderMaintenanceCardStatus" height="355px" class="largeCard">-->
+					<!--	<f:header>-->
+					<!--		<card:Header title="{i18n>ordersMaintenance}" subtitle="{i18n>sttlVisaoPorStatus}"/>-->
+					<!--	</f:header>-->
+					<!--	<f:content>-->
+					<!--		<VBox>-->
+					<!--AGPR-->
+					<!--			<HBox height="200px" id="orderQTDOrdem_AGPR" class="harveyBallChart harveyBallChartOrderMaintenance" width="100%">-->
+					<!--				<h:HarveyBallMicroChart size="S" total="{/orderMaintenanceCount}" totalScale="" press="navigationTile('orderQTDOrdem_AGPRTile')">-->
+					<!--					<h:HarveyBallMicroChartItem tooltip="{i18n>fraction}: {/orderMaintenanceQTDOrdem_AGPR}" fraction="{/orderMaintenanceQTDOrdem_AGPR}"-->
+					<!--						color="#A9A9A9" fractionScale=""/>-->
+					<!--				</h:HarveyBallMicroChart>-->
+					<!--				<Label wrapping="true" class="harveyBallChartLabel" text="{i18n>keyAGPR}"/>-->
+					<!--			</HBox>-->
+					<!--AGRP-->
+					<!--			<HBox height="200px" id="orderQTDOrdem_AGRP" class="harveyBallChart harveyBallChartOrderMaintenance" width="100%">-->
+					<!--				<h:HarveyBallMicroChart size="S" total="{/orderMaintenanceCount}" totalScale="" press="navigationTile('orderQTDOrdem_AGRPTile')">-->
+					<!--					<h:HarveyBallMicroChartItem tooltip="{i18n>fraction}: {/orderMaintenanceQTDOrdem_AGRP}" fraction="{/orderMaintenanceQTDOrdem_AGRP}"-->
+					<!--						color="#A9A9A9" fractionScale=""/>-->
+					<!--				</h:HarveyBallMicroChart>-->
+					<!--				<Label wrapping="true" class="harveyBallChartLabel" text="{i18n>keyAGRP}"/>-->
+					<!--			</HBox>-->
+					<!--AGEF-->
+					<!--			<HBox height="200px" id="orderQTDOrdem_AGEF" class="harveyBallChart harveyBallChartOrderMaintenance" width="100%">-->
+					<!--				<h:HarveyBallMicroChart size="S" total="{/orderMaintenanceCount}" totalScale="" press="navigationTile('orderQTDOrdemAGEFTile')">-->
+					<!--					<h:HarveyBallMicroChartItem tooltip="{i18n>fraction}: {/orderMaintenanceQTDOrdem_AGEF}" fraction="{/orderMaintenanceQTDOrdem_AGEF}"-->
+					<!--						color="#A9A9A9" fractionScale=""/>-->
+					<!--				</h:HarveyBallMicroChart>-->
+					<!--				<Label wrapping="true" class="harveyBallChartLabel" text="{i18n>keyAGEF}"/>-->
+					<!--			</HBox>-->
+					<!--AGMO-->
+					<!--			<HBox height="200px" id="orderQTDOrdem_AGMO" class="harveyBallChart harveyBallChartOrderMaintenance" width="100%">-->
+					<!--				<h:HarveyBallMicroChart size="S" total="{/orderMaintenanceCount}" totalScale="" press="navigationTile('orderQTDOrdemAGMOTile')">-->
+					<!--					<h:HarveyBallMicroChartItem tooltip="{i18n>fraction}: {/orderMaintenanceQTDOrdem_AGMO}" fraction="{/orderMaintenanceQTDOrdem_AGMO}"-->
+					<!--						color="#A9A9A9" fractionScale=""/>-->
+					<!--				</h:HarveyBallMicroChart>-->
+					<!--				<Label wrapping="true" class="harveyBallChartLabel" text="{i18n>keyAGMO}"/>-->
+					<!--			</HBox>-->
+					<!--		</VBox>-->
+					<!--	</f:content>-->
+					<!--</f:Card>-->
+					<!--Fim - Gabriel Aquino - C0621885 - 02/02/2024 - Card - Ordem de Manutenção - AGPR AGRP-->
+					<!--Início - Gabriel Aquino - C0621885 - 19/02/2024 - Card - Indicadores por prioridade do Ativo (A, B e C)-->
+					<!--<f:Card id="orderMaintenanceCardPrioridade" height="355px" class="largeCard">-->
+					<!--	<f:header>-->
+					<!--		<card:Header title="{i18n>ordersMaintenance}" subtitle="{i18n>sttlVisaoPrioridadeAtivo}"/>-->
+					<!--	</f:header>-->
+					<!--	<f:content>-->
+					<!--		<VBox>-->
+					<!--					<HBox height="200px" id="ABCIndicator_A" class="harveyBallChart harveyBallChartOrderMaintenance" width="100%">-->
+					<!--				<h:HarveyBallMicroChart size="S" total="{/orderMaintenanceCount}" totalScale="" press="navigationTile('orderABCIndicatorATile')">-->
+					<!--					<h:HarveyBallMicroChartItem tooltip="{i18n>fraction}: {/orderMaintenanceABCIndicatorA}" fraction="{/orderMaintenanceABCIndicatorA}"-->
+					<!--						color="#A9A9A9" fractionScale=""/>-->
+					<!--				</h:HarveyBallMicroChart>-->
+					<!--				<Label wrapping="true" class="harveyBallChartLabel" text="{i18n>keyA}"/>-->
+					<!--			</HBox>-->
+					<!--			<HBox height="200px" id="ABCIndicator_B" class="harveyBallChart harveyBallChartOrderMaintenance" width="100%">-->
+					<!--				<h:HarveyBallMicroChart size="S" total="{/orderMaintenanceCount}" totalScale="" press="navigationTile('orderABCIndicatorBTile')">-->
+					<!--					<h:HarveyBallMicroChartItem tooltip="{i18n>fraction}: {/orderMaintenanceABCIndicatorB}" fraction="{/orderMaintenanceABCIndicatorB}"-->
+					<!--						color="#A9A9A9" fractionScale=""/>-->
+					<!--				</h:HarveyBallMicroChart>-->
+					<!--				<Label wrapping="true" class="harveyBallChartLabel" text="{i18n>keyB}"/>-->
+					<!--			</HBox>-->
+					<!--			<HBox height="200px" id="ABCIndicator_C" class="harveyBallChart harveyBallChartOrderMaintenance" width="100%">-->
+					<!--				<h:HarveyBallMicroChart size="S" total="{/orderMaintenanceCount}" totalScale="" press="navigationTile('orderABCIndicatorCTile')">-->
+					<!--					<h:HarveyBallMicroChartItem tooltip="{i18n>fraction}: {/orderMaintenanceABCIndicatorC}" fraction="{/orderMaintenanceABCIndicatorC}"-->
+					<!--						color="#A9A9A9" fractionScale=""/>-->
+					<!--				</h:HarveyBallMicroChart>-->
+					<!--				<Label wrapping="true" class="harveyBallChartLabel" text="{i18n>keyC}"/>-->
+					<!--			</HBox>-->
+					<!--			<HBox   height="200px" id="ABCIndicator_SP" class="harveyBallChart harveyBallChartOrderMaintenance" width="100%">-->
+					<!--				<h:HarveyBallMicroChart size="S" total="{/orderMaintenanceCount}" totalScale="" press="navigationTile('orderABCIndicatorSPTile')">-->
+					<!--					<h:HarveyBallMicroChartItem tooltip="{i18n>fraction}: {/orderMaintenanceABCIndicatorSP}" fraction="{/orderMaintenanceABCIndicatorSP}"-->
+					<!--						color="#A9A9A9" fractionScale=""/>-->
+					<!--				</h:HarveyBallMicroChart>-->
+					<!--				<Label wrapping="true" class="harveyBallChartLabel" text="{i18n>keySP}"/>-->
+					<!--			</HBox>-->
+					<!--		</VBox>-->
+					<!--	</f:content>-->
+					<!--</f:Card>-->
+					<!--Fim - Gabriel Aquino - C0621885 - 19/02/2024 - Card - Indicadores por prioridade do Ativo (A, B e C)-->
+					<!--Início - Gabriel Aquino - C0621885 - 28/02/2024 - Criando card OM-Visão por semana-->
+					<f:Card height="355px" class="largeCard" id="orderMaintenanceCardDeliveryS1">
+						<f:header>
+							<card:Header title="{i18n>ttlOrdMan}" subtitle="{i18n>visaoPorSemana}"/>
+						</f:header>
+						<f:content>
+							<VBox>
+								<!--<HBox id="deliveryS1InfoAGRPeAGPR" class="harveyBallItemContainer" width="100%">-->
+								<!--AGPR-->
+								<HBox height="200px" class="harveyBallChart harveyBallChartOrderMaintenance" width="100%">
+									<h:HarveyBallMicroChart size="S" total="{/orderMaintenanceCountS1}" totalScale="" press="navigationTile('deliveryS1AGPRTile')">
+										<h:HarveyBallMicroChartItem tooltip="{i18n>fraction}: {/orderMaintenanceS1DeliveryAGPR}" fraction="{/orderMaintenanceS1DeliveryAGPR}"
+											color="#A9A9A9" fractionScale=""/>
+									</h:HarveyBallMicroChart>
+									<Label wrapping="true" text="{i18n>agprS1}"/>
+								</HBox>
+								<!--AGRP-->
+								<HBox height="200px" class="harveyBallChart harveyBallChartOrderMaintenance" width="100%">
+									<h:HarveyBallMicroChart size="S" total="{/orderMaintenanceCountS1}" totalScale="" press="navigationTile('deliveryS1AGRPTile')">
+										<h:HarveyBallMicroChartItem tooltip="{i18n>fraction}: {/orderMaintenanceS1DeliveryAGRP}" fraction="{/orderMaintenanceS1DeliveryAGRP}"
+											color="#000000" fractionScale=""/>
+									</h:HarveyBallMicroChart>
+									<Label text="{i18n>agrpS1}"/>
+								</HBox>
+								<!--</HBox>-->
+								<!--<HBox id="deliveryS1InfoAGFEeAGMO" class="harveyBallItemContainer" width="100%">-->
+								<!--AGFE-->
+								<HBox height="200px" class="harveyBallChart harveyBallChartOrderMaintenance" width="100%">
+									<h:HarveyBallMicroChart size="S" total="{/orderMaintenanceCountS1}" totalScale="" press="navigationTile('deliveryS1AGEFTile')">
+										<h:HarveyBallMicroChartItem tooltip="{i18n>fraction}: {/orderMaintenanceS1DeliveryAGEF}" fraction="{/orderMaintenanceS1DeliveryAGEF}"
+											color="#000000" fractionScale=""/>
+									</h:HarveyBallMicroChart>
+									<Label text="{i18n>agefS1}"/>
+								</HBox>
+								<!--AGMO-->
+								<HBox height="200px" class="harveyBallChart harveyBallChartOrderMaintenance" width="100%">
+									<h:HarveyBallMicroChart size="S" total="{/orderMaintenanceCountS1}" totalScale="" press="navigationTile('deliveryS1AGMOTile')">
+										<h:HarveyBallMicroChartItem tooltip="{i18n>fraction}: {/orderMaintenanceS1DeliveryAGMO}" fraction="{/orderMaintenanceS1DeliveryAGMO}"
+											color="#000000" fractionScale=""/>
+									</h:HarveyBallMicroChart>
+									<Label text="{i18n>agmoS1}"/>
+								</HBox>
+								<!--</HBox>-->
+							</VBox>
+						</f:content>
+					</f:Card>
+					<!--Fim - Gabriel Aquino - C0621885 - 28/02/2024 - Criando card OM-Visão por semana-->
+					<f:Card id="orderMaintenanceCardTipoOrdem" class="largeCard">
+						<f:header>
+							<card:Header title="{i18n>ttlOrdMan}" subtitle="{i18n>sttlTipoOrdem}" statusText="{/orderMaintenanceCardTipoOrdemProgressBarCount}"/>
+						</f:header>
+						<f:content>
+							<VBox>
+								<HBox>
+									<ScrollContainer height="450px" width="300px" vertical="true">
+										<List id="orderMaterialProgressIndicatorTipoOrdem" items="{/orderTipoOrderObj}">
+											<CustomListItem id="customListID" type="Active" press="navigationFromProgressBarTipoOrdem">
+												<VBox id="VBoxListID" class="sapUiSmallMarginBegin sapUiSmallMarginEnd sapUiTinyMarginTop sapUiTinyMarginBottom">
+													<FlexBox id="FlexBoxListID" direction="Row" justifyContent="SpaceBetween">
+														<Text text="{title}"/>
+														<ObjectStatus text="{quantity} {i18n>txtOrdens}" state="Information"/>
+													</FlexBox>
+													<!--<ProgressIndicator class="orderMaintenanceCardWithoutMaterialProgressIndicator" percentValue="{percentage}" displayValue="{percentage}%"
+													showValue="true" state="{color}"/>	-->
+													<ProgressIndicator percentValue="{percentage}" displayValue="{percentage}%" showValue="true" state="{color}"/>
+												</VBox>
+											</CustomListItem>
+										</List>
+									</ScrollContainer>
+								</HBox>
+								<HBox height="20px" class="CustomListItemBG" width="300px">
+									<VBox  width="100%">
+										<!--<core:Icon src="sap-icon://alert" font-size="3rem"/>-->
+										<Label class="TipoTextMsg" text="{i18n>txtTipoOrdemMsg}"/>
+									</VBox>
+								</HBox>
+							</VBox>
+						</f:content>
+					</f:Card>
+					<!--Início - Gabriel Aquino - C0621885 - 12/03/2024 - Adicionando card OM-Visão por risco da carteira-->
+					<f:Card id="orderMaintenanceCardChart" class="largeCard" height="556px">
+						<f:header>
+							<card:Header title="{i18n>ttlOM}" subtitle="{i18n>sttlVisRC}" statusText="{/orderMaintenanceChartRiskCount}"/>
+						</f:header>
+						<f:content>
+							<VBox width="100%">
+								<ComboBox showSecondaryValues="true" id="CenterPlanningGroupOrderMaintenanceCardChart" placeholder="{i18n>phCP}"
+									class="sapUiSmallMarginBegin sapUiSmallMarginTop" width="92%" items="{path: 'filterDashboard>/CenterPlanningGroupComboBox'}"
+									selectedKey="{filterDashboard>/CenterPlanningGroupComboBoxselectedKey}">
+									<core:ListItem key="{filterDashboard>key}" text="{filterDashboard>text}"/>
+								</ComboBox>
+								<MultiInput id="UserStatusChart" valueHelpOnly="true" showValueHelp="true" width="92%" class="sapUiSmallMarginBegin sapUiSmallMarginTop"
+									placeholder="{i18n>phStatusUsu}" valueHelpRequest=".onFilterHelpPress($event, 'FiltroStatusUsuarioOrdSet')"
+									tokens="{filterDashboard>/UserStatusChart}">
+									<tokens>
+										<Token editable="false" text="{filterDashboard>text}" key="{filterDashboard>key}"/>
+									</tokens>
+								</MultiInput>
+								<FlexBox justifyContent="End">
+									<Button text="{i18n>txtInic}" press="onPressButtonOrderOrderMaintenanceCardChart" width="6em"
+										class="sapUiSmallMarginEnd sapUiSmallMarginBottom" type="Emphasized"/>
+								</FlexBox>
+								<FlexBox justifyContent="SpaceBetween">
+									<ObjectStatus class="sapUiSmallMarginBegin" title="{i18n>lblSemVPTS}" text="{/orderMaintenanceChartRiskSemVPTS}" state="None" active="true"
+										inverted="true" press="onPressWithOutVPTSCount"/>
+									<ObjectStatus class="sapUiSmallMarginEnd" title="{i18n>txtOrdensNoTotal}" text="{/orderMaintenanceChartRiskCount}" state="Indication05"
+										active="true" inverted="true" press="onPressRiskTotalOMCount"/>
+								</FlexBox>
+								<chart:ChartContainer id="chartContainer" showFullScreen="false" showLegendButton="false" showLegend="true" showZoom="false"
+									autoAdjustHeight="false">
+									<chart:ChartContainerContent>
+										<chart:content>
+											<viz:VizFrame id="vizDonut" width="auto" selectData="navigationFromChart" height="20em" vizType="donut" uiConfig="{applicationSet:'fiori'}"
+												vizProperties="{ plotArea:{colorPalette : ['#107e3e','#FAF400', '#e9730c', '#BB0000', '#7030A0', '#000000', '#a0a0a0'], dataLabel:{visible: true}}, title : {text:'', visible:'false'}, interaction: { selectability: { mode: 'Single'}}, tooltip: { visible: true}}">
+												<viz:dataset>
+													<viz.data:FlattenedDataset id="flattenData" data="{/orderChartObj}">
+														<viz.data:dimensions>
+															<viz.data:DimensionDefinition name="Status" value="{Status}"/>
+														</viz.data:dimensions>
+														<viz.data:measures>
+															<viz.data:MeasureDefinition name="Quantidade" value="{Quantity}"/>
+														</viz.data:measures>
+													</viz.data:FlattenedDataset>
+												</viz:dataset>
+												<viz:feeds>
+													<viz.feeds:FeedItem uid="size" type="Measure" values="Quantidade"/>
+													<viz.feeds:FeedItem uid="color" type="Dimension" values="Status"/>
+												</viz:feeds>
+											</viz:VizFrame>
+										</chart:content>
+									</chart:ChartContainerContent>
+								</chart:ChartContainer>
+							</VBox>
+						</f:content>
+					</f:Card>
+					<!--Fim - Gabriel Aquino - C0621885 - 12/03/2024 - Adicionando card OM-Visão por risco da carteira-->
+					<!--Início - Visão por data de vencimento-->
+					<f:Card id="orderMaintenanceCardExpireDate" class="largeCard" height="556px">
+						<f:header>
+							<card:Header title="{i18n>ttlOrdMan}" subtitle="{i18n>sttlViDat}" statusText="{/orderMaintenanceCountCardExpireDate}"/>
+						</f:header>
+						<f:content>
+							<VBox width="100%">
+								<MessageStrip id="orderMaintenanceCardExpireDateMessageStrip" visible="false" showIcon="true"></MessageStrip>
+								<ComboBox showSecondaryValues="true" id="CenterPlanningGroupVisaoDataVencimentoList" placeholder="{i18n>phPlanCent}"
+									class="sapUiSmallMarginBegin sapUiSmallMarginTop" width="92%" items="{path: 'filterDashboard>/CenterPlanningGroupComboBox'}"
+									selectedKey="{filterDashboard>/CenterPlanningGroupDateComboBoxselectedKey}">
+									<core:ListItem key="{filterDashboard>key}" text="{filterDashboard>text}"/>
+								</ComboBox>
+								<MultiInput id="UserStatus" valueHelpOnly="true" showValueHelp="true" width="92%" class="sapUiSmallMarginBegin sapUiSmallMarginTop"
+									placeholder="{i18n>phStatusUsu}" valueHelpRequest=".onFilterHelpPress($event, 'FiltroStatusUsuarioOrdSet')"
+									tokens="{filterDashboard>/UserStatus}">
+									<tokens>
+										<Token editable="false" text="{filterDashboard>text}" key="{filterDashboard>key}"/>
+									</tokens>
+								</MultiInput>
+								<FlexBox justifyContent="End">
+									<Button text="{i18n>txtIniciar}" press="onPressButtonOrderProgressBar" width="6em" class="sapUiSmallMarginEnd sapUiSmallMarginBottom"
+										type="Emphasized"/>
+								</FlexBox>
+								<List items="{/orderDateObj}">
+									<CustomListItem type="Active" press="navigationFromProgressBarDueDate">
+										<VBox class="sapUiSmallMarginBegin sapUiSmallMarginEnd sapUiTinyMarginTop sapUiTinyMarginBottom">
+											<FlexBox direction="Row" justifyContent="SpaceBetween">
+												<Text text="{title}"/>
+												<ObjectStatus text="{quantity} {i18n>txtOrdens}" state="Information"/>
+											</FlexBox>
+											<ProgressIndicator percentValue="{percentage}" displayValue="{percentage}%" showValue="true" state="{color}"/>
+										</VBox>
+									</CustomListItem>
+								</List>
+							</VBox>
+						</f:content>
+					</f:Card>
+					<!--Fim - Visão por data de vencimento-->
+					<!--Início - Gabriel Aquino - C0621885 - 12/03/2024 - Adicionando card Top20-OM-->
+					<f:Card id="orderMaintenanceCardExpireDateRegisters" class="largeCard" height="556px">
+						<f:header>
+							<card:Header title="{i18n>ttlTop20}" subtitle="{i18n>sttlVisDV}" statusText=""/>
+						</f:header>
+						<f:content>
+							<VBox width="100%">
+								<ComboBox showSecondaryValues="true" id="CenterPlanningGroupVisaoDataVencimentoListTop20" placeholder="{i18n>phPlanCent}"
+									class="sapUiSmallMarginBegin sapUiSmallMarginTop" width="92%" items="{path: 'filterDashboard>/CenterPlanningGroupComboBox'}">
+									<core:ListItem key="{filterDashboard>key}" text="{filterDashboard>text}"/>
+								</ComboBox>
+								<MultiInput id="UserStatusList" valueHelpOnly="true" showValueHelp="true" width="92%" class="sapUiSmallMarginBegin sapUiSmallMarginTop"
+									placeholder="{i18n>phStatusUsu}" valueHelpRequest=".onFilterHelpPress($event, 'FiltroStatusUsuarioOrdSet')"
+									tokens="{filterDashboard>/UserStatusList}">
+									<tokens>
+										<Token editable="false" text="{filterDashboard>text}" key="{filterDashboard>key}"/>
+									</tokens>
+								</MultiInput>
+								<FlexBox justifyContent="End">
+									<Button text="{i18n>txtIniciar}" press="orderMaintenanceExpireDateRegistersTop20" width="6em"
+										class="sapUiSmallMarginEnd sapUiSmallMarginBottom" type="Emphasized"/>
+								</FlexBox>
+								<ScrollContainer height="100%" width="100%" vertical="true">
+									<List mode="SingleSelectMaster" id="listOrderMaintenanceCardExpireDateRegisters" selectionChange="navigationFromOrderList"
+										items="{oModelCockpitOM_BWHANA}" growing="false" noDataText="{i18n>noDataTxtSD}">
+										<CustomListItem id="columnListItemOrderMaintenance">
+											<VBox class="sapUiSmallMarginBegin sapUiSmallMarginEnd sapUiTinyMarginTop sapUiTinyMarginBottom">
+												<FlexBox alignItems="Start" justifyContent="SpaceBetween">
+													<items>
+														<ObjectStatus class="sapUiTinyMarginBottom" text="{oModelCockpitOM_BWHANA>CodOrdem}" state="Information"/>
+														<ObjectStatus icon="sap-icon://alert" class="sapUiTinyMarginBottom" state="Error"
+															visible="{path: 'oModelCockpitOM_BWHANA>', formatter: '.formatter.orderAlertFormatter'}"/>
+														<ObjectStatus class="sapUiTinyMarginBottom" text="{oModelCockpitOM_BWHANA>TipoOrdem}" state="Information"/>
+													</items>
+												</FlexBox>
+												<Text text="{oModelCockpitOM_BWHANA>CodLocalInstalacao}"/>
+												<FlexBox direction="Column" justifyContent="SpaceBetween" class="sapUiSmallMarginTop">
+													<ObjectStatus class="sapUiTinyMarginBottom" text="{path: 'oModelCockpitOM_BWHANA>', formatter: '.formatter.orderConclusionDateFormatter'}"/>
+												</FlexBox>
+											</VBox>
+										</CustomListItem>
+									</List>
+								</ScrollContainer>
+							</VBox>
+						</f:content>
+					</f:Card>
+					<!--Fim - Gabriel Aquino - C0621885 - 12/03/2024 - Adicionando card Top20-OM-->
+			
+				</HBox>
+			</VBox>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>
